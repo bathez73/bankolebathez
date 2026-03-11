@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet - NOVENE EMPIRE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f1b4e 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background animated shapes */
+    .bg-shape {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .shape-1 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(150, 100, 255, 0.05) 100%);
+      border-radius: 50%;
+      top: -200px;
+      right: -200px;
+      filter: blur(80px);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.08) 0%, rgba(200, 100, 255, 0.05) 100%);
+      border-radius: 50%;
+      bottom: -200px;
+      left: -200px;
+      filter: blur(80px);
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      50% {
+        transform: translateY(30px) translateX(20px);
+      }
+    }
+
+    /* Header Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(15, 27, 78, 0.4);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #64c8ff;
+    }
+
+    .btn-contact {
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 40px 60px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .breadcrumb a {
+      color: #64c8ff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Project Header */
+    .project-header {
+      margin-bottom: 60px;
+    }
+
+    .project-category {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(100, 200, 255, 0.1);
+      color: #64c8ff;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .project-header h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .project-header > p {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    /* Project Stats */
+    .project-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .stat-card {
+      background: rgba(100, 200, 255, 0.05);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #64c8ff;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Project Content */
+    .project-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .project-main h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #a87fff;
+    }
+
+    .project-main p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(168, 127, 255, 0.1) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 100px;
+      margin-bottom: 40px;
+    }
+
+    .project-sidebar {
+      background: rgba(100, 200, 255, 0.05);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      height: fit-content;
+    }
+
+    .project-sidebar h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #64c8ff;
+    }
+
+    .sidebar-item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+    }
+
+    .sidebar-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .sidebar-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .sidebar-value {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.05) 0%, rgba(168, 127, 255, 0.05) 100%);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 20px;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(168, 127, 255, 0.4);
+    }
+
+    .btn-secondary {
+      padding: 16px 40px;
+      background: transparent;
+      color: #64c8ff;
+      border: 2px solid #64c8ff;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(100, 200, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .project-content {
+        grid-template-columns: 1fr;
+      }
+
+      .project-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .project-header h1 {
+        font-size: 36px;
+      }
+
+      .container {
+        padding: 100px 20px 40px;
+      }
+
+      header {
+        padding: 15px 20px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shape">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="logo">🚀 NOVENE EMPIRE</a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/#services">Services</a>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a href="/contact" class="btn-contact">Me contacter</a>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/">Accueil</a>
+      <span>/</span>
+      <a href="/#portfolio">Portfolio</a>
+      <span>/</span>
+      <span id="projectName">Projet</span>
+    </div>
+
+    <!-- Project Header -->
+    <div class="project-header">
+      <span class="project-category" id="projectCategory">Site Web</span>
+      <h1 id="projectTitle">E-Commerce Fashion</h1>
+      <p id="projectDescription">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
+    </div>
+
+    <!-- Project Stats -->
+    <div class="project-stats" id="projectStats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat1">+340%</div>
+        <div class="stat-label">Conversion</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat2">50k€</div>
+        <div class="stat-label">Chiffre d'affaires/mois</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat3">6 mois</div>
+        <div class="stat-label">Durée du projet</div>
+      </div>
+    </div>
+
+    <!-- Project Content -->
+    <div class="project-content">
+      <div class="project-main">
+        <div class="project-image" id="projectImage">🌐</div>
+        
+        <h2>Description du projet</h2>
+        <p id="projectLongDesc">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
+
+        <h2>Objectifs atteints</h2>
+        <p id="projectResults">Les résultats ont dépassé toutes les attentes avec une augmentation de 340% du taux de conversion et un chiffre d'affaires mensuel de 50k€.</p>
+      </div>
+
+      <div class="project-sidebar">
+        <h3>Détails du projet</h3>
+        
+        <div class="sidebar-item">
+          <div class="sidebar-label">Client</div>
+          <div class="sidebar-value" id="clientName">Entreprise Fashion</div>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label">Services</div>
+          <div class="sidebar-value" id="servicesUsed">Développement Web, UI/UX Design</div>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label">Année</div>
+          <div class="sidebar-value" id="projectYear">2024</div>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-label">Technologies</div>
+          <div class="sidebar-value" id="techStack">React, Node.js, Stripe</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>Vous avez un projet similaire ?</h2>
+      <p>Discutons de vos besoins et voyons comment je peux vous aider à atteindre vos objectifs.</p>
+      <div class="cta-buttons">
+        <a href="/contact" class="btn-primary">Démarrer un projet 🚀</a>
+        <a href="/#portfolio" class="btn-secondary">Voir plus de projets</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Portfolio project data
+    const projects = {
+      "e-commerce-fashion": {
+        title: "E-Commerce Fashion",
+        category: "Site Web",
+        description: "Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.",
+        longDesc: "Ce projet consistait à créer une plateforme e-commerce complète pour une boutique de mode. Nous avons développé une interface utilisateur moderne et intuitive, intégré un système de paiement sécurisé, et mis en place une gestion d'inventory en temps réel.",
+        results: "Les résultats ont dépassé toutes les attentes avec une augmentation de 340% du taux de conversion et un chiffre d'affaires mensuel de 50k€. Le client a également vu une réduction de 60% des abandons de panier.",
+        icon: "🌐",
+        stats: ["+340%", "50k€/mois", "6 mois"],
+        client: "Boutique Mode Chic",
+        services: "Développement Web, UI/UX Design",
+        year: "2024",
+        tech: "React, Node.js, Stripe"
+      },
+      "app-reservation": {
+        title: "App de Réservation",
+        category: "Application Mobile",
+        description: "Application mobile pour la réservation de services avec système de notation et de paiement.",
+        longDesc: "Application mobile native pour iOS et Android permettant la réservation de services professionnels. L'app inclut un système de notation, des paiements intégrés et des notifications push.",
+        results: "Plus de 25,000 utilisateurs actifs et une note moyenne de 4.8/5 sur les stores. Le client a vu son chiffre d'affaires augmenter de 150% en 6 mois.",
+        icon: "📱",
+        stats: ["25k utilisateurs", "4.8/5 note", "12 mois"],
+        client: "Service Pro",
+        services: "App Mobile, UI/UX Design",
+        year: "2024",
+        tech: "React Native, Firebase"
+      },
+      "agence-immobiliere": {
+        title: "Agence Immobilière Digitale",
+        category: "Site Corporate",
+        description: "Plateforme immobilière avec visite virtuelle 3D et système de gestion leads automatisé.",
+        longDesc: "Plateforme digitale complète pour une agence immobilière incluant des visites virtuelles 3D révolutionnaires et un CRM intégré pour la gestion des leads.",
+        results: "280% d'augmentation des leads générés et 120k visiteurs par mois. Le temps moyen de fermeture d'une vente a été réduit de 40%.",
+        icon: "🏢",
+        stats: ["+280% leads", "120k visites/mois", "8 mois"],
+        client: "Agence Immo",
+        services: "Développement Web, 3D, CRM",
+        year: "2023",
+        tech: "Vue.js, Three.js"
+      },
+      "identite-startup": {
+        title: "Identité Startup Tech",
+        category: "Branding",
+        description: "Création de l'identité visuelle complète pour une startup tech en pleine croissance.",
+        longDesc: "Création complète de l'identité visuelle incluant le logo, la charte graphique, les guidelines et tous les supports de communication.",
+        results: "La startup a levé 2.5M$ grâce à une identité professionnelle et crédible. Plus de 50 assets graphiques créés.",
+        icon: "🎨",
+        stats: ["2.5M$ levée", "50+ assets", "3 mois"],
+        client: "Tech Startup",
+        services: "Branding, Logo Design",
+        year: "2023",
+        tech: "Figma, Adobe Suite"
+      },
+      "marketplace-artisans": {
+        title: "Marketplace Artisans",
+        category: "E-Commerce",
+        description: "Marketplace connectant artisans et clients avec système de commission et gestion multicurrences.",
+        longDesc: "Marketplace multi-vendeurs permettant aux artisans de vendre leurs produits. Système de commission intelligent et gestion de devises multiples.",
+        results: "Plus de 500 vendeurs actifs et un volume transactionnel de 2.3M€. La plateforme a créé un écosystème florissant pour les artisans.",
+        icon: "🛍️",
+        stats: ["500+ vendeurs", "2.3M€ volume", "10 mois"],
+        client: "Artisans Network",
+        services: "E-commerce, Marketplace",
+        year: "2023",
+        tech: "Next.js, Stripe Connect"
+      },
+      "plateforme-elearning": {
+        title: "Plateforme E-Learning",
+        category: "Site Web + Branding",
+        description: "Plateforme de formation en ligne avec vidéos, quiz interactifs et certificats digitaux.",
+        longDesc: "Plateforme éducative complète avec système de cours vidéo, quizzes interactifs, suivi de progression et génération de certificats.",
+        results: "Plus de 10,000 étudiants et un revenue mensuel de 75k€. La scalabilité de la plateforme permet une croissance illimitée.",
+        icon: "📚",
+        stats: ["10k+ étudiants", "75k€/mois", "6 mois"],
+        client: "EduTech",
+        services: "E-learning, Développement",
+        year: "2024",
+        tech: "React, AWS, Mux"
+      }
+    };
+
+    // Get project ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('id') || 'e-commerce-fashion';
+    const project = projects[projectId];
+
+    if (project) {
+      document.getElementById('projectName').textContent = project.title;
+      document.getElementById('projectTitle').textContent = project.title;
+      document.getElementById('projectCategory').textContent = project.category;
+      document.getElementById('projectDescription').textContent = project.description;
+      document.getElementById('projectLongDesc').textContent = project.longDesc;
+      document.getElementById('projectResults').textContent = project.results;
+      document.getElementById('projectImage').textContent = project.icon;
+      document.getElementById('stat1').textContent = project.stats[0];
+      document.getElementById('stat2').textContent = project.stats[1];
+      document.getElementById('stat3').textContent = project.stats[2];
+      document.getElementById('clientName').textContent = project.client;
+      document.getElementById('servicesUsed').textContent = project.services;
+      document.getElementById('projectYear').textContent = project.year;
+      document.getElementById('techStack').textContent = project.tech;
+      document.title = project.title + ' - NOVENE EMPIRE';
+    }
+  </script>
+</body>
+</html>

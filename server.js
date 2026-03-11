@@ -1,0 +1,338 @@
+/**
+ * =====================================================
+ * PORTFOLIO BACKEND - SERVER PRINCIPAL
+ * =====================================================
+ * Framework: Express.js
+ * Purpose: Servir les données dynamiques du portfolio
+ * Routes: API RESTful pour tous les composants
+ */
+
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const path = require('path');
+
+// Import des données dynamiques (séparées pour maintenancefacile)
+const portfolioData = require('./data/portfolio');
+const caseStudiesData = require('./data/caseStudies');
+const testimonialsData = require('./data/testimonials');
+const servicesData = require('./data/services');
+const resumeData = require('./data/resume');
+const contactRoutes = require('./routes/contact');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// =====================================================
+// MIDDLEWARE
+// =====================================================
+
+// CORS - Autoriser les requêtes cross-origin
+app.use(cors({
+    origin: '*', // En production, remplacer par votre domaine
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type']
+}));
+
+// Parser les bodies JSON
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Servir les fichiers statiques (le portfolio HTML)
+app.use(express.static(path.join(__dirname, 'public')));
+
+// =====================================================
+// ROUTES API - DONNÉES DYNAMIQUES
+// =====================================================
+
+// --- ROUTE: Accueil / Home ---
+app.get('/api/home', (req, res) => {
+    res.json({
+        success: true,
+        data: {
+            title: "J'aide les entreprises à augmenter leurs revenus grâce à une identité numérique impactante",
+            subtitle: "Créez une présence digitale puissante qui attire, engage et convertit vos clients. Une identité numérique forte est la clé de la croissance.",
+            cta: {
+                primary: "Commencer maintenant",
+                secondary: "Voir mon portfolio"
+            },
+            stats: [
+                { number: "100+", label: "Entreprises aidées" },
+                { number: "250%", label: "Croissance moyenne" },
+                { number: "98%", label: "Clients satisfaits" }
+            ],
+            features: [
+                { icon: "💡", title: "Innovation", description: "Stratégies créatives et modernes pour faire briller votre marque" },
+                { icon: "🎯", title: "Résultats Mesurables", description: "Augmentation de la visibilité et des revenus garantie" },
+                { icon: "🤝", title: "Partenariat", description: "Collaboration étroite pour atteindre vos objectifs" }
+            ]
+        }
+    });
+});
+
+// --- ROUTE: Services ---
+app.get('/api/services', (req, res) => {
+    res.json({
+        success: true,
+        count: servicesData.length,
+        data: servicesData
+    });
+});
+
+// --- ROUTE: Un seul service (dynamique) ---
+app.get('/api/services/:id', (req, res) => {
+    const service = servicesData.find(s => s.id === req.params.id);
+    if (!service) {
+        return res.status(404).json({ success: false, message: 'Service non trouvé' });
+    }
+    res.json({ success: true, data: service });
+});
+
+// --- ROUTE: Portfolio/Projets ---
+app.get('/api/portfolio', (req, res) => {
+    const { category } = req.query;
+    
+    let projects = portfolioData;
+    
+    // Filtrer par catégorie si spécifié
+    if (category && category !== 'all') {
+        projects = projects.filter(p => 
+            p.categories.includes(category)
+        );
+    }
+    
+    res.json({
+        success: true,
+        count: projects.length,
+        categories: ['all', 'web', 'mobile', 'branding', 'ecommerce'],
+        data: projects
+    });
+});
+
+// --- ROUTE: Un seul projet (dynamique) ---
+app.get('/api/portfolio/:id', (req, res) => {
+    const project = portfolioData.find(p => p.id === req.params.id);
+    if (!project) {
+        return res.status(404).json({ success: false, message: 'Projet non trouvé' });
+    }
+    res.json({ success: true, data: project });
+});
+
+// --- ROUTE: Études de cas ---
+app.get('/api/case-studies', (req, res) => {
+    res.json({
+        success: true,
+        count: caseStudiesData.length,
+        data: caseStudiesData
+    });
+});
+
+// --- ROUTE: Une seule étude de cas ---
+app.get('/api/case-studies/:id', (req, res) => {
+    const study = caseStudiesData.find(s => s.id === req.params.id);
+    if (!study) {
+        return res.status(404).json({ success: false, message: 'Étude de cas non trouvée' });
+    }
+    res.json({ success: true, data: study });
+});
+
+// --- ROUTE: Témoignages ---
+app.get('/api/testimonials', (req, res) => {
+    res.json({
+        success: true,
+        count: testimonialsData.length,
+        data: testimonialsData
+    });
+});
+
+// --- ROUTE: Un seul témoignage ---
+app.get('/api/testimonials/:id', (req, res) => {
+    const testimonial = testimonialsData.find(t => t.id === req.params.id);
+    if (!testimonial) {
+        return res.status(404).json({ success: false, message: 'Témoignage non trouvé' });
+    }
+    res.json({ success: true, data: testimonial });
+});
+
+// --- ROUTE: Resume / CV (Complet) ---
+app.get('/api/resume', (req, res) => {
+    res.json({
+        success: true,
+        data: resumeData
+    });
+});
+
+// --- ROUTE: Profil Resume ---
+app.get('/api/resume/profile', (req, res) => {
+    res.json({
+        success: true,
+        data: resumeData.profile
+    });
+});
+
+// --- ROUTE: Expérience professionnelle ---
+app.get('/api/resume/experience', (req, res) => {
+    res.json({
+        success: true,
+        count: resumeData.experience.length,
+        data: resumeData.experience
+    });
+});
+
+// --- ROUTE: Compétences ---
+app.get('/api/resume/skills', (req, res) => {
+    res.json({
+        success: true,
+        data: resumeData.skills
+    });
+});
+
+// --- ROUTE: Formation ---
+app.get('/api/resume/education', (req, res) => {
+    res.json({
+        success: true,
+        count: resumeData.education.length,
+        data: resumeData.education
+    });
+});
+
+// --- ROUTE: Langues ---
+app.get('/api/resume/languages', (req, res) => {
+    res.json({
+        success: true,
+        count: resumeData.languages.length,
+        data: resumeData.languages
+    });
+});
+
+// --- ROUTE: Certifications ---
+app.get('/api/resume/certifications', (req, res) => {
+    res.json({
+        success: true,
+        count: resumeData.certifications.length,
+        data: resumeData.certifications
+    });
+});
+
+// --- ROUTE: Formulaire de contact ---
+app.use('/api/contact', contactRoutes);
+
+// --- ROUTE: Toutes les données du portfolio (pour une seule requête) ---
+app.get('/api/all', (req, res) => {
+    res.json({
+        success: true,
+        data: {
+            home: {
+                title: "J'aide les entreprises à augmenter leurs revenus grâce à une identité numérique impactante",
+                subtitle: "Créez une présence digitale puissante qui attire, engage et convertit vos clients.",
+                stats: [
+                    { number: "100+", label: "Entreprises aidées" },
+                    { number: "250%", label: "Croissance moyenne" },
+                    { number: "98%", label: "Clients satisfaits" }
+                ],
+                features: [
+                    { icon: "💡", title: "Innovation", description: "Stratégies créatives et modernes" },
+                    { icon: "🎯", title: "Résultats Mesurables", description: "Augmentation garantie" },
+                    { icon: "🤝", title: "Partenariat", description: "Collaboration étroite" }
+                ]
+            },
+            services: servicesData,
+            portfolio: portfolioData,
+            caseStudies: caseStudiesData,
+            testimonials: testimonialsData
+        }
+    });
+});
+
+// =====================================================
+// ROUTES STATIQUES - SERVIR LE FRONTEND
+// =====================================================
+
+// Servir index.html pour la route racine
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Page de contact dédiée
+app.get('/contact', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'contact.html'));
+});
+
+// Page de service dédiée
+app.get('/service', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'service.html'));
+});
+
+// Page de projet dédiée
+app.get('/project', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'project.html'));
+});
+
+// Page de resume/CV dédiée
+app.get('/resume', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'resume.html'));
+});
+
+// =====================================================
+// GESTION DES ERREURS
+// =====================================================
+
+// 404 - Route non trouvée
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: 'Route non trouvée',
+        availableRoutes: [
+            'GET /api/home',
+            'GET /api/services',
+            'GET /api/services/:id',
+            'GET /api/portfolio',
+            'GET /api/portfolio/:id',
+            'GET /api/case-studies',
+            'GET /api/case-studies/:id',
+            'GET /api/testimonials',
+            'GET /api/testimonials/:id',
+            'GET /api/all',
+            'POST /api/contact'
+        ]
+    });
+});
+
+// Erreur serveur 500
+app.use((err, req, res, next) => {
+    console.error('Erreur serveur:', err);
+    res.status(500).json({
+        success: false,
+        message: 'Erreur interne du serveur',
+        error: process.env.NODE_ENV === 'development' ? err.message : undefined
+    });
+});
+
+// =====================================================
+// DÉMARRAGE DU SERVEUR
+// =====================================================
+
+app.listen(PORT, () => {
+    console.log(`
+    ╔═══════════════════════════════════════════════════════════╗
+    ║                                                           ║
+    ║   🎉 SERVEUR PORTFOLIO DÉMARRÉ                           ║
+    ║                                                           ║
+    ║   📍 URL Locale:     http://localhost:${PORT}               ║
+    ║   📍 API Base:       http://localhost:${PORT}/api            ║
+    ║                                                           ║
+    ║   Routes disponibles:                                      ║
+    ║   • GET  /api/home           - Données accueil            ║
+    ║   • GET  /api/services      - Liste des services         ║
+    ║   • GET  /api/portfolio     - Projets portfolio          ║
+    ║   • GET  /api/case-studies  - Études de cas               ║
+    ║   • GET  /api/testimonials  - Témoignages                 ║
+    ║   • GET  /api/all           - Toutes les données         ║
+    ║   • POST /api/contact       - Formulaire contact         ║
+    ║                                                           ║
+    ╚═══════════════════════════════════════════════════════════╝
+    `);
+});
+
+module.exports = app;
+

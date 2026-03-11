@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service - NOVENE EMPIRE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f1b4e 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background animated shapes */
+    .bg-shape {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .shape-1 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(150, 100, 255, 0.05) 100%);
+      border-radius: 50%;
+      top: -200px;
+      right: -200px;
+      filter: blur(80px);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.08) 0%, rgba(200, 100, 255, 0.05) 100%);
+      border-radius: 50%;
+      bottom: -200px;
+      left: -200px;
+      filter: blur(80px);
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      50% {
+        transform: translateY(30px) translateX(20px);
+      }
+    }
+
+    /* Header Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(15, 27, 78, 0.4);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #64c8ff;
+    }
+
+    .btn-contact {
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 40px 60px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .breadcrumb a {
+      color: #64c8ff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* Service Header */
+    .service-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .service-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-header h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .service-header p {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Features Grid */
+    .features-section {
+      margin-bottom: 60px;
+    }
+
+    .features-section h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #64c8ff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: rgba(100, 200, 255, 0.05);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      background: rgba(100, 200, 255, 0.1);
+      border-color: rgba(168, 127, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #a87fff;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+    }
+
+    /* Process Section */
+    .process-section {
+      margin-bottom: 60px;
+    }
+
+    .process-section h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #64c8ff;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+
+    .process-step h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.5;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.05) 0%, rgba(168, 127, 255, 0.05) 100%);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 20px;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(168, 127, 255, 0.4);
+    }
+
+    .btn-secondary {
+      padding: 16px 40px;
+      background: transparent;
+      color: #64c8ff;
+      border: 2px solid #64c8ff;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(100, 200, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .features-grid,
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .service-header h1 {
+        font-size: 36px;
+      }
+
+      .container {
+        padding: 100px 20px 40px;
+      }
+
+      header {
+        padding: 15px 20px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shape">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="logo">🚀 NOVENE EMPIRE</a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/#services">Services</a>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a href="/contact" class="btn-contact">Me contacter</a>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/">Accueil</a>
+      <span>/</span>
+      <a href="/#services">Services</a>
+      <span>/</span>
+      <span id="serviceName">Service</span>
+    </div>
+
+    <!-- Service Header -->
+    <div class="service-header">
+      <span class="service-icon" id="serviceIcon">🎨</span>
+      <h1 id="serviceTitle">Design & Branding</h1>
+      <p id="serviceDescription">Création d'identités visuelles uniques qui racontent votre histoire de marque</p>
+    </div>
+
+    <!-- Features -->
+    <div class="features-section">
+      <h2>Ce que je propose</h2>
+      <div class="features-grid" id="featuresGrid">
+        <!-- Features will be loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Process -->
+    <div class="process-section">
+      <h2>Mon approche</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Découverte</h3>
+          <p>Analyse de vos besoins et de votre positionnement actuel</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Concept</h3>
+          <p>Création de propositions créatives et stratégie</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Création</h3>
+          <p>Développement et refinement des livrables</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h3>Livraison</h3>
+          <p>Remise des fichiers et guidelines complets</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>Prêt à démarrer votre projet ?</h2>
+      <p>Discutons de vos besoins et voyons comment je peux vous aider à atteindre vos objectifs.</p>
+      <div class="cta-buttons">
+        <a href="/contact" class="btn-primary">Démarrer maintenant 🚀</a>
+        <a href="/#portfolio" class="btn-secondary">Voir mes réalisations</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Service data
+    const services = {
+      "design-branding": {
+        icon: "🎨",
+        title: "Design & Branding",
+        description: "Création d'identités visuelles uniques qui racontent votre histoire de marque et vous différencient de la concurrence.",
+        features: [
+          { title: "Logo et identité visuelle", description: "Création d'un logo unique et memorable qui représente votre marque" },
+          { title: "Charte graphique complète", description: "Guide d'utilisation des couleurs, typographies et éléments graphiques" },
+          { title: "Design de cartes de visite", description: "Supports de communication professionnels et cohérents" },
+          { title: "Templates réseaux sociaux", description: "Modèles adaptés à tous vos canaux de communication" }
+        ]
+      },
+      "creation-sites-web": {
+        icon: "💻",
+        title: "Création de Sites Web",
+        description: "Sites web modernes, performants et optimisés pour la conversion qui reflète votre expertise.",
+        features: [
+          { title: "Sites vitrines professionnels", description: "Présence en ligne élégante et efficace pour votre entreprise" },
+          { title: "Sites e-commerce", description: "Boutiques en ligne avec paiement sécurisé et gestion stocks" },
+          { title: "Landing pages haute conversion", description: "Pages optimisées pour maximiser vos conversions" },
+          { title: "Blogs et sites CMS", description: "Plateformes éditoriales simples à administrer" }
+        ]
+      },
+      "applications-mobiles": {
+        icon: "📱",
+        title: "Applications Mobiles",
+        description: "Applications natives et hybrides pour engager vos clients partout et à tout moment.",
+        features: [
+          { title: "iOS et Android", description: "Applications optimisées pour toutes les plateformes mobiles" },
+          { title: "Progressive Web Apps", description: "Expérience web similaire à une application native" },
+          { title: "Applications e-commerce", description: "Solutions mobiles pour vendre vos produits" },
+          { title: "Apps de gestion", description: "Outils internes pour optimiser vos processus" }
+        ]
+      },
+      "strategie-marketing": {
+        icon: "📊",
+        title: "Stratégie Marketing Digital",
+        description: "Plans marketing complets pour maximiser votre visibilité et vos revenus.",
+        features: [
+          { title: "Audit de présence digitale", description: "Analyse complète de votre positionnement actuel" },
+          { title: "Stratégie de contenu", description: "Plan éditorial adapté à votre audience cible" },
+          { title: "Plan marketing annuel", description: "Feuille de route pour atteindre vos objectifs" },
+          { title: "Analyse de concurrence", description: "Étude approfondie de votre marché" }
+        ]
+      },
+      "growth-hacking": {
+        icon: "🚀",
+        title: "Growth Hacking",
+        description: "Tactiques innovantes et créatives pour accélérer votre croissance rapidement.",
+        features: [
+          { title: "Acquisition client rapide", description: "Stratégies pour multiplier vos nouveaux clients" },
+          { title: "Optimisation funnel", description: "Amélioration de chaque étape de votre entonnoir" },
+          { title: "Automatisation marketing", description: "Workflows pour gagnez du temps" },
+          { title: "Viralité et Referral", description: "Stratégies pour exploiter le bouche-à-oreille" }
+        ]
+      },
+      "optimisation-conversion": {
+        icon: "⚡",
+        title: "Optimisation de Conversion",
+        description: "Transformez plus de visiteurs en clients avec des techniques prouvées.",
+        features: [
+          { title: "A/B testing avancé", description: "Tests systématiques pour optimiser chaque élément" },
+          { title: "UX/UI optimisation", description: "Amélioration de l'expérience utilisateur" },
+          { title: "Copywriting persuasif", description: "Textes qui convertissent vos visiteurs" },
+          { title: "Analytics et suivi", description: "Mesure précise de vos performances" }
+        ]
+      }
+    };
+
+    // Get service ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('id') || 'design-branding';
+    const service = services[serviceId];
+
+    if (service) {
+      document.getElementById('serviceIcon').textContent = service.icon;
+      document.getElementById('serviceTitle').textContent = service.title;
+      document.getElementById('serviceDescription').textContent = service.description;
+      document.getElementById('serviceName').textContent = service.title;
+      document.title = service.title + ' - NOVENE EMPIRE';
+
+      // Load features
+      const featuresGrid = document.getElementById('featuresGrid');
+      service.features.forEach(feature => {
+        const featureCard = document.createElement('div');
+        featureCard.className = 'feature-card';
+        featureCard.innerHTML = `
+          <h3>${feature.title}</h3>
+          <p>${feature.description}</p>
+        `;
+        featuresGrid.appendChild(featureCard);
+      });
+    }
+  </script>
+</body>
+</html>
