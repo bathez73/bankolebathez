@@ -385,6 +385,118 @@
       border-color: #25d366;
     }
 
+    /* ===== MODAL STYLES ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(168, 127, 255, 0.05) 100%);
+      border: 1px solid rgba(100, 200, 255, 0.2);
+      border-radius: 20px;
+      padding: 60px 50px;
+      max-width: 500px;
+      text-align: center;
+      animation: slideUp 0.4s ease-in-out;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: bounceIn 0.6s ease-in-out;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .modal-title {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #64ff96;
+      font-weight: 700;
+    }
+
+    .modal-text {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .modal-subtext {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .modal-button {
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .modal-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.4);
+    }
+
+    .modal-button:active {
+      transform: translateY(0);
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .contact-grid {
@@ -406,6 +518,20 @@
 
       nav {
         display: none;
+      }
+
+      .modal-content {
+        padding: 40px 30px;
+        max-width: 90%;
+        margin: 20px;
+      }
+
+      .modal-title {
+        font-size: 24px;
+      }
+
+      .modal-text {
+        font-size: 14px;
       }
     }
   </style>
@@ -545,6 +671,17 @@
     </div>
   </div>
 
+  <!-- Modal Success -->
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">✅</div>
+      <h2 class="modal-title">Message envoyé !</h2>
+      <p class="modal-text">Votre message a été reçu avec succès.</p>
+      <p class="modal-subtext">Je vais vous répondre sous 24h.</p>
+      <button class="modal-button" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script>
     // Fonction pour afficher/masquer le champ Sujet
@@ -563,17 +700,40 @@
       }
     }
 
+    // Fonction pour ouvrir/fermer la modal
+    function openModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('active');
+    }
+
+    // Fermer la modal en cliquant sur le fond
+    document.getElementById('successModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Fermer la modal avec la touche Échap
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
     // Gestion du formulaire avec Formspree
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
       
       const submitBtn = this.querySelector('.btn-submit');
-      const formMessage = document.getElementById('formMessage');
       const form = this;
       
       submitBtn.disabled = true;
       submitBtn.textContent = 'Envoi en cours...';
-      formMessage.style.display = 'none';
 
       // Envoyer le formulaire via Formspree
       fetch(form.action, {
@@ -585,36 +745,32 @@
       })
       .then(response => {
         if (response.ok) {
-          // ✅ Succès - Vider le formulaire et afficher le message
-          formMessage.className = 'form-message success';
-          formMessage.textContent = '✅ Message envoyé avec succès ! Je vais vous répondre sous 24h.';
-          formMessage.style.display = 'block';
+          // ✅ Succès - Afficher la modal et vider le formulaire
+          openModal();
           
-          // IMPORTANT : Vider TOUS les champs du formulaire
+          // Vider TOUS les champs du formulaire
           form.reset();
           
           // Réinitialiser le champ sujet (le cacher et le vider)
           toggleSubjectField();
           
-          // Masquer le message après 5 secondes
+          // Fermer la modal après 5 secondes automatiquement
           setTimeout(() => {
-            formMessage.style.display = 'none';
+            closeModal();
           }, 5000);
         } else {
-          // ❌ Erreur - Afficher le message d'erreur
+          // ❌ Erreur
           throw new Error('Erreur lors de la soumission');
         }
       })
       .catch(error => {
         console.error('Erreur:', error);
-        formMessage.className = 'form-message error';
-        formMessage.textContent = '❌ Une erreur est survenue. Veuillez réessayer.';
-        formMessage.style.display = 'block';
+        alert('❌ Une erreur est survenue. Veuillez réessayer.');
       })
       .finally(() => {
         // Réactiver le bouton
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Envoyer le message 🚀';
+        submitBtn.textContent = 'Envoyer le message';
       });
     });
   </script>
