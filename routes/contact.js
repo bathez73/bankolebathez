@@ -3,11 +3,32 @@
  * ROUTES - CONTACT
  * =====================================================
  * Gestion du formulaire de contact
- * Includes: Validation, logs, envoi email (placeholder)
+ * Includes: Validation, logs, envoi email avec Nodemailer
  */
 
 const express = require('express');
 const router = express.Router();
+const nodemailer = require('nodemailer');
+
+// Configuration du transporteur email
+// NOTE: Remplacez les valeurs ci-dessous par vos propres identifiants
+// ou utilisez des variables d'environnement
+const emailConfig = {
+    service: 'gmail',
+    auth: {
+        user: process.env.EMAIL_USER || 'bathezb@gmail.com',
+        pass: process.env.EMAIL_PASS // Mot de passe d'application Gmail
+    }
+};
+
+// Créer le transporteur nodemailer
+const transporter = nodemailer.createTransport({
+    service: emailConfig.service,
+    auth: {
+        user: emailConfig.auth.user,
+        pass: emailConfig.auth.pass
+    }
+});
 
 // Stockage temporaire des messages (en production, utiliser une DB)
 const messages = [];
@@ -16,7 +37,7 @@ const messages = [];
  * POST /api/contact
  * Soumettre un message depuis le formulaire de contact
  */
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
     const { name, email, phone, subject, message, service } = req.body;
 
     // Validation des champs requis
@@ -73,44 +94,77 @@ router.post('/', (req, res) => {
     `);
 
     // =====================================================
-    // INTÉGRATION EMAIL (À CONFIGURER)
+    // ENVOI EMAIL AVEC NODEMAILER
     // =====================================================
-    // Pour envoyer des emails réels, utilisez:
-    // - Nodemailer (npm install nodemailer)
-    // - SendGrid, Mailgun, AWS SES, etc.
-    //
-    // Exemple avec Nodemailer:
-    /*
-    const nodemailer = require('nodemailer');
-    
-    const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS
-        }
-    });
-    
-    // Email de confirmation au client
-    await transporter.sendMail({
-        from: 'votre@email.com',
-        to: email,
-        subject: 'Confirmation - Message reçu',
-        html: \`
-            <h1>Merci ${name} !</h1>
-            <p>Votre message a été bien reçu.</p>
-            <p>Je vous répondrai dans les plus brefs délais.</p>
-        \`
-    });
-    
-    // Email de notification pour vous
-    await transporter.sendMail({
-        from: 'votre@email.com',
-        to: 'votre@email.com',
-        subject: \`Nouveau message de \${name}\`,
-        html: \`<p>\${message}</p>\`
-    });
-    */
+    try {
+        // Email de notification pour vous (le propriétaire du portfolio)
+        const ownerMailOptions = {
+            from: emailConfig.auth.user,
+            to: emailConfig.auth.user,
+            subject: `📬 Nouveau message de ${name} - ${subject || 'Demande de contact'}`,
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #64c8ff;">Nouveau message reçu!</h2>
+                    
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <p><strong>👤 Nom:</strong> ${name}</p>
+                        <p><strong>📧 Email:</strong> ${email}</p>
+                        <p><strong>📱 Téléphone:</strong> ${phone || 'Non fourni'}</p>
+                        <p><strong>🏷️ Service:</strong> ${service || 'General'}</p>
+                        <p><strong>📝 Sujet:</strong> ${subject || 'Demande de contact'}</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+                        <h3 style="color: #333;">Message:</h3>
+                        <p style="line-height: 1.6;">${message.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    
+                    <p style="color: #888; font-size: 12px; margin-top: 20px;">
+                        Envoyé depuis votre portfolio - ${new Date().toLocaleString()}
+                    </p>
+                </div>
+            `
+        };
+
+        // Email de confirmation au client
+        const clientMailOptions = {
+            from: emailConfig.auth.user,
+            to: email,
+            subject: '✅ Confirmation - Message reçu | NOVENE EMPIRE',
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #a87fff;">Merci ${name}!</h2>
+                    
+                    <p>Votre message a été bien reçu. Je vous répondrai dans les plus brefs délais, généralement sous 24h.</p>
+                    
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <h3 style="color: #333;">Récapitulatif:</h3>
+                        <p><strong>Sujet:</strong> ${subject || 'Demande de contact'}</p>
+                        <p><strong>Service:</strong> ${service || 'General'}</p>
+                    </div>
+                    
+                    <p>Cordialement,<br><strong>Bathez Bankole</strong><br>NOVENE EMPIRE</p>
+                    
+                    <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+                    <p style="color: #888; font-size: 12px;">
+                        Cet email a été envoyé automatiquement depuis votre formulaire de contact.
+                    </p>
+                </div>
+            `
+        };
+
+        // Envoyer les deux emails en parallèle
+        await Promise.all([
+            transporter.sendMail(ownerMailOptions),
+            transporter.sendMail(clientMailOptions)
+        ]);
+
+        console.log('✅ Emails envoyés avec succès!');
+
+    } catch (emailError) {
+        console.error('❌ Erreur lors de l\'envoi de l\'email:', emailError);
+        // On continue quand même - le message est stocké
+    }
 
     // Réponse успешная
     res.status(201).json({
