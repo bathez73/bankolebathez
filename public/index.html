@@ -123,6 +123,36 @@
       box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
     }
 
+    /* Hamburger Menu - Caché par défaut sur desktop */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: linear-gradient(90deg, #64c8ff, #a87fff);
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
     /* Main Container */
     .container {
       max-width: 1400px;
@@ -936,7 +966,7 @@
         <div class="image-wrapper">
           <div class="image-frame">
             <div class="portfolio-image"></div>
-            <div class="glow"><img src="../Photo de Profil professionnel 2.png" alt=""></div>
+            <div class="glow"><img src="/public/profile.png" alt=""></div>
           </div>
         </div>
       </div>
@@ -1348,6 +1378,23 @@
   </div>
 
   <script>
+    // Toggle Mobile Menu
+    function toggleMenu() {
+      const hamburger = document.querySelector('.hamburger');
+      const nav = document.getElementById('mainNav');
+      
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    }
+
+    // Close menu when clicking on a link
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.hamburger').classList.remove('active');
+        document.getElementById('mainNav').classList.remove('active');
+      });
+    });
+
     // Filter Portfolio
     function filterPortfolio(category) {
       const cards = document.querySelectorAll('.portfolio-card');
