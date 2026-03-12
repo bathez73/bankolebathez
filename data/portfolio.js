@@ -20,7 +20,7 @@ module.exports = [
         technologies: ["Shopify", "React", "Stripe", "Analytics"],
         link: "#",
         featured: true,
-        date: "2024"
+        date: "2023"
     },
     {
         id: "app-reservation",
