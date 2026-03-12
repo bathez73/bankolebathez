@@ -7,9 +7,17 @@
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": ["portfolio", "backend", "api", "express"],
+  "keywords": [
+    "portfolio",
+    "backend",
+    "api",
+    "express"
+  ],
   "author": "Bathez",
   "license": "MIT",
+  "engines": {
+    "node": "18.x"
+  },
   "dependencies": {
     "express": "^4.18.2",
     "cors": "^2.8.5",
