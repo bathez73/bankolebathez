@@ -5,14 +5,10 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build": "echo 'Build complete'"
   },
-  "keywords": [
-    "portfolio",
-    "backend",
-    "api",
-    "express"
-  ],
+  "keywords": ["portfolio", "backend", "api", "express"],
   "author": "Bathez",
   "license": "MIT",
   "engines": {
@@ -24,4 +20,3 @@
     "body-parser": "^1.20.2"
   }
 }
-
