@@ -123,6 +123,36 @@
       box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
     }
 
+    /* Hamburger Menu - Caché par défaut sur desktop */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 200;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: linear-gradient(90deg, #64c8ff, #a87fff);
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
     /* Main Container */
     .container {
       max-width: 1400px;
@@ -211,6 +241,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s;
+      text-decoration: none;
     }
 
     .btn-primary:hover {
@@ -245,7 +276,7 @@
     .image-wrapper {
       position: relative;
       width: 100%;
-      max-width: 250px;
+      max-width: 450px;
       aspect-ratio: 4/5;
     }
 
@@ -276,10 +307,9 @@
     /* Glow effect */
     .glow {
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
+      top: 0%;
+      width: 100%;
+      height: 100%;
       background: radial-gradient(circle, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
       pointer-events: none;
       animation: glow-pulse 3s ease-in-out infinite;
@@ -747,11 +777,56 @@
       }
 
       .content-left h1 {
-        font-size: 36px;
+        font-size: 32px;
+      }
+
+      .content-left p {
+        font-size: 16px;
       }
 
       nav {
         display: none;
+      }
+
+      nav.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 27, 78, 0.98);
+        padding: 20px;
+        gap: 15px;
+        border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+      }
+
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: linear-gradient(90deg, #64c8ff, #a87fff);
+        border-radius: 3px;
+        transition: all 0.3s;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
       }
 
       .features,
@@ -767,21 +842,47 @@
         grid-template-columns: 1fr;
       }
 
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
       .container {
-        padding: 100px 20px 40px;
+        padding: 90px 15px 30px;
       }
 
       header {
         padding: 15px 20px;
       }
 
+      .cta-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .cta-buttons .btn-primary,
+      .cta-buttons .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+
       .portfolio-filters {
-        gap: 10px;
+        gap: 8px;
       }
 
       .filter-btn {
-        font-size: 12px;
-        padding: 10px 15px;
+        font-size: 11px;
+        padding: 8px 12px;
+      }
+
+      .stat-number {
+        font-size: 36px;
+      }
+
+      .portfolio-header h2,
+      .case-studies-header h2,
+      .testimonials-header h2,
+      .cta-section h2 {
+        font-size: 28px;
       }
     }
   </style>
@@ -795,13 +896,18 @@
   <!-- Header -->
   <header>
     <div class="logo">🚀 NOVENE EMPIRE</div>
-    <nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mainNav">
       <a href="#home" class="active">Accueil</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#case-studies">Études de Cas</a>
       <a href="#testimonials">Avis</a>
-      <a href="#contact">Contact</a>
-      <a href="/contact" class="btn-contact">Me contacter</a> REPLACE
+      <a href="/resume">Mon CV</a>
+      <a href="/contact" class="btn-contact">Me contacter</a>
     </nav>
   </header>
 
@@ -837,12 +943,12 @@
             <span>Stratégie Marketing Digital</span>
           </div>
           <div class="service-item">
-            <div class="service-icon">🚀</div>
-            <span>Growth Hacking</span>
+            <div class="service-icon">📸</div>
+            <span>Création de contenus</span>
           </div>
           <div class="service-item">
-            <div class="service-icon">⚡</div>
-            <span>Création de contenus</span>
+            <div class="service-icon">🚀</div>
+            <span>Growth Hacking</span>
           </div>
           <div class="service-item">
             <div class="service-icon">⚡</div>
@@ -851,17 +957,16 @@
         </div>
 
         <div class="cta-buttons">
-          <button class="btn-primary">Collaborer</button>
-          <button class="btn-secondary">Voir mon portfolio</button>
+          <a href="/contact" class="btn-primary">Demander une collaboration ?</a>
         </div>
       </div>
 
-      <!-- Right Side - Image -->
+       <!-- Right Side - Image -->
       <div class="content-right">
         <div class="image-wrapper">
           <div class="image-frame">
-            <div class="portfolio-image">📸</div>
-            <div class="glow" ><img src="./public/profile.png" alt="Moi"></div>
+            <div class="portfolio-image"></div>
+            <div class="glow"><img src="./public/profile.png" alt=""></div>
           </div>
         </div>
       </div>
@@ -1207,7 +1312,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"Grâce à ce projet, nos revenus ont triplé en 6 mois. Une transformation complète de notre présence en ligne. Je recommande vivement !"</p>
           <div class="testimonial-author">
-            <div class="author-name">Marie Dubois</div>
+            <div class="author-name">Marie PADONOU</div>
             <div class="author-role">Propriétaire, Restaurant La Bella</div>
           </div>
         </div>
@@ -1217,7 +1322,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"L'expertise et le professionnalisme ont transformé notre boutique online. Les ventes ont explosé et notre marque est reconnue digitalement."</p>
           <div class="testimonial-author">
-            <div class="author-name">Jean Martin</div>
+            <div class="author-name">Chris MOCTA</div>
             <div class="author-role">Gérant, Boutique Chic & Trendy</div>
           </div>
         </div>
@@ -1227,7 +1332,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"Un résultat incroyable ! Mon chiffre d'affaires a quadruplé grâce à la nouvelle plateforme. C'est un investissement qui en vaut vraiment la peine."</p>
           <div class="testimonial-author">
-            <div class="author-name">Sophie Bernard</div>
+            <div class="author-name">Bernard OSHOFFA</div>
             <div class="author-role">Directrice, FitPro Salle de Sport</div>
           </div>
         </div>
@@ -1237,7 +1342,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"Mon agence a enfin la visibilité qu'elle méritait. Les clients de qualité arrivent naturellement. Merci pour cette transformation !"</p>
           <div class="testimonial-author">
-            <div class="author-name">Nicolas Leclerc</div>
+            <div class="author-name">Nicolas EWE-ATA</div>
             <div class="author-role">Fondateur, Agence MarketFlow</div>
           </div>
         </div>
@@ -1247,7 +1352,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"Les résultats ont dépassé mes attentes. La stratégie est claire, l'exécution est parfaite. Je vois déjà un ROI impressionnant."</p>
           <div class="testimonial-author">
-            <div class="author-name">Fatima Hassan</div>
+            <div class="author-name">Fatima HASSAN</div>
             <div class="author-role">Responsable, Centre EduTech</div>
           </div>
         </div>
@@ -1257,7 +1362,7 @@
           <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
           <p class="testimonial-text">"Professionnel, rapide et efficace. Mon site est magnifique et mes conversions ont augmenté de 300%. Fortement recommandé !"</p>
           <div class="testimonial-author">
-            <div class="author-name">Amara Diallo</div>
+            <div class="author-name">Amara DIALLO</div>
             <div class="author-role">Propriétaire, Cabinet Santé Plus</div>
           </div>
         </div>
@@ -1268,20 +1373,27 @@
     <section id="contact" class="cta-section">
       <h2>Prêt à transformer votre business ?</h2>
       <p>Rejoignez les 100+ entreprises qui ont augmenté leurs revenus grâce à une identité numérique impactante.</p>
-      <button class="btn-primary" style="margin-top: 20px;">Demander une collaboration 🚀</button>
+<a href="/contact" class="btn-primary" style="margin-top: 20px; display: inline-block; text-decoration: none;">Lancez-vous maintenant</a>
     </section>
   </div>
 
   <script>
-    // Navigate to service detail page
-    function goToService(serviceId) {
-      window.location.href = '/service?id=' + serviceId;
+    // Toggle Mobile Menu
+    function toggleMenu() {
+      const hamburger = document.querySelector('.hamburger');
+      const nav = document.getElementById('mainNav');
+      
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
     }
 
-    // Navigate to project detail page
-    function goToProject(projectId) {
-      window.location.href = '/project?id=' + projectId;
-    }
+    // Close menu when clicking on a link
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.hamburger').classList.remove('active');
+        document.getElementById('mainNav').classList.remove('active');
+      });
+    });
 
     // Filter Portfolio
     function filterPortfolio(category) {
@@ -1335,19 +1447,6 @@
           link.classList.add('active');
         }
       });
-    });
-
-    // Make service items clickable
-    document.querySelectorAll('.service-item').forEach((item, index) => {
-      const serviceIds = ['design-branding', 'creation-sites-web', 'applications-mobiles', 'strategie-marketing', 'growth-hacking', 'optimisation-conversion', 'creation-contenus'];
-      item.style.cursor = 'pointer';
-      item.addEventListener('click', () => goToService(serviceIds[index] || serviceIds[0]));
-    });
-
-    // Make portfolio cards clickable
-    document.querySelectorAll('.portfolio-card').forEach((card, index) => {
-      const projectIds = ['e-commerce-fashion', 'app-reservation', 'agence-immobiliere', 'identite-startup', 'marketplace-artisans', 'plateforme-elearning'];
-      card.addEventListener('click', () => goToProject(projectIds[index]));
     });
   </script>
 </body>
