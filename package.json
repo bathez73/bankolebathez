@@ -8,15 +8,21 @@
     "dev": "node server.js",
     "build": "echo 'Build complete'"
   },
-  "keywords": ["portfolio", "backend", "api", "express"],
+  "keywords": [
+    "portfolio",
+    "backend",
+    "api",
+    "express"
+  ],
   "author": "Bathez",
   "license": "MIT",
   "engines": {
     "node": "24.x"
   },
   "dependencies": {
-    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
     "cors": "^2.8.5",
-    "body-parser": "^1.20.2"
+    "express": "^4.18.2",
+    "nodemailer": "^8.0.5"
   }
 }
