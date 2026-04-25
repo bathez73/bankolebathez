@@ -5,100 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio - Identité Numérique & Growth Digital</title>
   <style>
+    /* ====== PATRICK HENG STYLE - RESET & BASE ====== */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f1b4e 100%);
-      color: #ffffff;
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100%;
       overflow-x: hidden;
     }
 
-    /* Background animated shapes */
-    .bg-shape {
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0e1a;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* ====== MAIN LAYOUT ====== */
+    .main {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* ====== PRELOADER ====== */
+    .preloader {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: -1;
+      background: #0a0e1a;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader__spinner {
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(100, 200, 255, 0.2);
+      border-top-color: #64c8ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite ;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ====== WEBGL CONTAINER ====== */
+    .webgl {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .shape-1 {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(150, 100, 255, 0.05) 100%);
-      border-radius: 50%;
-      top: -200px;
-      right: -200px;
-      filter: blur(80px);
-      animation: float 20s ease-in-out infinite;
+    .webgl canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 1;
     }
 
-    .shape-2 {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: linear-gradient(135deg, rgba(100, 150, 255, 0.08) 0%, rgba(200, 100, 255, 0.05) 100%);
-      border-radius: 50%;
-      bottom: -200px;
-      left: -200px;
-      filter: blur(80px);
-      animation: float 25s ease-in-out infinite reverse;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0px) translateX(0px);
-      }
-      50% {
-        transform: translateY(30px) translateX(20px);
-      }
-    }
-
-    /* Header Navigation */
+    /* ====== NAVIGATION (Menu) ====== */
     header {
       position: fixed;
       top: 0;
-      width: 100%;
-      padding: 20px 40px;
+      left: 0;
+      right: 0;
+      padding: 40px 60px;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      background: rgba(15, 27, 78, 0.4);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease;
+      background: rgba(15, 27, 78, 0.3);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(100, 200, 255, 0.1);
     }
 
     .logo {
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 700;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      cursor: pointer;
+      color: #64c8ff;
+      letter-spacing: 2px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease;
+    }
+
+    header.active .logo {
+      opacity: 1;
+      visibility: visible;
     }
 
     nav {
       display: flex;
-      gap: 30px;
+      gap: 40px;
       align-items: center;
     }
 
     nav a {
+      font-size: 14px;
       color: rgba(255, 255, 255, 0.7);
       text-decoration: none;
-      font-size: 14px;
-      transition: color 0.3s;
+      cursor: pointer;
+      transition: color 0.4s ease;
+      font-weight: 500;
     }
 
     nav a:hover,
@@ -108,7 +142,7 @@
 
     .btn-contact {
       padding: 10px 25px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #161deed6 0%, #2013d6 100%);
       color: white;
       border: none;
       border-radius: 25px;
@@ -123,7 +157,7 @@
       box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
     }
 
-    /* Hamburger Menu - Caché par défaut sur desktop */
+    /* Hamburger Menu */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -136,7 +170,7 @@
     .hamburger span {
       width: 25px;
       height: 3px;
-      background: linear-gradient(90deg, #64c8ff, #a87fff);
+      background: linear-gradient(90deg, #64c8ff, #2416c4);
       border-radius: 3px;
       transition: all 0.3s;
     }
@@ -153,44 +187,84 @@
       transform: rotate(-45deg) translate(5px, -6px);
     }
 
-    /* Main Container */
+    /* ====== APP WRAPPER ====== */
+    .app-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .scroll-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ====== CONTAINER ====== */
     .container {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 120px 40px 60px;
+      padding: 140px 60px 100px;
+      opacity: 1;
+      transition: opacity 0.4s ease;
     }
 
-    /* Main Content */
+    /* ====== MAIN CONTENT / HERO ====== */
     .main-content {
+      position: relative;
+      margin-bottom: 120px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
       align-items: center;
-      min-height: calc(100vh - 200px);
+      min-height: 60vh;
     }
 
-    /* Left Content */
     .content-left h1 {
-      font-size: 52px;
-      line-height: 1.2;
-      margin-bottom: 30px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      font-size: 80px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 40px;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #64c8ff 0%, #1118e4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-weight: 700;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .content-left h1.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .highlight {
-      color: #a87fff;
+      color: #2213ce;
     }
 
     .content-left p {
-      font-size: 18px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.8);
-      margin-bottom: 40px;
-      max-width: 500px;
+      font-size: 20px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 50px;
+      max-width: 550px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease 0.2s;
+    }
+
+    .content-left p.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .services {
@@ -205,9 +279,16 @@
       gap: 15px;
       padding: 15px;
       background: rgba(100, 200, 255, 0.05);
-      border-left: 3px solid #a87fff;
+      border-left: 3px solid #140bb6;
       border-radius: 8px;
       transition: all 0.3s;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .service-item.animate {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     .service-item:hover {
@@ -221,8 +302,9 @@
     }
 
     .service-item span {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 17px;
+      color: #ffffff;
+      font-weight: 500;
     }
 
     .cta-buttons {
@@ -233,7 +315,7 @@
 
     .btn-primary {
       padding: 16px 40px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #300eca 0%, #2511b9 100%);
       color: white;
       border: none;
       border-radius: 30px;
@@ -242,6 +324,14 @@
       cursor: pointer;
       transition: all 0.3s;
       text-decoration: none;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .btn-primary.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .btn-primary:hover {
@@ -259,6 +349,13 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .btn-secondary.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .btn-secondary:hover {
@@ -278,6 +375,14 @@
       width: 100%;
       max-width: 450px;
       aspect-ratio: 4/5;
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.8s ease 0.3s;
+    }
+
+    .image-wrapper.animate {
+      opacity: 1;
+      transform: translateX(0);
     }
 
     .image-frame {
@@ -304,10 +409,10 @@
       object-position: center;
     }
 
-    /* Glow effect */
     .glow {
       position: absolute;
-      top: 0%;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       background: radial-gradient(circle, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
@@ -316,22 +421,18 @@
     }
 
     @keyframes glow-pulse {
-      0%, 100% {
-        opacity: 0.5;
-      }
-      50% {
-        opacity: 1;
-      }
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
     }
 
-    /* Features Section */
+    /* ====== FEATURES SECTION ====== */
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 60px;
-      padding-top: 60px;
-      border-top: 1px solid rgba(100, 200, 255, 0.1);
+      gap: 30px;
+      margin-top: 80px;
+      padding-top: 80px;
+      border-top: 1px solid rgba(100, 200, 255, 0.2);
     }
 
     .feature {
@@ -341,6 +442,13 @@
       border: 1px solid rgba(100, 200, 255, 0.1);
       text-align: center;
       transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .feature.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .feature:hover {
@@ -355,18 +463,20 @@
     }
 
     .feature h3 {
-      font-size: 18px;
-      margin-bottom: 10px;
+      font-size: 22px;
+      margin-bottom: 15px;
       color: #64c8ff;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     .feature p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.5;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
     }
 
-    /* Stats Section */
+    /* ====== STATS SECTION ====== */
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -377,24 +487,32 @@
 
     .stat {
       padding: 30px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .stat.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .stat-number {
       font-size: 48px;
       font-weight: 700;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #2c14c5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
     .stat-label {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 10px;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 15px;
+      font-weight: 500;
     }
 
-    /* ======================== PORTFOLIO SECTION ======================== */
+    /* ====== PORTFOLIO SECTION ====== */
     #portfolio {
       margin-top: 100px;
       padding-top: 60px;
@@ -404,22 +522,32 @@
     .portfolio-header {
       text-align: center;
       margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .portfolio-header.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .portfolio-header h2 {
       font-size: 48px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #3a16dc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      font-weight: 700;
     }
 
     .portfolio-header p {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.7);
-      max-width: 600px;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 700px;
       margin: 0 auto;
+      line-height: 1.7;
     }
 
     /* Filter Buttons */
@@ -445,9 +573,9 @@
 
     .filter-btn:hover,
     .filter-btn.active {
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #2f0ec2 0%, #3415e3 100%);
       color: white;
-      border-color: #a87fff;
+      border-color: #2014c5;
     }
 
     /* Portfolio Grid */
@@ -463,8 +591,15 @@
       border: 1px solid rgba(100, 200, 255, 0.1);
       border-radius: 15px;
       overflow: hidden;
-      transition: all 0.3s;
+      transition: all 0.5s ease;
       cursor: pointer;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .portfolio-card.animate {
+      visibility: visible;
+      opacity: 1;
     }
 
     .portfolio-card:hover {
@@ -520,13 +655,19 @@
       font-size: 20px;
       margin-bottom: 10px;
       color: white;
+      font-weight: 600;
+      visibility: hidden;
+    }
+
+    .portfolio-card.animate .portfolio-title {
+      visibility: visible;
     }
 
     .portfolio-description {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.5;
-      margin-bottom: 15px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      margin-bottom: 20px;
     }
 
     .portfolio-stats {
@@ -542,18 +683,18 @@
     }
 
     .stat-mini-value {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       color: #64c8ff;
     }
 
     .stat-mini-label {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.6);
-      margin-top: 5px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 8px;
     }
 
-    /* Case Studies */
+    /* ====== CASE STUDIES SECTION ====== */
     .case-studies-section {
       margin-top: 100px;
       padding-top: 60px;
@@ -563,15 +704,24 @@
     .case-studies-header {
       text-align: center;
       margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .case-studies-header.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .case-studies-header h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #181db4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      font-weight: 700;
     }
 
     .case-studies-grid {
@@ -586,6 +736,13 @@
       border-radius: 15px;
       padding: 40px;
       transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .case-study.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .case-study:hover {
@@ -603,17 +760,19 @@
     .case-study-logo {
       width: 50px;
       height: 50px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #1e11d7 100%);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
+      flex-shrink: 0;
     }
 
     .case-study-name h3 {
       font-size: 18px;
       margin-bottom: 5px;
+      font-weight: 600;
     }
 
     .case-study-name p {
@@ -626,16 +785,17 @@
     }
 
     .case-study-challenge h4 {
-      color: #a87fff;
+      color: #2a13d7;
       font-size: 14px;
       margin-bottom: 10px;
       text-transform: uppercase;
       letter-spacing: 1px;
+      font-weight: 600;
     }
 
     .case-study-challenge p {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.75);
       line-height: 1.6;
     }
 
@@ -652,6 +812,7 @@
       margin-bottom: 15px;
       text-transform: uppercase;
       letter-spacing: 1px;
+      font-weight: 600;
     }
 
     .result-item {
@@ -660,16 +821,17 @@
       gap: 10px;
       margin-bottom: 10px;
       font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .result-item::before {
-      content: '✓';
+      content: '→';
       color: #64c8ff;
       font-weight: 700;
       font-size: 16px;
     }
 
-    /* Testimonials */
+    /* ====== TESTIMONIALS SECTION ====== */
     .testimonials-section {
       margin-top: 100px;
       padding-top: 60px;
@@ -679,15 +841,24 @@
     .testimonials-header {
       text-align: center;
       margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .testimonials-header.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .testimonials-header h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #2d11cf 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      font-weight: 700;
     }
 
     .testimonials-grid {
@@ -702,6 +873,13 @@
       border-radius: 15px;
       padding: 30px;
       transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .testimonial.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .testimonial:hover {
@@ -713,6 +891,7 @@
       color: #ffd700;
       font-size: 16px;
       margin-bottom: 15px;
+      letter-spacing: 2px;
     }
 
     .testimonial-text {
@@ -740,7 +919,7 @@
       margin-top: 5px;
     }
 
-    /* CTA Section */
+    /* ====== CTA SECTION ====== */
     .cta-section {
       margin-top: 100px;
       padding: 60px 40px;
@@ -748,15 +927,24 @@
       border: 1px solid rgba(100, 200, 255, 0.1);
       border-radius: 20px;
       text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .cta-section.animate {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .cta-section h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #321ae8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      font-weight: 700;
     }
 
     .cta-section p {
@@ -768,20 +956,10 @@
       margin-right: auto;
     }
 
-    /* Responsive */
+    /* ====== RESPONSIVE ====== */
     @media (max-width: 768px) {
-      .main-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        min-height: auto;
-      }
-
-      .content-left h1 {
-        font-size: 32px;
-      }
-
-      .content-left p {
-        font-size: 16px;
+      header {
+        padding: 20px 20px;
       }
 
       nav {
@@ -799,34 +977,28 @@
         padding: 20px;
         gap: 15px;
         border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+        z-index: 99;
       }
 
       .hamburger {
         display: flex;
-        flex-direction: column;
-        gap: 5px;
-        cursor: pointer;
-        padding: 5px;
       }
 
-      .hamburger span {
-        width: 25px;
-        height: 3px;
-        background: linear-gradient(90deg, #64c8ff, #a87fff);
-        border-radius: 3px;
-        transition: all 0.3s;
+      .main-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
       }
 
-      .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 6px);
+      .content-left h1 {
+        font-size: 48px;
       }
 
-      .hamburger.active span:nth-child(2) {
-        opacity: 0;
+      .content-left p {
+        font-size: 16px;
       }
 
-      .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -6px);
+      .container {
+        padding: 100px 20px 60px;
       }
 
       .features,
@@ -834,35 +1006,21 @@
         grid-template-columns: 1fr;
       }
 
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .case-studies-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .portfolio-grid,
+      .case-studies-grid,
       .testimonials-grid {
         grid-template-columns: 1fr;
       }
 
-      .container {
-        padding: 90px 15px 30px;
+      .portfolio-header h2,
+      .case-studies-header h2,
+      .testimonials-header h2,
+      .cta-section h2 {
+        font-size: 32px;
       }
 
-      header {
-        padding: 15px 20px;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .cta-buttons .btn-primary,
-      .cta-buttons .btn-secondary {
-        width: 100%;
-        text-align: center;
+      .cta-section {
+        padding: 40px 20px;
       }
 
       .portfolio-filters {
@@ -877,507 +1035,608 @@
       .stat-number {
         font-size: 36px;
       }
-
-      .portfolio-header h2,
-      .case-studies-header h2,
-      .testimonials-header h2,
-      .cta-section h2 {
-        font-size: 28px;
-      }
     }
   </style>
 </head>
 <body>
-  <div class="bg-shape">
-    <div class="shape-1"></div>
-    <div class="shape-2"></div>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="logo">🚀 NOVENE EMPIRE</div>
-    <div class="hamburger" onclick="toggleMenu()">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <nav id="mainNav">
-      <a href="#home" class="active">Accueil</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#case-studies">Études de Cas</a>
-      <a href="#testimonials">Avis</a>
-      <a href="/resume">Mon CV</a>
-      <a href="/contact" class="btn-contact">Me contacter</a>
-    </nav>
-  </header>
-
-  <!-- Main Content -->
-  <div class="container">
-    <!-- Hero Section -->
-    <div id="home" class="main-content">
-      <!-- Left Side -->
-      <div class="content-left">
-        <h1>
-          J'aide les entreprises à augmenter leurs <span class="highlight">revenus</span> grâce à une <span class="highlight">identité numérique impactante</span>
-        </h1>
-
-        <p>
-          Créez une présence digitale puissante qui attire, engage et convertit vos clients. Une identité numérique forte est la clé de la croissance.
-        </p>
-
-        <div class="services" id="services">
-          <div class="service-item">
-            <div class="service-icon">🎨</div>
-            <span>Design & Branding</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">💻</div>
-            <span>Création de Sites Web</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">📱</div>
-            <span>Applications Mobiles</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">📊</div>
-            <span>Stratégie Marketing Digital</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">📸</div>
-            <span>Création de contenus</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">🚀</div>
-            <span>Growth Hacking</span>
-          </div>
-          <div class="service-item">
-            <div class="service-icon">⚡</div>
-            <span>Optimisation de Conversion</span>
-          </div>
-        </div>
-
-        <div class="cta-buttons">
-          <a href="/contact" class="btn-primary">Demander une collaboration ?</a>
-        </div>
-      </div>
-
-       <!-- Right Side - Image -->
-      <div class="content-right">
-        <div class="image-wrapper">
-          <div class="image-frame">
-            <div class="portfolio-image"></div>
-            <div class="glow"><img src="profile.png" alt=""></div>
-          </div>
-        </div>
-      </div>
+  <main class="main is-home-page">
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__spinner"></div>
     </div>
 
-    <!-- Features Section -->
-    <div class="features">
-      <div class="feature">
-        <div class="feature-icon">💡</div>
-        <h3>Innovation</h3>
-        <p>Stratégies créatives et modernes pour faire briller votre marque</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🎯</div>
-        <h3>Résultats Mesurables</h3>
-        <p>Augmentation de la visibilité et des revenus garantie</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🤝</div>
-        <h3>Partenariat</h3>
-        <p>Collaboration étroite pour atteindre vos objectifs</p>
-      </div>
+    <!-- WEBGL CANVAS -->
+    <div class="webgl">
+      <canvas id="webglCanvas"></canvas>
     </div>
 
-    <!-- Stats Section -->
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-number">100+</div>
-        <div class="stat-label">Entreprises aidées</div>
+    <!-- NAVIGATION -->
+    <header id="header">
+      <div class="logo">🚀 NOVENE EMPIRE</div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-      <div class="stat">
-        <div class="stat-number">250%</div>
-        <div class="stat-label">Croissance moyenne</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">98%</div>
-        <div class="stat-label">Clients satisfaits</div>
+      <nav id="mainNav">
+        <a href="#home" class="active">Accueil</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#case-studies">Études de Cas</a>
+        <a href="#testimonials">Avis</a>
+        <a href="/resume">Mon CV</a>
+        <a href="/contact" class="btn-contact">Me contacter</a>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="app-wrapper">
+      <div class="scroll-wrapper" id="scrollWrapper">
+        <!-- HOME SECTION -->
+        <div class="container">
+          <!-- Hero Section -->
+          <div id="home" class="main-content">
+            <!-- Left Side -->
+            <div class="content-left">
+              <h1>
+                J'aide les entreprises à augmenter leurs <span class="highlight">revenus</span> grâce à une <span class="highlight">identité numérique impactante</span>
+              </h1>
+
+              <p>
+                Créez une présence digitale puissante qui attire, engage et convertit vos clients. Une identité numérique forte est la clé de la croissance.
+              </p>
+
+              <div class="services" id="services">
+                <div class="service-item">
+                  <div class="service-icon">🎨</div>
+                  <span>Design & Branding</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">💻</div>
+                  <span>Création de Sites Web</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">📱</div>
+                  <span>Applications Mobiles</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">📊</div>
+                  <span>Stratégie Marketing Digital</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">📸</div>
+                  <span>Création de contenus</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">🚀</div>
+                  <span>Growth Hacking</span>
+                </div>
+                <div class="service-item">
+                  <div class="service-icon">⚡</div>
+                  <span>Optimisation de Conversion</span>
+                </div>
+              </div>
+
+              <div class="cta-buttons">
+                <a href="/contact" class="btn-primary">Demander une collaboration</a>
+              </div>
+            </div>
+
+            <!-- Right Side - Image -->
+            <div class="content-right">
+              <div class="image-wrapper">
+                <div class="image-frame">
+                  <img src="profile.png" alt="">
+                  <div class="glow"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Section -->
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">💡</div>
+              <h3>Innovation</h3>
+              <p>Stratégies créatives et modernes pour faire briller votre marque</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🎯</div>
+              <h3>Résultats Mesurables</h3>
+              <p>Augmentation de la visibilité et des revenus garantie</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🤝</div>
+              <h3>Partenariat</h3>
+              <p>Collaboration étroite pour atteindre vos objectifs</p>
+            </div>
+          </div>
+
+          <!-- Stats Section -->
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-number">100+</div>
+              <div class="stat-label">Entreprises aidées</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">250%</div>
+              <div class="stat-label">Croissance moyenne</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Clients satisfaits</div>
+            </div>
+          </div>
+
+          <!-- PORTFOLIO SECTION -->
+          <section id="portfolio">
+            <div class="portfolio-header">
+              <h2>Mon Portfolio</h2>
+              <p>Décourez les projets sur lesquels j'ai travaillé pour augmenter le chiffre d'affaires de mes clients</p>
+            </div>
+
+            <div class="portfolio-filters">
+              <button class="filter-btn active" onclick="filterPortfolio('all')">Tous</button>
+              <button class="filter-btn" onclick="filterPortfolio('web')">Sites Web</button>
+              <button class="filter-btn" onclick="filterPortfolio('mobile')">Applications</button>
+              <button class="filter-btn" onclick="filterPortfolio('branding')">Branding</button>
+              <button class="filter-btn" onclick="filterPortfolio('ecommerce')">E-Commerce</button>
+            </div>
+
+            <div class="portfolio-grid">
+              <!-- Project 1 -->
+              <div class="portfolio-card" data-category="web,branding">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/online-shopping-online-store-e-commerce-app-interface_53876-121991.jpg?w=740&amp;h=280" alt="E-Commerce Fashion" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Site Web</span>
+                  <h3 class="portfolio-title">E-Commerce Fashion</h3>
+                  <p class="portfolio-description">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">+340%</div>
+                      <div class="stat-mini-label">Conversion</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">50k€</div>
+                      <div class="stat-mini-label">Chiffre d'affaires/mois</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 2 -->
+              <div class="portfolio-card" data-category="mobile">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/smartphone-app-interface_53876-122408.jpg?w=740&amp;h=280" alt="App Réservation" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Application Mobile</span>
+                  <h3 class="portfolio-title">App de Réservation</h3>
+                  <p class="portfolio-description">Application mobile pour la réservation de services avec système de notation et de paiement.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">25k</div>
+                      <div class="stat-mini-label">Utilisateurs actifs</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">4.8/5</div>
+                      <div class="stat-mini-label">Note moyenne</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 3 -->
+              <div class="portfolio-card" data-category="web">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/modern-luxury-residence-with-swimming-pool_53876-113640.jpg?w=740&amp;h=280" alt="Agence Immobilière" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Site Corporate</span>
+                  <h3 class="portfolio-title">Agence Immobilière Digitale</h3>
+                  <p class="portfolio-description">Plateforme immobilière avec visite virtuelle 3D et système de gestion leads automatisé.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">+280%</div>
+                      <div class="stat-mini-label">Lead généré</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">120k</div>
+                      <div class="stat-mini-label">Visiteurs/mois</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 4 -->
+              <div class="portfolio-card" data-category="branding">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-golden-gradient-surface_53876-128541.jpg?w=740&amp;h=280" alt="Branding Startup" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Branding Complet</span>
+                  <h3 class="portfolio-title">Identité Startup Tech</h3>
+                  <p class="portfolio-description">Création de l'identité visuelle complète (logo, charte, guidelines) pour une startup tech.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">50+</div>
+                      <div class="stat-mini-label">Assets créés</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">2.5M$</div>
+                      <div class="stat-mini-label">Levée de fonds</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 5 -->
+              <div class="portfolio-card" data-category="ecommerce">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-shopping-bag-with-clothes-table_53876-127688.jpg?w=740&amp;h=280" alt="Marketplace Artisans" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">E-Commerce</span>
+                  <h3 class="portfolio-title">Marketplace Artisans</h3>
+                  <p class="portfolio-description">Marketplace connectant artisans et clients avec système de commission et gestion multicurrences.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">500+</div>
+                      <div class="stat-mini-label">Vendeurs</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">2.3M€</div>
+                      <div class="stat-mini-label">Volume transactionnel</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project 6 -->
+              <div class="portfolio-card" data-category="web,branding">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/e-learning-education-internet-concept_53876-125404.jpg?w=740&amp;h=280" alt="E-Learning" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Site Web + Branding</span>
+                  <h3 class="portfolio-title">Plateforme E-Learning</h3>
+                  <p class="portfolio-description">Plateforme de formation en ligne avec vidéos, quiz interactifs et certificats digitaux.</p>
+                  <div class="portfolio-stats">
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">10k+</div>
+                      <div class="stat-mini-label">Étudiants</div>
+                    </div>
+                    <div class="stat-mini">
+                      <div class="stat-mini-value">75k€</div>
+                      <div class="stat-mini-label">Revenue/mois</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CASE STUDIES SECTION -->
+          <section id="case-studies" class="case-studies-section">
+            <div class="case-studies-header">
+              <h2>Études de Cas</h2>
+              <p>Comment j'ai transformé ces entreprises et multiplié leurs revenus</p>
+            </div>
+
+            <div class="case-studies-grid">
+              <!-- Case Study 1 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">🍕</div>
+                  <div class="case-study-name">
+                    <h3>Restaurant "La Bella Italia"</h3>
+                    <p>Restaurant en ligne</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Petit restaurant traditionnel sans visibilité online. Seuls 2-3 commandes par jour en ligne, perte de clients face à la concurrence digitale.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">+400% de commandes online</div>
+                  <div class="result-item">25k€ de revenu supplémentaire/mois</div>
+                  <div class="result-item">2000+ clients actifs</div>
+                  <div class="result-item">Livraison gratuite en 48h</div>
+                </div>
+              </div>
+
+              <!-- Case Study 2 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">👗</div>
+                  <div class="case-study-name">
+                    <h3>Boutique Mode "Chic & Trendy"</h3>
+                    <p>E-commerce fashion</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Site e-commerce avec mauvais design et taux de conversion très faible. Abandon de panier à 85%. Zéro stratégie marketing.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">80% réduction abandons panier</div>
+                  <div class="result-item">3.2x augmentation du chiffre d'affaires</div>
+                  <div class="result-item">12k€ → 45k€ revenue/mois</div>
+                  <div class="result-item">4.7/5 avis clients</div>
+                </div>
+              </div>
+
+              <!-- Case Study 3 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">🏥</div>
+                  <div class="case-study-name">
+                    <h3>Cabinet Médical "Santé Plus"</h3>
+                    <p>Services de santé</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Pas de présence online. Difficultés à gérer les rendez-vous. Perte de patients vers les concurrents digitalisés.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">50% de nouveaux patients/mois</div>
+                  <div class="result-item">Réduction de 70% des annulations</div>
+                  <div class="result-item">Système de notification automatique</div>
+                  <div class="result-item">200+ patients gérés/mois</div>
+                </div>
+              </div>
+
+              <!-- Case Study 4 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">🏋️</div>
+                  <div class="case-study-name">
+                    <h3>Salle de Sport "FitPro"</h3>
+                    <p>Fitness & Wellness</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Zéro présence digitale. Difficultés à recruter des adhérents. Communication manuelle et inefficace.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">150 nouveaux adhérents/année</div>
+                  <div class="result-item">45k€ revenu additionnel/an</div>
+                  <div class="result-item">App mobile + site + CRM</div>
+                  <div class="result-item">Rétention clients +60%</div>
+                </div>
+              </div>
+
+              <!-- Case Study 5 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">💼</div>
+                  <div class="case-study-name">
+                    <h3>Agence "MarketFlow"</h3>
+                    <p>Agence marketing</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Site basique et non attractif. Pas de cas d'étude présentés. Difficulté à attirer les clients haut de gamme.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">3x augmentation des demandes</div>
+                  <div class="result-item">150k€ → 500k€ CA/année</div>
+                  <div class="result-item">Portfolio showcase efficace</div>
+                  <div class="result-item">Clients entreprises attractés</div>
+                </div>
+              </div>
+
+              <!-- Case Study 6 -->
+              <div class="case-study">
+                <div class="case-study-company">
+                  <div class="case-study-logo">🎓</div>
+                  <div class="case-study-name">
+                    <h3>Centre Formations "EduTech"</h3>
+                    <p>Plateforme de formation</p>
+                  </div>
+                </div>
+
+                <div class="case-study-challenge">
+                  <h4>Le Problème</h4>
+                  <p>Formations uniquement en présentiel. Capacité limitée. Pas de modèle de scalabilité. Revenu plafonné.</p>
+                </div>
+
+                <div class="case-study-results">
+                  <h4>Les Résultats</h4>
+                  <div class="result-item">Plateforme e-learning lancée</div>
+                  <div class="result-item">3000+ étudiants online</div>
+                  <div class="result-item">80k€ → 250k€ revenue/mois</div>
+                  <div class="result-item">Scalabilité illimitée</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TESTIMONIALS SECTION -->
+          <section id="testimonials" class="testimonials-section">
+            <div class="testimonials-header">
+              <h2>Ce que disent mes clients</h2>
+              <p>Les avis vérifiés de ceux qui ont transformé leur business avec moi</p>
+            </div>
+
+            <div class="testimonials-grid">
+              <!-- Testimonial 1 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Grâce à ce projet, nos revenus ont triplé en 6 mois. Une transformation complète de notre présence en ligne. Je recommande vivement !"</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Marie PADONOU</div>
+                  <div class="author-role">Propriétaire, Restaurant La Bella</div>
+                </div>
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"L'expertise et le professionnalisme ont transformé notre boutique online. Les ventes ont explosé et notre marque est reconnue digitalement."</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Chris MOCTA</div>
+                  <div class="author-role">Gérant, Boutique Chic & Trendy</div>
+                </div>
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Un résultat incroyable ! Mon chiffre d'affaires a quadruplé grâce à la nouvelle plateforme. C'est un investissement qui en vaut vraiment la peine."</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Bernard OSHOFFA</div>
+                  <div class="author-role">Directrice, FitPro Salle de Sport</div>
+                </div>
+              </div>
+
+              <!-- Testimonial 4 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Mon agence a enfin la visibilité qu'elle méritait. Les clients de qualité arrivent naturellement. Merci pour cette transformation !"</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Nicolas EWE-ATA</div>
+                  <div class="author-role">Fondateur, Agence MarketFlow</div>
+                </div>
+              </div>
+
+              <!-- Testimonial 5 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Les résultats ont dépassé mes attentes. La stratégie est claire, l'exécution est parfaite. Je vois déjà un ROI impressionnant."</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Fatima HASSAN</div>
+                  <div class="author-role">Responsable, Centre EduTech</div>
+                </div>
+              </div>
+
+              <!-- Testimonial 6 -->
+              <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Professionnel, rapide et efficace. Mon site est magnifique et mes conversions ont augmenté de 300%. Fortement recommandé !"</p>
+                <div class="testimonial-author">
+                  <div class="author-name">Amara DIALLO</div>
+                  <div class="author-role">Propriétaire, Cabinet Santé Plus</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CTA SECTION -->
+          <section id="contact" class="cta-section">
+            <h2>Prêt à transformer votre business ?</h2>
+            <p>Rejoignez les 100+ entreprises qui ont augmenté leurs revenus grâce à une identité numérique impactante.</p>
+            <a href="/contact" class="btn-primary" style="margin-top: 20px; display: inline-block; text-decoration: none;">Lancez-vous maintenant</a>
+          </section>
+        </div>
       </div>
     </div>
+  </main>
 
-    <!-- ======================== PORTFOLIO SECTION ======================== -->
-    <section id="portfolio">
-      <div class="portfolio-header">
-        <h2>Mon Portfolio</h2>
-        <p>Décourez les projets sur lesquels j'ai travaillé pour augmenter le chiffre d'affaires de mes clients</p>
-      </div>
-
-      <div class="portfolio-filters">
-        <button class="filter-btn active" onclick="filterPortfolio('all')">Tous</button>
-        <button class="filter-btn" onclick="filterPortfolio('web')">Sites Web</button>
-        <button class="filter-btn" onclick="filterPortfolio('mobile')">Applications</button>
-        <button class="filter-btn" onclick="filterPortfolio('branding')">Branding</button>
-        <button class="filter-btn" onclick="filterPortfolio('ecommerce')">E-Commerce</button>
-      </div>
-
-      <div class="portfolio-grid">
-        <!-- Project 1 -->
-        <div class="portfolio-card" data-category="web,branding">
-          <div class="portfolio-image">🌐</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">Site Web</span>
-            <h3 class="portfolio-title">E-Commerce Fashion</h3>
-            <p class="portfolio-description">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">+340%</div>
-                <div class="stat-mini-label">Conversion</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">50k€</div>
-                <div class="stat-mini-label">Chiffre d'affaires/mois</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="portfolio-card" data-category="mobile">
-          <div class="portfolio-image">📱</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">Application Mobile</span>
-            <h3 class="portfolio-title">App de Réservation</h3>
-            <p class="portfolio-description">Application mobile pour la réservation de services avec système de notation et de paiement.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">25k</div>
-                <div class="stat-mini-label">Utilisateurs actifs</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">4.8/5</div>
-                <div class="stat-mini-label">Note moyenne</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="portfolio-card" data-category="web">
-          <div class="portfolio-image">🏢</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">Site Corporate</span>
-            <h3 class="portfolio-title">Agence Immobilière Digitale</h3>
-            <p class="portfolio-description">Plateforme immobilière avec visite virtuelle 3D et système de gestion leads automatisé.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">+280%</div>
-                <div class="stat-mini-label">Lead généré</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">120k</div>
-                <div class="stat-mini-label">Visiteurs/mois</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="portfolio-card" data-category="branding">
-          <div class="portfolio-image">🎨</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">Branding Complet</span>
-            <h3 class="portfolio-title">Identité Startup Tech</h3>
-            <p class="portfolio-description">Création de l'identité visuelle complète (logo, charte, guidelines) pour une startup tech.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">50+</div>
-                <div class="stat-mini-label">Assets créés</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">2.5M$</div>
-                <div class="stat-mini-label">Levée de fonds</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="portfolio-card" data-category="ecommerce">
-          <div class="portfolio-image">🛍️</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">E-Commerce</span>
-            <h3 class="portfolio-title">Marketplace Artisans</h3>
-            <p class="portfolio-description">Marketplace connectant artisans et clients avec système de commission et gestion multicurrences.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">500+</div>
-                <div class="stat-mini-label">Vendeurs</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">2.3M€</div>
-                <div class="stat-mini-label">Volume transactionnel</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="portfolio-card" data-category="web,branding">
-          <div class="portfolio-image">📚</div>
-          <div class="portfolio-content">
-            <span class="portfolio-category">Site Web + Branding</span>
-            <h3 class="portfolio-title">Plateforme E-Learning</h3>
-            <p class="portfolio-description">Plateforme de formation en ligne avec vidéos, quiz interactifs et certificats digitaux.</p>
-            <div class="portfolio-stats">
-              <div class="stat-mini">
-                <div class="stat-mini-value">10k+</div>
-                <div class="stat-mini-label">Étudiants</div>
-              </div>
-              <div class="stat-mini">
-                <div class="stat-mini-value">75k€</div>
-                <div class="stat-mini-label">Revenue/mois</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== CASE STUDIES SECTION ======================== -->
-    <section id="case-studies" class="case-studies-section">
-      <div class="case-studies-header">
-        <h2>Études de Cas</h2>
-        <p>Comment j'ai transformé ces entreprises et multiplié leurs revenus</p>
-      </div>
-
-      <div class="case-studies-grid">
-        <!-- Case Study 1 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">🍕</div>
-            <div class="case-study-name">
-              <h3>Restaurant "La Bella Italia"</h3>
-              <p>Restaurant en ligne</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Petit restaurant traditionnel sans visibilité online. Seuls 2-3 commandes par jour en ligne, perte de clients face à la concurrence digitale.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">+400% de commandes online</div>
-            <div class="result-item">25k€ de revenu supplémentaire/mois</div>
-            <div class="result-item">2000+ clients actifs</div>
-            <div class="result-item">Livraison gratuite en 48h</div>
-          </div>
-        </div>
-
-        <!-- Case Study 2 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">👗</div>
-            <div class="case-study-name">
-              <h3>Boutique Mode "Chic & Trendy"</h3>
-              <p>E-commerce fashion</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Site e-commerce avec mauvais design et taux de conversion très faible. Abandon de panier à 85%. Zéro stratégie marketing.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">80% réduction abandons panier</div>
-            <div class="result-item">3.2x augmentation du chiffre d'affaires</div>
-            <div class="result-item">12k€ → 45k€ revenue/mois</div>
-            <div class="result-item">4.7/5 avis clients</div>
-          </div>
-        </div>
-
-        <!-- Case Study 3 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">🏥</div>
-            <div class="case-study-name">
-              <h3>Cabinet Médical "Santé Plus"</h3>
-              <p>Services de santé</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Pas de présence online. Difficultés à gérer les rendez-vous. Perte de patients vers les concurrents digitalisés.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">50% de nouveaux patients/mois</div>
-            <div class="result-item">Réduction de 70% des annulations</div>
-            <div class="result-item">Système de notification automatique</div>
-            <div class="result-item">200+ patients gérés/mois</div>
-          </div>
-        </div>
-
-        <!-- Case Study 4 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">🏋️</div>
-            <div class="case-study-name">
-              <h3>Salle de Sport "FitPro"</h3>
-              <p>Fitness & Wellness</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Zéro présence digitale. Difficultés à recruter des adhérents. Communication manuelle et inefficace.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">150 nouveaux adhérents/année</div>
-            <div class="result-item">45k€ revenu additionnel/an</div>
-            <div class="result-item">App mobile + site + CRM</div>
-            <div class="result-item">Rétention clients +60%</div>
-          </div>
-        </div>
-
-        <!-- Case Study 5 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">💼</div>
-            <div class="case-study-name">
-              <h3>Agence "MarketFlow"</h3>
-              <p>Agence marketing</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Site basique et non attractif. Pas de cas d'étude présentés. Difficulté à attirer les clients haut de gamme.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">3x augmentation des demandes</div>
-            <div class="result-item">150k€ → 500k€ CA/année</div>
-            <div class="result-item">Portfolio showcase efficace</div>
-            <div class="result-item">Clients entreprises attractés</div>
-          </div>
-        </div>
-
-        <!-- Case Study 6 -->
-        <div class="case-study">
-          <div class="case-study-company">
-            <div class="case-study-logo">🎓</div>
-            <div class="case-study-name">
-              <h3>Centre Formations "EduTech"</h3>
-              <p>Plateforme de formation</p>
-            </div>
-          </div>
-
-          <div class="case-study-challenge">
-            <h4>Le Problème</h4>
-            <p>Formations uniquement en présentiel. Capacité limitée. Pas de modèle de scalabilité. Revenu plafonné.</p>
-          </div>
-
-          <div class="case-study-results">
-            <h4>Les Résultats</h4>
-            <div class="result-item">Plateforme e-learning lancée</div>
-            <div class="result-item">3000+ étudiants online</div>
-            <div class="result-item">80k€ → 250k€ revenue/mois</div>
-            <div class="result-item">Scalabilité illimitée</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== TESTIMONIALS SECTION ======================== -->
-    <section id="testimonials" class="testimonials-section">
-      <div class="testimonials-header">
-        <h2>Ce que disent mes clients</h2>
-        <p>Les avis vérifiés de ceux qui ont transformé leur business avec moi</p>
-      </div>
-
-      <div class="testimonials-grid">
-        <!-- Testimonial 1 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"Grâce à ce projet, nos revenus ont triplé en 6 mois. Une transformation complète de notre présence en ligne. Je recommande vivement !"</p>
-          <div class="testimonial-author">
-            <div class="author-name">Marie PADONOU</div>
-            <div class="author-role">Propriétaire, Restaurant La Bella</div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"L'expertise et le professionnalisme ont transformé notre boutique online. Les ventes ont explosé et notre marque est reconnue digitalement."</p>
-          <div class="testimonial-author">
-            <div class="author-name">Chris MOCTA</div>
-            <div class="author-role">Gérant, Boutique Chic & Trendy</div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"Un résultat incroyable ! Mon chiffre d'affaires a quadruplé grâce à la nouvelle plateforme. C'est un investissement qui en vaut vraiment la peine."</p>
-          <div class="testimonial-author">
-            <div class="author-name">Bernard OSHOFFA</div>
-            <div class="author-role">Directrice, FitPro Salle de Sport</div>
-          </div>
-        </div>
-
-        <!-- Testimonial 4 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"Mon agence a enfin la visibilité qu'elle méritait. Les clients de qualité arrivent naturellement. Merci pour cette transformation !"</p>
-          <div class="testimonial-author">
-            <div class="author-name">Nicolas EWE-ATA</div>
-            <div class="author-role">Fondateur, Agence MarketFlow</div>
-          </div>
-        </div>
-
-        <!-- Testimonial 5 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"Les résultats ont dépassé mes attentes. La stratégie est claire, l'exécution est parfaite. Je vois déjà un ROI impressionnant."</p>
-          <div class="testimonial-author">
-            <div class="author-name">Fatima HASSAN</div>
-            <div class="author-role">Responsable, Centre EduTech</div>
-          </div>
-        </div>
-
-        <!-- Testimonial 6 -->
-        <div class="testimonial">
-          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-          <p class="testimonial-text">"Professionnel, rapide et efficace. Mon site est magnifique et mes conversions ont augmenté de 300%. Fortement recommandé !"</p>
-          <div class="testimonial-author">
-            <div class="author-name">Amara DIALLO</div>
-            <div class="author-role">Propriétaire, Cabinet Santé Plus</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================== CTA SECTION ======================== -->
-    <section id="contact" class="cta-section">
-      <h2>Prêt à transformer votre business ?</h2>
-      <p>Rejoignez les 100+ entreprises qui ont augmenté leurs revenus grâce à une identité numérique impactante.</p>
-<a href="/contact" class="btn-primary" style="margin-top: 20px; display: inline-block; text-decoration: none;">Lancez-vous maintenant</a>
-    </section>
-  </div>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
   <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Preloader animation
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      gsap.to(preloader, {
+        opacity: 0,
+        visibility: 'hidden',
+        duration: 0.6,
+        delay: 0.2,
+        ease: 'power2.inOut'
+      });
+
+      animateIntro();
+    });
+
+    // INTRO ANIMATIONS
+    function animateIntro() {
+      const tl = gsap.timeline();
+
+      // Fade in elements
+      document.querySelector('.content-left h1').classList.add('animate');
+      document.querySelector('.content-left p').classList.add('animate');
+      document.querySelectorAll('.service-item').forEach((el, i) => {
+        setTimeout(() => el.classList.add('animate'), i * 100);
+      });
+      document.querySelectorAll('.btn-primary, .btn-secondary').forEach((el, i) => {
+        setTimeout(() => el.classList.add('animate'), 500 + i * 100);
+      });
+      document.querySelector('.image-wrapper').classList.add('animate');
+    }
+
+    // SCROLL ANIMATIONS
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList.contains('feature')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('stat')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('portfolio-card')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('case-study')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('testimonial')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('portfolio-header')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('case-studies-header')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('testimonials-header')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('cta-section')) {
+            entry.target.classList.add('animate');
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature').forEach(el => observer.observe(el));
+    document.querySelectorAll('.stat').forEach(el => observer.observe(el));
+    document.querySelectorAll('.portfolio-card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.case-study').forEach(el => observer.observe(el));
+    document.querySelectorAll('.testimonial').forEach(el => observer.observe(el));
+    document.querySelector('.portfolio-header') && observer.observe(document.querySelector('.portfolio-header'));
+    document.querySelector('.case-studies-header') && observer.observe(document.querySelector('.case-studies-header'));
+    document.querySelector('.testimonials-header') && observer.observe(document.querySelector('.testimonials-header'));
+    document.querySelector('.cta-section') && observer.observe(document.querySelector('.cta-section'));
+
+    // MENU INTERACTION
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 200) {
+        header.classList.add('active');
+      } else {
+        header.classList.remove('active');
+      }
+    });
+
     // Toggle Mobile Menu
     function toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
@@ -1400,11 +1659,9 @@
       const cards = document.querySelectorAll('.portfolio-card');
       const buttons = document.querySelectorAll('.filter-btn');
 
-      // Update active button
       buttons.forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
 
-      // Filter cards
       cards.forEach(card => {
         const cardCategory = card.dataset.category;
         if (category === 'all' || cardCategory.includes(category)) {
@@ -1436,7 +1693,7 @@
       let current = '';
       sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        if (pageYOffset >= sectionTop - 200) {
+        if (window.scrollY >= sectionTop - 200) {
           current = section.getAttribute('id');
         }
       });
@@ -1448,6 +1705,95 @@
         }
       });
     });
+
+    // Cosmos Node Network Background Animation
+    const canvas = document.getElementById('webglCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    const numParticles = 100;
+
+    class Particle {
+      constructor(x, y, radius, speed) {
+        this.x = x;
+        this.y = y;
+        this.radius = radius;
+        this.speed = speed;
+        this.angle = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+
+        // Bounce off edges
+        if (this.x < 0 || this.x > canvas.width) this.angle = Math.PI - this.angle;
+        if (this.y < 0 || this.y > canvas.height) this.angle = -this.angle;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fill();
+      }
+    }
+
+    // Initialize particles
+    for (let i = 0; i < numParticles; i++) {
+      particles.push(
+        new Particle(
+          Math.random() * canvas.width,
+          Math.random() * canvas.height,
+          Math.random() * 4 + 1,
+          Math.random() * 0.5 + 0.2
+        )
+      );
+    }
+
+    // Connect particles
+    function connectParticles() {
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a + 1; b < particles.length; b++) {
+          const dist = Math.hypot(
+            particles[a].x - particles[b].x,
+            particles[a].y - particles[b].y
+          );
+
+          if (dist < 120) {
+`rgba(255, 255, 255, ${1 - dist / 120})`
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // Animation Loop
+    function animate() {
+ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animate);
+    }
+
+    // Start Animation
+    animate();
   </script>
 </body>
 </html>
