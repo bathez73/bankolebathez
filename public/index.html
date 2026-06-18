@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio - Identité Numérique & Growth Digital</title>
   <style>
+    :root {
+      --bg-primary: #1a2a4a;
+      --bg-secondary: rgba(100, 200, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.9);
+      --accent: #64c8ff;
+      --accent-secondary: #a87fff;
+      --border: rgba(100, 200, 255, 0.1);
+      --border-hover: rgba(168, 127, 255, 0.3);
+    }
+
+    .light-mode {
+      --bg-primary: #f0f4f8;
+      --bg-secondary: rgba(74, 106, 214, 0.08);
+      --text-primary: #1a2a4a;
+      --text-secondary: #2d3748;
+      --accent: #4a6ad6;
+      --accent-secondary: #64c8ff;
+      --border: rgba(74, 106, 214, 0.15);
+      --border-hover: rgba(168, 127, 255, 0.4);
+    }
+
     /* ====== PATRICK HENG STYLE - RESET & BASE ====== */
     * {
       margin: 0;
@@ -20,9 +42,36 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0a0e1a;
-      color: #ffffff;
+      background: var(--bg-primary);
+      color: var(--text-primary);
       line-height: 1.6;
+      position: relative;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ====== NOVENETECH WATERMARK ====== */
+    .novenetech-watermark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .watermark-img {
+      height: 120px;
+      opacity: 0.15;
+      user-select: none;
+    }
+
+    .watermark-row {
+      display: flex;
+      gap: 100px;
+      margin-bottom: 150px;
+      transform: rotate(-15deg);
     }
 
     /* ====== MAIN LAYOUT ====== */
@@ -31,6 +80,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      z-index: 10;
     }
 
     /* ====== PRELOADER ====== */
@@ -40,7 +90,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: #0a0e1a;
+      background: #1a2a4a;
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -100,19 +150,34 @@
       opacity: 1;
       visibility: visible;
       transition: opacity 0.4s ease;
-      background: rgba(15, 27, 78, 0.3);
+      background: rgba(25, 42, 74, 0.3);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .light-mode header {
+      background: rgba(255, 255, 255, 0.8);
     }
 
     .logo {
       font-size: 18px;
       font-weight: 700;
-      color: #64c8ff;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      text-decoration: none;
       letter-spacing: 2px;
-      opacity: 0;
-      visibility: hidden;
+      opacity: 1;
+      visibility: visible;
       transition: opacity 0.4s ease;
+    }
+
+    .logo img {
+      height: 100px !important;
+      max-height: 100px !important;
+      display: block;
     }
 
     header.active .logo {
@@ -142,7 +207,7 @@
 
     .btn-contact {
       padding: 10px 25px;
-      background: linear-gradient(135deg, #161deed6 0%, #2013d6 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 25px;
@@ -153,7 +218,7 @@
     }
 
     .btn-contact:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.05);
       box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
     }
 
@@ -170,7 +235,7 @@
     .hamburger span {
       width: 25px;
       height: 3px;
-      background: linear-gradient(90deg, #64c8ff, #2416c4);
+      background: linear-gradient(90deg, #64c8ff, #5a7ae8);
       border-radius: 3px;
       transition: all 0.3s;
     }
@@ -233,7 +298,7 @@
       line-height: 1.1;
       margin-bottom: 40px;
       letter-spacing: -1px;
-      background: linear-gradient(135deg, #64c8ff 0%, #1118e4 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -248,7 +313,7 @@
     }
 
     .highlight {
-      color: #2213ce;
+      color: #4a6ad6;
     }
 
     .content-left p {
@@ -279,7 +344,7 @@
       gap: 15px;
       padding: 15px;
       background: rgba(100, 200, 255, 0.05);
-      border-left: 3px solid #140bb6;
+      border-left: 3px solid #4a6ad6;
       border-radius: 8px;
       transition: all 0.3s;
       opacity: 0;
@@ -315,7 +380,7 @@
 
     .btn-primary {
       padding: 16px 40px;
-      background: linear-gradient(135deg, #300eca 0%, #2511b9 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 30px;
@@ -335,7 +400,7 @@
     }
 
     .btn-primary:hover {
-      transform: translateY(-3px);
+      transform: translateY(-3px) scale(1.02);
       box-shadow: 0 15px 40px rgba(168, 127, 255, 0.4);
     }
 
@@ -359,6 +424,7 @@
     }
 
     .btn-secondary:hover {
+      transform: translateY(-3px) scale(1.02);
       background: rgba(100, 200, 255, 0.1);
     }
 
@@ -499,7 +565,7 @@
     .stat-number {
       font-size: 48px;
       font-weight: 700;
-      background: linear-gradient(135deg, #64c8ff 0%, #2c14c5 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -510,6 +576,101 @@
       color: rgba(255, 255, 255, 0.9);
       margin-top: 15px;
       font-weight: 500;
+    }
+
+    /* Skills Section */
+    #skills {
+      margin-top: 100px;
+      padding-top: 60px;
+      border-top: 1px solid rgba(100, 200, 255, 0.1);
+    }
+
+    .skills-header {
+      text-align: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .skills-header.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skills-header h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-card {
+      background: rgba(100, 200, 255, 0.05);
+      border: 1px solid rgba(100, 200, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .skill-card.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-card:hover {
+      background: rgba(100, 200, 255, 0.1);
+      border-color: rgba(168, 127, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .skill-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .skill-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .skill-percent {
+      color: #64c8ff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: rgba(100, 200, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #64c8ff 0%, #a87fff 100%);
+      border-radius: 10px;
+      width: 0;
+      transition: width 1.5s ease;
+    }
+
+    .skill-card.animate .skill-progress {
+      width: var(--progress);
     }
 
     /* ====== PORTFOLIO SECTION ====== */
@@ -535,7 +696,7 @@
     .portfolio-header h2 {
       font-size: 48px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #3a16dc 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -573,9 +734,9 @@
 
     .filter-btn:hover,
     .filter-btn.active {
-      background: linear-gradient(135deg, #2f0ec2 0%, #3415e3 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
-      border-color: #2014c5;
+      border-color: #4a6ad6;
     }
 
     /* Portfolio Grid */
@@ -670,6 +831,29 @@
       margin-bottom: 20px;
     }
 
+    .portfolio-tech {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .tech-badge {
+      padding: 5px 10px;
+      background: rgba(74, 106, 214, 0.15);
+      border: 1px solid rgba(74, 106, 214, 0.3);
+      border-radius: 10px;
+      font-size: 11px;
+      color: #64c8ff;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+      background: rgba(74, 106, 214, 0.3);
+      transform: translateY(-2px);
+    }
+
     .portfolio-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -692,6 +876,137 @@
       font-size: 14px;
       color: rgba(255, 255, 255, 0.85);
       margin-top: 8px;
+    }
+
+    /* Parallax effect */
+    .parallax {
+      will-change: transform;
+    }
+
+    /* Animated Cursor */
+    .cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+    }
+
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .cursor.hover {
+      width: 50px;
+      height: 50px;
+      background: rgba(100, 200, 255, 0.2);
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(100, 200, 255, 0.3);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .fab.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(100, 200, 255, 0.4);
+    }
+
+    /* Project Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--bg-primary);
+      border-radius: 20px;
+      max-width: 900px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .modal-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
     }
 
     /* ====== CASE STUDIES SECTION ====== */
@@ -717,7 +1032,7 @@
     .case-studies-header h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #181db4 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -760,7 +1075,7 @@
     .case-study-logo {
       width: 50px;
       height: 50px;
-      background: linear-gradient(135deg, #64c8ff 0%, #1e11d7 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -785,7 +1100,7 @@
     }
 
     .case-study-challenge h4 {
-      color: #2a13d7;
+      color: #4a6ad6;
       font-size: 14px;
       margin-bottom: 10px;
       text-transform: uppercase;
@@ -854,7 +1169,7 @@
     .testimonials-header h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #2d11cf 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -940,7 +1255,7 @@
     .cta-section h2 {
       font-size: 42px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #321ae8 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -973,7 +1288,7 @@
         top: 70px;
         left: 0;
         right: 0;
-        background: rgba(15, 27, 78, 0.98);
+        background: rgba(25, 42, 74, 0.98);
         padding: 20px;
         gap: 15px;
         border-bottom: 1px solid rgba(100, 200, 255, 0.2);
@@ -1008,14 +1323,16 @@
 
       .portfolio-grid,
       .case-studies-grid,
-      .testimonials-grid {
+      .testimonials-grid,
+      .skills-grid {
         grid-template-columns: 1fr;
       }
 
       .portfolio-header h2,
       .case-studies-header h2,
       .testimonials-header h2,
-      .cta-section h2 {
+      .cta-section h2,
+      .skills-header h2 {
         font-size: 32px;
       }
 
@@ -1039,6 +1356,9 @@
   </style>
 </head>
 <body>
+  <!-- NOVENETECH WATERMARK -->
+  <div class="novenetech-watermark" id="watermark"></div>
+  
   <main class="main is-home-page">
     <!-- PRELOADER -->
     <div class="preloader" id="preloader">
@@ -1052,11 +1372,13 @@
 
     <!-- NAVIGATION -->
     <header id="header">
-      <div class="logo">🚀 NOVENE EMPIRE</div>
-      <div class="hamburger" onclick="toggleMenu()">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a href="/" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 100px;"></a>
+      <div class="header-right" style="display: flex; gap: 20px; align-items: center;">
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
       <nav id="mainNav">
         <a href="#home" class="active">Accueil</a>
@@ -1078,7 +1400,7 @@
             <!-- Left Side -->
             <div class="content-left">
               <h1>
-                J'aide les entreprises à augmenter leurs <span class="highlight">revenus</span> grâce à une <span class="highlight">identité numérique impactante</span>
+                J'aide les entreprises à augmenter leurs <span class="highlight" id="typewriter-1"></span> grâce à une <span class="highlight" id="typewriter-2"></span>
               </h1>
 
               <p>
@@ -1154,18 +1476,82 @@
           <!-- Stats Section -->
           <div class="stats">
             <div class="stat">
-              <div class="stat-number">100+</div>
+              <div class="stat-number" data-target="100" data-suffix="+">0</div>
               <div class="stat-label">Entreprises aidées</div>
             </div>
             <div class="stat">
-              <div class="stat-number">250%</div>
+              <div class="stat-number" data-target="250" data-suffix="%">0</div>
               <div class="stat-label">Croissance moyenne</div>
             </div>
             <div class="stat">
-              <div class="stat-number">98%</div>
+              <div class="stat-number" data-target="98" data-suffix="%">0</div>
               <div class="stat-label">Clients satisfaits</div>
             </div>
           </div>
+
+          <!-- Skills Section -->
+          <section id="skills">
+            <div class="skills-header">
+              <h2>Compétences Techniques</h2>
+              <p>Les technologies que j'utilise pour transformer vos idées en réalité</p>
+            </div>
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Next.js</span>
+                  <span class="skill-percent">95%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 95%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">TypeScript</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 90%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">React</span>
+                  <span class="skill-percent">92%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 92%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Node.js</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 85%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Tailwind CSS</span>
+                  <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 90%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">PostgreSQL</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 80%;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <!-- PORTFOLIO SECTION -->
           <section id="portfolio">
@@ -1183,123 +1569,114 @@
             </div>
 
             <div class="portfolio-grid">
+              <!-- Project Le village d'hélène -->
+              <div class="portfolio-card" data-category="web" data-id="le-village-d-helene">
+                <div class="portfolio-image"><img src="/image toho.jpeg" alt="Le village d'hélène" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Site Web</span>
+                  <h3 class="portfolio-title">Le village d'hélène</h3>
+                  <div class="portfolio-tech">
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">JavaScript</span>
+                  </div>
+                  <p class="portfolio-description">Site web développé pour Le village d'hélène, un lodge unique et authentique à Ouidah, Bénin.</p>
+                  <a href="https://lvh.bj" target="_blank" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
+                </div>
+              </div>
+              <!-- Project Majorelle Cotonou -->
+              <div class="portfolio-card" data-category="web" data-id="majorelle-cotonou">
+                <div class="portfolio-image"><img src="/majore.png" alt="Majorelle Cotonou - Maison d'Hôtes" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Site Web</span>
+                  <h3 class="portfolio-title">Majorelle Cotonou</h3>
+                  <div class="portfolio-tech">
+                    <span class="tech-badge">Next.js</span>
+                    <span class="tech-badge">Tailwind CSS</span>
+                    <span class="tech-badge">Vercel</span>
+                  </div>
+                  <p class="portfolio-description">Site web pour Majorelle Cotonou, une maison d'hôtes de charme au cœur de Cotonou, Bénin.</p>
+                  <a href="https://majorelle-project.vercel.app/" target="_blank" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
+                </div>
+              </div>
+              <!-- Project Caisse Hors Ligne -->
+              <div class="portfolio-card" data-category="web" data-id="caisse-hors-ligne">
+                <div class="portfolio-image"><img src="/caisse mobile.png" alt="Caisse Hors Ligne" style="width:100%;height:100%;object-fit:cover;"></div>
+                <div class="portfolio-content">
+                  <span class="portfolio-category">Application Web</span>
+                  <h3 class="portfolio-title">Caisse Hors Ligne</h3>
+                  <div class="portfolio-tech">
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">IndexedDB</span>
+                  </div>
+                  <p class="portfolio-description">Application de caisse hors ligne performante et intuitive pour les commerces.</p>
+                  <a href="https://caisse-hors-ligne.vercel.app/" target="_blank" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
+                </div>
+              </div>
               <!-- Project 1 -->
-              <div class="portfolio-card" data-category="web,branding">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/online-shopping-online-store-e-commerce-app-interface_53876-121991.jpg?w=740&amp;h=280" alt="E-Commerce Fashion" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="web,branding" data-id="ecommerce-fashion">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/online-shopping-online-store-e-commerce-app-interface_53876-121991.jpg?w=740&h=280" alt="E-Commerce Fashion" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">Site Web</span>
                   <h3 class="portfolio-title">E-Commerce Fashion</h3>
                   <p class="portfolio-description">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">+340%</div>
-                      <div class="stat-mini-label">Conversion</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">50k€</div>
-                      <div class="stat-mini-label">Chiffre d'affaires/mois</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
 
               <!-- Project 2 -->
-              <div class="portfolio-card" data-category="mobile">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/smartphone-app-interface_53876-122408.jpg?w=740&amp;h=280" alt="App Réservation" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="mobile" data-id="app-reservation">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/smartphone-app-interface_53876-122408.jpg?w=740&h=280" alt="App Réservation" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">Application Mobile</span>
                   <h3 class="portfolio-title">App de Réservation</h3>
                   <p class="portfolio-description">Application mobile pour la réservation de services avec système de notation et de paiement.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">25k</div>
-                      <div class="stat-mini-label">Utilisateurs actifs</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">4.8/5</div>
-                      <div class="stat-mini-label">Note moyenne</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
 
               <!-- Project 3 -->
-              <div class="portfolio-card" data-category="web">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/modern-luxury-residence-with-swimming-pool_53876-113640.jpg?w=740&amp;h=280" alt="Agence Immobilière" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="web" data-id="agence-immobiliere">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/modern-luxury-residence-with-swimming-pool_53876-113640.jpg?w=740&h=280" alt="Agence Immobilière" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">Site Corporate</span>
                   <h3 class="portfolio-title">Agence Immobilière Digitale</h3>
                   <p class="portfolio-description">Plateforme immobilière avec visite virtuelle 3D et système de gestion leads automatisé.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">+280%</div>
-                      <div class="stat-mini-label">Lead généré</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">120k</div>
-                      <div class="stat-mini-label">Visiteurs/mois</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
 
               <!-- Project 4 -->
-              <div class="portfolio-card" data-category="branding">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-golden-gradient-surface_53876-128541.jpg?w=740&amp;h=280" alt="Branding Startup" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="branding" data-id="identite-startup-tech">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-golden-gradient-surface_53876-128541.jpg?w=740&h=280" alt="Branding Startup" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">Branding Complet</span>
                   <h3 class="portfolio-title">Identité Startup Tech</h3>
                   <p class="portfolio-description">Création de l'identité visuelle complète (logo, charte, guidelines) pour une startup tech.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">50+</div>
-                      <div class="stat-mini-label">Assets créés</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">2.5M$</div>
-                      <div class="stat-mini-label">Levée de fonds</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
 
               <!-- Project 5 -->
-              <div class="portfolio-card" data-category="ecommerce">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-shopping-bag-with-clothes-table_53876-127688.jpg?w=740&amp;h=280" alt="Marketplace Artisans" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="ecommerce" data-id="marketplace-artisans">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/closeup-shot-shopping-bag-with-clothes-table_53876-127688.jpg?w=740&h=280" alt="Marketplace Artisans" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">E-Commerce</span>
                   <h3 class="portfolio-title">Marketplace Artisans</h3>
                   <p class="portfolio-description">Marketplace connectant artisans et clients avec système de commission et gestion multicurrences.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">500+</div>
-                      <div class="stat-mini-label">Vendeurs</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">2.3M€</div>
-                      <div class="stat-mini-label">Volume transactionnel</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
 
               <!-- Project 6 -->
-              <div class="portfolio-card" data-category="web,branding">
-<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/e-learning-education-internet-concept_53876-125404.jpg?w=740&amp;h=280" alt="E-Learning" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div class="portfolio-card" data-category="web,branding" data-id="plateforme-elearning">
+<div class="portfolio-image"><img src="https://img.freepik.com/free-photo/e-learning-education-internet-concept_53876-125404.jpg?w=740&h=280" alt="E-Learning" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="portfolio-content">
                   <span class="portfolio-category">Site Web + Branding</span>
                   <h3 class="portfolio-title">Plateforme E-Learning</h3>
                   <p class="portfolio-description">Plateforme de formation en ligne avec vidéos, quiz interactifs et certificats digitaux.</p>
-                  <div class="portfolio-stats">
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">10k+</div>
-                      <div class="stat-mini-label">Étudiants</div>
-                    </div>
-                    <div class="stat-mini">
-                      <div class="stat-mini-value">75k€</div>
-                      <div class="stat-mini-label">Revenue/mois</div>
-                    </div>
-                  </div>
+                  <a href="#" style="color: #64c8ff; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Voir le site →</a>
                 </div>
               </div>
             </div>
@@ -1591,6 +1968,11 @@
           }
           if (entry.target.classList.contains('stat')) {
             entry.target.classList.add('animate');
+            const counter = entry.target.querySelector('.stat-number');
+            if (counter && !counter.dataset.animated) {
+              counter.dataset.animated = 'true';
+              animateCounter(counter);
+            }
           }
           if (entry.target.classList.contains('portfolio-card')) {
             entry.target.classList.add('animate');
@@ -1613,12 +1995,27 @@
           if (entry.target.classList.contains('cta-section')) {
             entry.target.classList.add('animate');
           }
+          if (entry.target.classList.contains('skills-header')) {
+            entry.target.classList.add('animate');
+          }
+          if (entry.target.classList.contains('skill-card')) {
+            entry.target.classList.add('animate');
+          }
         }
       });
     }, observerOptions);
 
     document.querySelectorAll('.feature').forEach(el => observer.observe(el));
     document.querySelectorAll('.stat').forEach(el => observer.observe(el));
+    document.querySelectorAll('.portfolio-card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.case-study').forEach(el => observer.observe(el));
+    document.querySelectorAll('.testimonial').forEach(el => observer.observe(el));
+    document.querySelectorAll('.portfolio-header').forEach(el => observer.observe(el));
+    document.querySelectorAll('.case-studies-header').forEach(el => observer.observe(el));
+    document.querySelectorAll('.testimonials-header').forEach(el => observer.observe(el));
+    document.querySelectorAll('.cta-section').forEach(el => observer.observe(el));
+    document.querySelectorAll('.skills-header').forEach(el => observer.observe(el));
+    document.querySelectorAll('.skill-card').forEach(el => observer.observe(el));
     document.querySelectorAll('.portfolio-card').forEach(el => observer.observe(el));
     document.querySelectorAll('.case-study').forEach(el => observer.observe(el));
     document.querySelectorAll('.testimonial').forEach(el => observer.observe(el));
@@ -1653,6 +2050,8 @@
         document.getElementById('mainNav').classList.remove('active');
       });
     });
+
+
 
     // Filter Portfolio
     function filterPortfolio(category) {
@@ -1794,6 +2193,217 @@ ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
 
     // Start Animation
     animate();
+
+    // Typewriter Effect
+    function typeWriter(element, text, speed = 50, callback = null) {
+      let i = 0;
+      element.innerHTML = "";
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          if (callback) callback();
+        }
+      }
+      type();
+    }
+
+    // Counter Animation
+    function animateCounter(element) {
+      const target = parseInt(element.dataset.target);
+      const suffix = element.dataset.suffix || '';
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target + suffix;
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current) + suffix;
+        }
+      }, 16);
+    }
+
+    // Launch Typewriter
+    window.addEventListener("load", () => {
+      const el1 = document.getElementById("typewriter-1");
+      const el2 = document.getElementById("typewriter-2");
+      typeWriter(el1, "revenus", 70, () => {
+        typeWriter(el2, "identité numérique impactante", 60);
+      });
+    });
+
+    // Parallax Effect
+    function handleParallax() {
+      const scrollY = window.scrollY;
+      const parallaxElements = document.querySelectorAll('.parallax');
+      parallaxElements.forEach((el, index) => {
+        const speed = 0.2 + (index * 0.1);
+        el.style.transform = `translateY(${scrollY * speed}px)`;
+      });
+    }
+    window.addEventListener('scroll', handleParallax);
+
+    // Animated Cursor
+    const cursor = document.createElement('div');
+    cursor.className = 'cursor';
+    const cursorDot = document.createElement('div');
+    cursorDot.className = 'cursor-dot';
+    document.body.appendChild(cursor);
+    document.body.appendChild(cursorDot);
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX - 10 + 'px';
+      cursor.style.top = e.clientY - 10 + 'px';
+      cursorDot.style.left = e.clientX - 2.5 + 'px';
+      cursorDot.style.top = e.clientY - 2.5 + 'px';
+    });
+
+    const hoverElements = document.querySelectorAll('a, button, .portfolio-card, .btn-primary, .btn-secondary');
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // Floating Action Button
+    const fab = document.createElement('button');
+    fab.className = 'fab';
+    fab.innerHTML = '↑';
+    fab.setAttribute('aria-label', 'Retour en haut');
+    document.body.appendChild(fab);
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        fab.classList.add('visible');
+      } else {
+        fab.classList.remove('visible');
+      }
+    });
+
+    fab.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Project Modal
+    const modalOverlay = document.createElement('div');
+    modalOverlay.className = 'modal-overlay';
+    modalOverlay.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" style="background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Détails du projet</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalOverlay);
+
+    // Project data
+    const projectsData = {
+      'le-village-d-helene': {
+        title: 'Le Village d\'Hélène',
+        image: '/image toho.jpeg',
+        description: 'Site web complet pour Le Village d\'Hélène, un lodge unique et authentique à Ouidah, Bénin. Le site inclut une présentation des chambres, les services offerts, et un système de réservation.',
+        technologies: ['HTML', 'CSS', 'JavaScript'],
+        link: 'https://lvh.bj',
+        location: 'Ouidah, Bénin'
+      },
+      'majorelle-cotonou': {
+        title: 'Majorelle Cotonou',
+        image: '/majore.png',
+        description: 'Site web moderne pour Majorelle Cotonou, une maison d\'hôtes de charme au cœur de Cotonou. Design élégant avec animations fluides et expérience utilisateur optimale.',
+        technologies: ['Next.js', 'Tailwind CSS', 'Vercel'],
+        link: 'https://majorelle-project.vercel.app/',
+        location: 'Cotonou, Bénin'
+      },
+      'caisse-hors-ligne': {
+        title: 'Caisse Hors Ligne',
+        image: '/caisse mobile.png',
+        description: 'Application de caisse hors ligne performante et intuitive pour les commerces. Fonctionne sans connexion internet et synchronise les données automatiquement.',
+        technologies: ['React', 'TypeScript', 'IndexedDB'],
+        link: 'https://caisse-hors-ligne.vercel.app/',
+        location: 'Cotonou, Bénin'
+      }
+    };
+
+    function openModal(projectId) {
+      const project = projectsData[projectId];
+      if (!project) return;
+      
+      const modalTitle = modalOverlay.querySelector('.modal-title');
+      const modalBody = modalOverlay.querySelector('.modal-body');
+      
+      modalTitle.textContent = project.title;
+      modalBody.innerHTML = `
+        <img src="${project.image}" alt="${project.title}" class="modal-image">
+        <p style="margin-bottom: 20px; color: var(--text-secondary);">${project.description}</p>
+        <p style="margin-bottom: 15px;"><strong style="color: #64c8ff;">Technologies :</strong> ${project.technologies.join(', ')}</p>
+        <p style="margin-bottom: 15px;"><strong style="color: #64c8ff;">Localisation :</strong> ${project.location}</p>
+        ${project.link ? `<a href="${project.link}" target="_blank" class="btn-primary" style="text-decoration: none; display: inline-block;">Voir le site</a>` : ''}
+      `;
+      
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalOverlay.querySelector('.modal-close').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Add click listeners to portfolio cards
+    document.querySelectorAll('.portfolio-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('a')) {
+          const projectId = card.dataset.id;
+          openModal(projectId);
+        }
+      });
+    });
+
+    // Generate Novenetech Watermark
+    function generateWatermark() {
+      const watermark = document.getElementById('watermark');
+      const rows = 10;
+      const cols = 10;
+      
+      for (let i = 0; i < rows; i++) {
+        const row = document.createElement('div');
+        row.className = 'watermark-row';
+        row.style.marginTop = i * 100 + 'px';
+        row.style.marginLeft = (i % 2 === 0 ? 0 : -200) + 'px';
+        
+        for (let j = 0; j < cols; j++) {
+          const img = document.createElement('img');
+          img.src = '/novenetech fond transparent.png';
+          img.alt = 'Novenetech';
+          img.className = 'watermark-img';
+          row.appendChild(img);
+        }
+        
+        watermark.appendChild(row);
+      }
+    }
+    
+    generateWatermark();
   </script>
 </body>
 </html>

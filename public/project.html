@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projet - NOVENE EMPIRE</title>
+  <title>Projet - Novenetech</title>
   <style>
     * {
       margin: 0;
@@ -13,10 +13,36 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f1b4e 100%);
+      background: linear-gradient(135deg, #1a2a4a 0%, #2a3a5a 50%, #254274 100%);
       color: #ffffff;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ====== NOVENETECH WATERMARK ====== */
+    .novenetech-watermark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .watermark-img {
+      height: 120px;
+      opacity: 0.15;
+      user-select: none;
+    }
+
+    .watermark-row {
+      display: flex;
+      gap: 100px;
+      margin-bottom: 150px;
+      transform: rotate(-15deg);
     }
 
     /* Background animated shapes */
@@ -73,7 +99,7 @@
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(15, 27, 78, 0.4);
+      background: rgba(25, 42, 74, 0.4);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(100, 200, 255, 0.1);
     }
@@ -87,6 +113,12 @@
       background-clip: text;
       cursor: pointer;
       text-decoration: none;
+    }
+
+    .logo img {
+      height: 100px !important;
+      max-height: 100px !important;
+      display: block;
     }
 
     nav {
@@ -384,6 +416,9 @@
   </style>
 </head>
 <body>
+  <!-- NOVENETECH WATERMARK -->
+  <div class="novenetech-watermark" id="watermark"></div>
+  
   <div class="bg-shape">
     <div class="shape-1"></div>
     <div class="shape-2"></div>
@@ -391,7 +426,7 @@
 
   <!-- Header -->
   <header>
-    <a href="/" class="logo">🚀 NOVENE EMPIRE</a>
+    <a href="/" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 100px;"></a>
     <nav>
       <a href="/">Accueil</a>
       <a href="/#services">Services</a>
@@ -486,6 +521,48 @@
   <script>
     // Portfolio project data
     const projects = {
+      "le-village-d-helene": {
+        title: "Le village d'hélène",
+        category: "Site Web",
+        description: "Site web développé pour Le village d'hélène, un lodge unique et authentique à Ouidah, Bénin.",
+        longDesc: "Projet de développement web pour Le village d'hélène, un lodge authentique et paisible niché à Ouidah, Bénin. Création d'une présence en ligne élégante et fonctionnelle.",
+        results: "Site web live et accessible.",
+        image: "/image toho.jpeg",
+        icon: null,
+        stats: ["Live", "2025", "Ouidah, Bénin"],
+        client: "Le village d'hélène",
+        services: "Développement Web",
+        year: "2025",
+        tech: "HTML, CSS, JavaScript"
+      },
+      "caisse-hors-ligne": {
+        title: "Caisse Hors Ligne",
+        category: "Application Web",
+        description: "Application de caisse hors ligne performante et intuitive pour les commerces.",
+        longDesc: "Développement d'une application de caisse hors ligne complète avec gestion des ventes, des produits, et des rapports. Optimisée pour fonctionner sans connexion internet.",
+        results: "Application live et accessible à https://caisse-hors-ligne.vercel.app/.",
+        image: "/caisse mobile.png",
+        icon: null,
+        stats: ["Live", "2026", "En ligne"],
+        client: "Projet personnel",
+        services: "Développement Web",
+        year: "2026",
+        tech: "HTML, CSS, JavaScript, Vercel"
+      },
+      "majorelle-cotonou": {
+        title: "Majorelle Cotonou",
+        category: "Site Web",
+        description: "Site web pour Majorelle Cotonou, une maison d'hôtes de charme au cœur de Cotonou, Bénin.",
+        longDesc: "Développement du site web pour Majorelle Cotonou, une maison d'hôtes authentique et paisible nichée dans le quartier Jericho de Cotonou. Un lieu alliant confort moderne et atmosphère tropicale, avec un jardin luxuriant et des services personnalisés.",
+        results: "Site web live et accessible à https://majorelle-project.vercel.app/.",
+        image: "/majore.png",
+        icon: null,
+        stats: ["Live", "2024", "Cotonou, Bénin"],
+        client: "Majorelle Cotonou",
+        services: "Développement Web",
+        year: "2024",
+        tech: "HTML, CSS, JavaScript, Vercel"
+      },
       "e-commerce-fashion": {
         title: "E-Commerce Fashion",
         category: "Site Web",
@@ -578,7 +655,14 @@
       document.getElementById('projectDescription').textContent = project.description;
       document.getElementById('projectLongDesc').textContent = project.longDesc;
       document.getElementById('projectResults').textContent = project.results;
-      document.getElementById('projectImage').textContent = project.icon;
+      
+      const projectImageEl = document.getElementById('projectImage');
+      if (project.image) {
+        projectImageEl.innerHTML = `<img src="${project.image}" alt="${project.title}" style="width:100%;height:100%;object-fit:cover;border-radius:20px;">`;
+      } else if (project.icon) {
+        projectImageEl.textContent = project.icon;
+      }
+      
       document.getElementById('stat1').textContent = project.stats[0];
       document.getElementById('stat2').textContent = project.stats[1];
       document.getElementById('stat3').textContent = project.stats[2];
@@ -586,8 +670,36 @@
       document.getElementById('servicesUsed').textContent = project.services;
       document.getElementById('projectYear').textContent = project.year;
       document.getElementById('techStack').textContent = project.tech;
-      document.title = project.title + ' - NOVENE EMPIRE';
+      document.title = project.title + ' - Novenetech';
     }
+  </script>
+  
+  <!-- Generate Novenetech Watermark -->
+  <script>
+    function generateWatermark() {
+      const watermark = document.getElementById('watermark');
+      const rows = 10;
+      const cols = 10;
+      
+      for (let i = 0; i < rows; i++) {
+        const row = document.createElement('div');
+        row.className = 'watermark-row';
+        row.style.marginTop = i * 100 + 'px';
+        row.style.marginLeft = (i % 2 === 0 ? 0 : -200) + 'px';
+        
+        for (let j = 0; j < cols; j++) {
+          const img = document.createElement('img');
+          img.src = '/novenetech fond transparent.png';
+          img.alt = 'Novenetech';
+          img.className = 'watermark-img';
+          row.appendChild(img);
+        }
+        
+        watermark.appendChild(row);
+      }
+    }
+    
+    generateWatermark();
   </script>
 </body>
 </html>

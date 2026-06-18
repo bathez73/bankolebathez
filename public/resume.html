@@ -5,20 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Bathez BANKOLE</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         :root {
             --primary: #2c3e50;
             --secondary: #2980b9;
             --accent: #e67e22;
             --text: #333;
             --bg: #f4f7f6;
+            --primary-blue: #64c8ff;
+            --bg-dark: #1a2a4a;
         }
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.5;
             color: var(--text);
-            background-color: var(--bg);
+            background-color: var(--bg-dark);
             margin: 0;
-            padding: 40px 20px;
+            padding: 120px 20px 40px 20px;
+        }
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(25, 42, 74, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+            z-index: 1000;
+        }
+        .logo img {
+            height: 80px;
+            display: block;
+        }
+        .back-btn {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            background: var(--primary-blue);
+            color: #fff;
         }
         .container {
             max-width: 850px;
@@ -28,7 +66,7 @@
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
         }
-        header {
+        header.resume-header {
             text-align: center;
             border-bottom: 3px solid var(--primary);
             padding-bottom: 25px;
@@ -95,8 +133,14 @@
     </style>
 </head>
 <body>
+    <header class="site-header">
+        <a href="/" class="logo">
+            <img src="/novenetech fond transparent.png" alt="Novenetech">
+        </a>
+        <a href="/" class="back-btn">← Retour à l'accueil</a>
+    </header>
     <div class="container">
-        <header>
+        <header class="resume-header">
             <h1>BANKOLE KALLON BATHEZ O.</h1>
             <div class="tagline">Consultant Business Management & Développeur Full Stack IA</div>
             <div class="contact-info">

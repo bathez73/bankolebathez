@@ -7,6 +7,18 @@
 
 module.exports = [
     {
+        id: "lvh-bj",
+        title: "lvh.bj",
+        description: "Site web développé pour lvh.bj, une entreprise basée au Bénin.",
+        category: "Site Web",
+        categories: ["web"],
+        image: "🌐",
+        technologies: ["HTML", "CSS", "JavaScript"],
+        link: "https://lvh.bj",
+        featured: true,
+        date: "2025"
+    },
+    {
         id: "ecommerce-fashion",
         title: "E-Commerce Fashion",
         description: "Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.",
