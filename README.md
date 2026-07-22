@@ -1,4 +1,4 @@
-# 🚀 Portfolio Backend - Bathez
+# 🚀 Portfolio - BANKOLE Bathez
 
 Backend API complet pour le portfolio dynamique.
 
