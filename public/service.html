@@ -141,7 +141,7 @@
 
     .btn-contact {
       padding: 10px 25px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 25px;
@@ -153,14 +153,14 @@
 
     .btn-contact:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.3);
     }
 
     /* Main Container */
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 120px 40px 60px;
+      padding: 220px 40px 60px;
     }
 
     /* Breadcrumb */
@@ -192,6 +192,9 @@
       font-size: 80px;
       margin-bottom: 20px;
       display: block;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px auto;
     }
 
     .service-header h1 {
@@ -337,7 +340,7 @@
 
     .btn-primary {
       padding: 16px 40px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 30px;
@@ -350,7 +353,7 @@
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(168, 127, 255, 0.4);
+      box-shadow: 0 15px 40px rgba(74, 106, 214, 0.4);
     }
 
     .btn-secondary {
@@ -382,11 +385,16 @@
       }
 
       .container {
-        padding: 100px 20px 40px;
+        padding: 180px 20px 40px;
       }
 
       header {
         padding: 15px 20px;
+      }
+
+      .logo img {
+        height: 70px !important;
+        max-height: 70px !important;
       }
 
       nav {
@@ -434,7 +442,7 @@
 
     <!-- Service Header -->
     <div class="service-header">
-      <span class="service-icon" id="serviceIcon">🎨</span>
+      <span class="service-icon" id="serviceIcon"><svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
       <h1 id="serviceTitle">Design & Branding</h1>
       <p id="serviceDescription">Création d'identités visuelles uniques qui racontent votre histoire de marque</p>
     </div>
@@ -479,7 +487,7 @@
       <h2>Prêt à démarrer votre projet ?</h2>
       <p>Discutons de vos besoins et voyons comment je peux vous aider à atteindre vos objectifs.</p>
       <div class="cta-buttons">
-        <a href="/contact" class="btn-primary">Démarrer maintenant 🚀</a>
+        <a href="/contact" class="btn-primary">Démarrer maintenant</a>
         <a href="/#portfolio" class="btn-secondary">Voir mes réalisations</a>
       </div>
     </div>
@@ -489,7 +497,7 @@
     // Service data
     const services = {
       "design-branding": {
-        icon: "🎨",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
         title: "Design & Branding",
         description: "Création d'identités visuelles uniques qui racontent votre histoire de marque et vous différencient de la concurrence.",
         features: [
@@ -500,7 +508,7 @@
         ]
       },
       "creation-sites-web": {
-        icon: "💻",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M20 3H4c-1.11 0-2 .89-2 2v12c0 1.1.89 2 2 2h4v2h8v-2h4c1.1 0 1.99-.9 1.99-2L22 5c0-1.11-.9-2-2-2zm0 14H4V5h16v12z"/></svg>',
         title: "Création de Sites Web",
         description: "Sites web modernes, performants et optimisés pour la conversion qui reflète votre expertise.",
         features: [
@@ -511,7 +519,7 @@
         ]
       },
       "applications-mobiles": {
-        icon: "📱",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.09-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>',
         title: "Applications Mobiles",
         description: "Applications natives et hybrides pour engager vos clients partout et à tout moment.",
         features: [
@@ -522,7 +530,7 @@
         ]
       },
       "strategie-marketing": {
-        icon: "📊",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
         title: "Stratégie Marketing Digital",
         description: "Plans marketing complets pour maximiser votre visibilité et vos revenus.",
         features: [
@@ -533,7 +541,7 @@
         ]
       },
       "growth-hacking": {
-        icon: "🚀",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M4.5 18.5h15v-2h-15v2zm0-10h15v-2h-15v2zm1.5 5h12v-2H6v2z"/></svg>',
         title: "Growth Hacking",
         description: "Tactiques innovantes et créatives pour accélérer votre croissance rapidement.",
         features: [
@@ -544,7 +552,7 @@
         ]
       },
       "optimisation-conversion": {
-        icon: "⚡",
+        icon: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M13 3L4 14h7v7l9-11h-7V3z"/></svg>',
         title: "Optimisation de Conversion",
         description: "Transformez plus de visiteurs en clients avec des techniques prouvées.",
         features: [
@@ -562,7 +570,7 @@
     const service = services[serviceId];
 
     if (service) {
-      document.getElementById('serviceIcon').textContent = service.icon;
+      document.getElementById('serviceIcon').innerHTML = service.icon;
       document.getElementById('serviceTitle').textContent = service.title;
       document.getElementById('serviceDescription').textContent = service.description;
       document.getElementById('serviceName').textContent = service.title;

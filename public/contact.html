@@ -141,7 +141,7 @@
 
     .btn-contact {
       padding: 10px 25px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 25px;
@@ -153,14 +153,14 @@
 
     .btn-contact:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.3);
     }
 
     /* Main Container */
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 120px 40px 60px;
+      padding: 220px 40px 60px;
     }
 
     .page-title {
@@ -171,7 +171,7 @@
     .page-title h1 {
       font-size: 48px;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -236,8 +236,8 @@
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #a87fff;
-      box-shadow: 0 0 20px rgba(168, 127, 255, 0.2);
+      border-color: #64c8ff;
+      box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
     }
 
     .form-group textarea {
@@ -257,7 +257,7 @@
     .btn-submit {
       width: 100%;
       padding: 18px 40px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 30px;
@@ -269,7 +269,7 @@
 
     .btn-submit:hover {
       transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(168, 127, 255, 0.4);
+      box-shadow: 0 15px 40px rgba(74, 106, 214, 0.4);
     }
 
     .btn-submit:disabled {
@@ -326,7 +326,7 @@
     .contact-item svg {
       width: 24px;
       height: 24px;
-      fill: #a87fff;
+      fill: #64c8ff;
     }
 
     .contact-item span {
@@ -364,10 +364,10 @@
     }
 
     .social-link:hover {
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
-      border-color: #a87fff;
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
+      border-color: #4a6ad6;
       transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.3);
     }
 
     .social-link svg {
@@ -447,7 +447,7 @@
     }
 
     .modal-content {
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(168, 127, 255, 0.05) 100%);
+      background: linear-gradient(135deg, rgba(100, 200, 255, 0.12) 0%, rgba(74, 106, 214, 0.08) 100%);
       border: 1px solid rgba(100, 200, 255, 0.2);
       border-radius: 20px;
       padding: 60px 50px;
@@ -510,7 +510,7 @@
 
     .modal-button {
       padding: 15px 40px;
-      background: linear-gradient(135deg, #a87fff 0%, #c84fff 100%);
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
       color: white;
       border: none;
       border-radius: 30px;
@@ -522,7 +522,7 @@
 
     .modal-button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(168, 127, 255, 0.4);
+      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.4);
     }
 
     .modal-button:active {
@@ -541,11 +541,16 @@
       }
 
       .container {
-        padding: 100px 20px 40px;
+        padding: 180px 20px 40px;
       }
 
       header {
         padding: 15px 20px;
+      }
+
+      .logo img {
+        height: 70px !important;
+        max-height: 70px !important;
       }
 
       nav {
@@ -709,7 +714,9 @@
   <!-- Modal Success -->
   <div id="successModal" class="modal-overlay">
     <div class="modal-content">
-      <div class="modal-icon">✅</div>
+      <div class="modal-icon">
+                  <svg viewBox="0 0 24 24" style="width: 60px; height: 60px; fill: #64ff96;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
       <h2 class="modal-title">Message envoyé !</h2>
       <p class="modal-text">Votre message a été reçu avec succès.</p>
       <p class="modal-subtext">Je vais vous répondre sous 24h.</p>

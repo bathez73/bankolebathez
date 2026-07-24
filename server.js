@@ -62,9 +62,9 @@ app.get('/api/home', (req, res) => {
                 { number: "98%", label: "Clients satisfaits" }
             ],
             features: [
-                { icon: "💡", title: "Innovation", description: "Stratégies créatives et modernes pour faire briller votre marque" },
-                { icon: "🎯", title: "Résultats Mesurables", description: "Augmentation de la visibilité et des revenus garantie" },
-                { icon: "🤝", title: "Partenariat", description: "Collaboration étroite pour atteindre vos objectifs" }
+                { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>', title: "Innovation", description: "Stratégies créatives et modernes pour faire briller votre marque" },
+                { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>', title: "Résultats Mesurables", description: "Augmentation de la visibilité et des revenus garantie" },
+                { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>', title: "Partenariat", description: "Collaboration étroite pour atteindre vos objectifs" }
             ]
         }
     });
@@ -231,9 +231,9 @@ app.get('/api/all', (req, res) => {
                     { number: "98%", label: "Clients satisfaits" }
                 ],
                 features: [
-                    { icon: "💡", title: "Innovation", description: "Stratégies créatives et modernes" },
-                    { icon: "🎯", title: "Résultats Mesurables", description: "Augmentation garantie" },
-                    { icon: "🤝", title: "Partenariat", description: "Collaboration étroite" }
+                    { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>', title: "Innovation", description: "Stratégies créatives et modernes" },
+                    { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>', title: "Résultats Mesurables", description: "Augmentation garantie" },
+                    { icon: '<svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#64c8ff;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>', title: "Partenariat", description: "Collaboration étroite" }
                 ]
             },
             services: servicesData,

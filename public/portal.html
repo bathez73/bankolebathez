@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portail - Novenetech</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue-primary: #4a6ad6;
+      --blue-secondary: #64c8ff;
+      --blue-accent: #5a7ae8;
+      --bg-dark: #0a1628;
+      --bg-darker: #050d1a;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-darker);
+      color: white;
+      position: relative;
+    }
+
+    /* ===== PARTICULES EN ARRIÈRE-PLAN ===== */
+    #particlesCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    /* ===== GRADIENT BACKGROUND ===== */
+    .bg-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, var(--bg-darker) 0%, #0e1a30 50%, var(--bg-dark) 100%);
+    }
+
+    /* ===== CONTENEUR PRINCIPAL ===== */
+    .portal-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* ===== LOGO + TITRE ===== */
+    .portal-header {
+      text-align: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.3s forwards;
+    }
+
+    .portal-logo {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 30px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 10px 40px rgba(100, 200, 255, 0.3));
+    }
+
+    .portal-logo::before {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent,
+        var(--blue-secondary),
+        transparent 30%,
+        var(--blue-primary),
+        transparent 60%,
+        var(--blue-accent),
+        transparent 100%
+      );
+      animation: spin 8s linear infinite;
+      z-index: -1;
+      opacity: 0.6;
+      filter: blur(8px);
+    }
+
+    .portal-logo::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid rgba(100, 200, 255, 0.3);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .portal-title {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--blue-secondary) 0%, var(--blue-primary) 50%, var(--blue-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 60px rgba(100, 200, 255, 0.3);
+    }
+
+    .portal-subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 400;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ===== PORTE / PORTAL STRUCTURE ===== */
+    .gate-wrapper {
+      position: relative;
+      width: min(700px, 90vw);
+      height: min(380px, 50vh);
+      margin-bottom: 60px;
+      perspective: 1200px;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.6s forwards;
+    }
+
+    .gate-frame {
+      position: absolute;
+      inset: 0;
+      border: 3px solid rgba(100, 200, 255, 0.3);
+      border-radius: 20px;
+      pointer-events: none;
+      box-shadow:
+        0 0 40px rgba(100, 200, 255, 0.15) inset,
+        0 0 60px rgba(74, 106, 214, 0.15);
+    }
+
+    .gate-portal {
+      position: absolute;
+      inset: 20px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at center, rgba(100, 200, 255, 0.2) 0%, rgba(74, 106, 214, 0.08) 50%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gate-portal::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(100, 200, 255, 0.08) 0deg 10deg,
+          transparent 10deg 20deg
+        );
+      animation: spin 20s linear infinite;
+      opacity: 0.6;
+    }
+
+    .gate-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .gate-tagline {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .gate-tagline span {
+      color: var(--blue-secondary);
+      font-weight: 700;
+    }
+
+    /* ===== VOLETS DE LA PORTE ===== */
+    .gate-panels {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: opacity 0.6s ease;
+    }
+
+    .gate-panels.opened {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gate-panel {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(25, 42, 74, 0.95) 0%, rgba(15, 28, 52, 0.98) 100%);
+      position: relative;
+      transition: transform 1.4s cubic-bezier(0.7, 0, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    .gate-panel.left {
+      border-right: 1px solid rgba(100, 200, 255, 0.2);
+      transform-origin: left center;
+    }
+
+    .gate-panel.right {
+      border-left: 1px solid rgba(100, 200, 255, 0.2);
+      transform-origin: right center;
+    }
+
+    .gate-panels.opened .gate-panel.left {
+      transform: rotateY(-110deg);
+    }
+
+    .gate-panels.opened .gate-panel.right {
+      transform: rotateY(110deg);
+    }
+
+    .gate-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(100, 200, 255, 0.1) 50%,
+        transparent 100%
+      );
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .gate-panel.left::before {
+      right: 0;
+    }
+
+    .gate-panel.right::before {
+      left: 0;
+      animation-delay: 1.5s;
+    }
+
+    /* ===== BOUTON D'ENTRÉE ===== */
+    .enter-button {
+      position: relative;
+      padding: 18px 60px;
+      font-size: 17px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-accent) 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:
+        0 10px 40px rgba(74, 106, 214, 0.5),
+        0 0 60px rgba(100, 200, 255, 0.25);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.9s forwards, glow 2.5s ease-in-out 1.8s infinite;
+    }
+
+    .enter-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      transition: left 0.6s ease;
+    }
+
+    .enter-button:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow:
+        0 20px 60px rgba(74, 106, 214, 0.6),
+        0 0 80px rgba(100, 200, 255, 0.4);
+    }
+
+    .enter-button:hover::before {
+      left: 100%;
+    }
+
+    .enter-button:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .enter-button.loading {
+      pointer-events: none;
+      padding-right: 80px;
+    }
+
+    .enter-button .spinner {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .enter-button.loading .spinner {
+      opacity: 1;
+    }
+
+    /* ===== FOOTER TEXTE ===== */
+    .portal-footer {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 13px;
+      letter-spacing: 2px;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s ease-out 1.2s forwards;
+    }
+
+    /* ===== TRANSITION DE SORTIE ===== */
+    .portal-container.exiting {
+      animation: exitFade 0.8s ease forwards;
+    }
+
+    .bg-gradient.exiting,
+    #particlesCanvas.exiting {
+      animation: exitFade 0.8s ease forwards;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        box-shadow:
+          0 10px 40px rgba(74, 106, 214, 0.5),
+          0 0 60px rgba(100, 200, 255, 0.25);
+      }
+      50% {
+        box-shadow:
+          0 10px 50px rgba(74, 106, 214, 0.7),
+          0 0 90px rgba(100, 200, 255, 0.5);
+      }
+    }
+
+    @keyframes exitFade {
+      to {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .portal-logo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .portal-title {
+        font-size: 36px;
+      }
+
+      .portal-subtitle {
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+
+      .portal-header {
+        margin-bottom: 40px;
+      }
+
+      .gate-wrapper {
+        width: 92vw;
+        height: 45vh;
+        margin-bottom: 40px;
+      }
+
+      .gate-tagline {
+        font-size: 16px;
+      }
+
+      .enter-button {
+        padding: 16px 40px;
+        font-size: 15px;
+      }
+
+      .portal-footer {
+        font-size: 11px;
+        bottom: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portal-title {
+        font-size: 30px;
+      }
+
+      .gate-tagline {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background gradient -->
+  <div class="bg-gradient" id="bgGradient"></div>
+
+  <!-- Particules canvas -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- Contenu principal du portail -->
+  <div class="portal-container" id="portalContainer">
+    <!-- Header : Logo + Titre -->
+    <div class="portal-header">
+      <div class="portal-logo">
+        <img src="/novenetech fond transparent.png" alt="Novenetech Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'font-size:80px; font-weight:800; background:linear-gradient(135deg,#64c8ff,#4a6ad6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;\'>N</div>'">
+      </div>
+      <h1 class="portal-title">NOVENETECH</h1>
+      <p class="portal-subtitle">Portail Digital</p>
+    </div>
+
+    <!-- Porte avec volets -->
+    <div class="gate-wrapper">
+      <div class="gate-frame"></div>
+
+      <!-- Contenu visible entre les volets -->
+      <div class="gate-portal">
+        <div class="gate-content">
+          <p class="gate-tagline">
+            Bienvenue dans l'univers de <span>l'innovation digitale</span>.<br>
+            Solutions sur-mesure, <span>IA</span>, automatisation & croissance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Volets -->
+      <div class="gate-panels" id="gatePanels">
+        <div class="gate-panel left"></div>
+        <div class="gate-panel right"></div>
+      </div>
+    </div>
+
+    <!-- Bouton d'entrée -->
+    <button class="enter-button" id="enterButton">
+      <span>Entrer dans le portail</span>
+      <span class="spinner"></span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="portal-footer">
+    © 2026 NOVENETECH — TOUS DROITS RÉSERVÉS
+  </div>
+
+  <script>
+    // ===== PARTICULES =====
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 50 : 100;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40; // bleus
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.opacity})`;
+        ctx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push(new Particle());
+    }
+
+    // Lignes entre particules proches
+    function drawConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      drawConnections();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ===== LOGIQUE DU PORTAIL =====
+    const enterButton = document.getElementById('enterButton');
+    const gatePanels = document.getElementById('gatePanels');
+    const portalContainer = document.getElementById('portalContainer');
+    const bgGradient = document.getElementById('bgGradient');
+
+    let entered = false;
+
+    function enterPortal() {
+      if (entered) return;
+      entered = true;
+
+      // État loading
+      enterButton.classList.add('loading');
+
+      // 1. Ouverture des volets
+      setTimeout(() => {
+        gatePanels.classList.add('opened');
+      }, 300);
+
+      // 2. Fade out après ouverture
+      setTimeout(() => {
+        portalContainer.classList.add('exiting');
+        bgGradient.classList.add('exiting');
+        canvas.classList.add('exiting');
+      }, 1300);
+
+      // 3. Redirection
+      setTimeout(() => {
+        window.location.href = '/home';
+      }, 2000);
+    }
+
+    enterButton.addEventListener('click', enterPortal);
+
+    // Entrée au clavier (Entrée)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        enterPortal();
+      }
+    });
+
+    // Petit effet de parallaxe au mouvement de la souris
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      portalContainer.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>
