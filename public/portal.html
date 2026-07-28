@@ -71,7 +71,7 @@
     /* ===== LOGO + TITRE ===== */
     .portal-header {
       text-align: center;
-      margin-bottom: 60px;
+      margin-bottom: 0;
       opacity: 0;
       animation: fadeInUp 1.2s ease-out 0.3s forwards;
     }
@@ -84,6 +84,47 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .portal-logo:hover {
+      transform: scale(1.08);
+    }
+
+    .portal-logo:hover::before {
+      opacity: 0.65;
+      filter: blur(10px);
+      animation-duration: 4s;
+    }
+
+    .portal-logo:hover::after {
+      border-color: rgba(100, 200, 255, 0.7);
+      opacity: 1;
+      animation-duration: 1.5s;
+    }
+
+    .portal-logo.loading {
+      pointer-events: none;
+      transform: scale(1.15);
+    }
+
+    .portal-logo.loading::before {
+      animation-duration: 1.5s;
+      opacity: 1;
+      filter: blur(15px);
+    }
+
+    .portal-logo.loading::after {
+      animation-duration: 0.8s;
+      border-color: rgba(100, 200, 255, 0.9);
+      opacity: 1;
+      box-shadow: 0 0 60px rgba(100, 200, 255, 0.6);
+    }
+
+    .portal-logo.loading img {
+      animation-duration: 1.5s;
+      filter: drop-shadow(0 0 30px rgba(100, 200, 255, 0.6));
     }
 
     .portal-logo img {
@@ -91,7 +132,7 @@
       height: 100%;
       object-fit: contain;
       animation: float 4s ease-in-out infinite;
-      filter: drop-shadow(0 10px 40px rgba(100, 200, 255, 0.3));
+      filter: drop-shadow(0 8px 20px rgba(100, 200, 255, 0.18));
     }
 
     .portal-logo::before {
@@ -112,8 +153,8 @@
       );
       animation: spin 8s linear infinite;
       z-index: -1;
-      opacity: 0.6;
-      filter: blur(8px);
+      opacity: 0.45;
+      filter: blur(6px);
     }
 
     .portal-logo::after {
@@ -126,250 +167,26 @@
       animation: pulse 2.5s ease-in-out infinite;
     }
 
-    .portal-title {
-      font-size: 52px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 15px;
-      background: linear-gradient(135deg, var(--blue-secondary) 0%, var(--blue-primary) 50%, var(--blue-accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-shadow: 0 0 60px rgba(100, 200, 255, 0.3);
-    }
-
-    .portal-subtitle {
-      font-size: 18px;
+    .portal-hint {
+      margin-top: 18px;
+      font-size: 14px;
       color: rgba(255, 255, 255, 0.65);
-      font-weight: 400;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    /* ===== PORTE / PORTAL STRUCTURE ===== */
-    .gate-wrapper {
-      position: relative;
-      width: min(700px, 90vw);
-      height: min(380px, 50vh);
-      margin-bottom: 60px;
-      perspective: 1200px;
-      opacity: 0;
-      animation: fadeInUp 1.2s ease-out 0.6s forwards;
-    }
-
-    .gate-frame {
-      position: absolute;
-      inset: 0;
-      border: 3px solid rgba(100, 200, 255, 0.3);
-      border-radius: 20px;
-      pointer-events: none;
-      box-shadow:
-        0 0 40px rgba(100, 200, 255, 0.15) inset,
-        0 0 60px rgba(74, 106, 214, 0.15);
-    }
-
-    .gate-portal {
-      position: absolute;
-      inset: 20px;
-      border-radius: 15px;
-      background:
-        radial-gradient(circle at center, rgba(100, 200, 255, 0.2) 0%, rgba(74, 106, 214, 0.08) 50%, transparent 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .gate-portal::before {
-      content: '';
-      position: absolute;
-      width: 200%;
-      height: 200%;
-      background:
-        repeating-conic-gradient(
-          from 0deg,
-          rgba(100, 200, 255, 0.08) 0deg 10deg,
-          transparent 10deg 20deg
-        );
-      animation: spin 20s linear infinite;
-      opacity: 0.6;
-    }
-
-    .gate-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 30px;
-    }
-
-    .gate-tagline {
-      font-size: 20px;
-      color: rgba(255, 255, 255, 0.9);
       font-weight: 500;
-      line-height: 1.6;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .gate-tagline span {
-      color: var(--blue-secondary);
-      font-weight: 700;
-    }
-
-    /* ===== VOLETS DE LA PORTE ===== */
-    .gate-panels {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      border-radius: 20px;
-      overflow: hidden;
-      transition: opacity 0.6s ease;
-    }
-
-    .gate-panels.opened {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .gate-panel {
-      flex: 1;
-      background: linear-gradient(135deg, rgba(25, 42, 74, 0.95) 0%, rgba(15, 28, 52, 0.98) 100%);
-      position: relative;
-      transition: transform 1.4s cubic-bezier(0.7, 0, 0.3, 1);
-      transform-style: preserve-3d;
-    }
-
-    .gate-panel.left {
-      border-right: 1px solid rgba(100, 200, 255, 0.2);
-      transform-origin: left center;
-    }
-
-    .gate-panel.right {
-      border-left: 1px solid rgba(100, 200, 255, 0.2);
-      transform-origin: right center;
-    }
-
-    .gate-panels.opened .gate-panel.left {
-      transform: rotateY(-110deg);
-    }
-
-    .gate-panels.opened .gate-panel.right {
-      transform: rotateY(110deg);
-    }
-
-    .gate-panel::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(100, 200, 255, 0.1) 50%,
-        transparent 100%
-      );
-      animation: shimmer 3s ease-in-out infinite;
-    }
-
-    .gate-panel.left::before {
-      right: 0;
-    }
-
-    .gate-panel.right::before {
-      left: 0;
-      animation-delay: 1.5s;
-    }
-
-    /* ===== BOUTON D'ENTRÉE ===== */
-    .enter-button {
-      position: relative;
-      padding: 18px 60px;
-      font-size: 17px;
-      font-weight: 700;
-      color: white;
-      background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-accent) 100%);
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow:
-        0 10px 40px rgba(74, 106, 214, 0.5),
-        0 0 60px rgba(100, 200, 255, 0.25);
       letter-spacing: 1px;
-      text-transform: uppercase;
+    }
+
+    .portal-footer {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 13px;
+      letter-spacing: 2px;
+      z-index: 10;
       opacity: 0;
-      animation: fadeInUp 1.2s ease-out 0.9s forwards, glow 2.5s ease-in-out 1.8s infinite;
-    }
-
-    .enter-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.3),
-        transparent
-      );
-      transition: left 0.6s ease;
-    }
-
-    .enter-button:hover {
-      transform: translateY(-4px) scale(1.06);
-      box-shadow:
-        0 20px 60px rgba(74, 106, 214, 0.7),
-        0 0 100px rgba(100, 200, 255, 0.5);
-    }
-
-    .enter-button:hover::before {
-      left: 100%;
-    }
-
-    .enter-button:active {
-      transform: translateY(-2px) scale(1.02);
-    }
-
-    .enter-button.loading {
-      pointer-events: none;
-      padding-right: 80px;
-    }
-
-    .enter-button .spinner {
-      position: absolute;
-      right: 30px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border: 3px solid rgba(255, 255, 255, 0.3);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .enter-button.loading .spinner {
-      opacity: 1;
-    }
-
-    /* Ripple effect */
-    .enter-button .ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.3);
-      transform: scale(0);
-      animation: rippleAnim 0.6s linear;
-      pointer-events: none;
-    }
-
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
+      animation: fadeIn 1s ease-out 1.2s forwards;
     }
 
     /* ===== WARP TUNNEL ===== */
@@ -421,42 +238,6 @@
       height: 100%;
     }
 
-    /* ===== FLASH LUMINEUX (son visuel) ===== */
-    #lightFlash {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: radial-gradient(circle at center, rgba(200, 230, 255, 0.95), rgba(100, 200, 255, 0.7));
-      opacity: 0;
-      pointer-events: none;
-      border-radius: 0;
-    }
-
-    #lightFlash.flashing {
-      animation: flashAnim 0.5s ease-out forwards;
-    }
-
-    @keyframes flashAnim {
-      0%   { opacity: 0; }
-      15%  { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* ===== FOOTER TEXTE ===== */
-    .portal-footer {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      color: rgba(255, 255, 255, 0.35);
-      font-size: 13px;
-      letter-spacing: 2px;
-      z-index: 10;
-      opacity: 0;
-      animation: fadeIn 1s ease-out 1.2s forwards;
-    }
-
     /* ===== TRANSITION DE SORTIE ===== */
     .portal-container.exiting {
       animation: exitFade 0.8s ease forwards;
@@ -485,8 +266,8 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
+      0%, 100% { transform: translateY(0) scale(1.06); }
+      50% { transform: translateY(-12px) scale(1.06); }
     }
 
     @keyframes pulse {
@@ -503,11 +284,6 @@
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
-    }
-
-    @keyframes shimmer {
-      0%, 100% { opacity: 0; }
-      50% { opacity: 1; }
     }
 
     @keyframes glow {
@@ -537,32 +313,15 @@
         height: 140px;
       }
 
-      .portal-title {
-        font-size: 36px;
-      }
-
-      .portal-subtitle {
-        font-size: 14px;
-        letter-spacing: 2px;
-      }
-
       .portal-header {
-        margin-bottom: 40px;
+        margin-bottom: 0;
       }
 
-      .gate-wrapper {
-        width: 92vw;
-        height: 45vh;
-        margin-bottom: 40px;
-      }
-
-      .gate-tagline {
-        font-size: 16px;
-      }
-
-      .enter-button {
-        padding: 16px 40px;
-        font-size: 15px;
+      .portal-hint {
+        font-size: 13px;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .portal-footer {
@@ -572,12 +331,8 @@
     }
 
     @media (max-width: 480px) {
-      .portal-title {
-        font-size: 30px;
-      }
-
-      .gate-tagline {
-        font-size: 15px;
+      .portal-hint {
+        font-size: 12.5px;
       }
     }
   </style>
@@ -591,47 +346,17 @@
 
   <!-- Contenu principal du portail -->
   <div class="portal-container" id="portalContainer">
-    <!-- Header : Logo + Titre -->
     <div class="portal-header">
-      <div class="portal-logo">
+      <div class="portal-logo" id="portalLogo">
         <img src="/novenetech fond transparent.png" alt="Novenetech Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'font-size:80px; font-weight:800; background:linear-gradient(135deg,#64c8ff,#4a6ad6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;\'>N</div>'">
       </div>
-      <h1 class="portal-title">NOVENETECH</h1>
-      <p class="portal-subtitle">Portail Digital</p>
+      <p class="portal-hint">Cliquez pour rentrer dans l'univers du digital.</p>
     </div>
-
-    <!-- Porte avec volets -->
-    <div class="gate-wrapper">
-      <div class="gate-frame"></div>
-
-      <!-- Contenu visible entre les volets -->
-      <div class="gate-portal">
-        <div class="gate-content">
-          <p class="gate-tagline">
-            Bienvenue dans l'univers de <span>l'innovation digitale</span>.<br>
-            Solutions sur-mesure, <span>IA</span>, automatisation & croissance.
-          </p>
-        </div>
-      </div>
-
-      <!-- Volets -->
-      <div class="gate-panels" id="gatePanels">
-        <div class="gate-panel left"></div>
-        <div class="gate-panel right"></div>
-      </div>
-    </div>
-
-    <!-- Bouton d'entrée -->
-    <button class="enter-button" id="enterButton">
-      <span>Entrer dans le portail</span>
-      <span class="spinner"></span>
-    </button>
   </div>
 
   <!-- Warp Tunnel Canvas -->
   <canvas id="warpCanvas"></canvas>
 
-  <!-- Footer -->
   <div class="portal-footer">
     © 2026 NOVENETECH — TOUS DROITS RÉSERVÉS
   </div>
@@ -804,8 +529,8 @@
     }
 
     // ===== RIPPLE EFFECT =====
-    const enterButton = document.getElementById('enterButton');
-    enterButton.addEventListener('mousedown', function(e) {
+    const portalLogo = document.getElementById('portalLogo');
+    portalLogo.addEventListener('mousedown', function(e) {
       const rect = this.getBoundingClientRect();
       const ripple = document.createElement('span');
       ripple.className = 'ripple';
@@ -818,17 +543,16 @@
     });
 
     // ===== LOGIQUE DU PORTAIL =====
-    const gatePanels = document.getElementById('gatePanels');
     const portalContainer = document.getElementById('portalContainer');
     const bgGradient = document.getElementById('bgGradient');
 
     let entered = false;
 
-    function enterPortal() {
+    function enterPortal(targetHref = '/home') {
       if (entered) return;
       entered = true;
 
-      enterButton.classList.add('loading');
+      portalLogo.classList.add('loading');
 
       // 1. Convergence des particules vers le centre
       convergingToCenter = true;
@@ -851,37 +575,27 @@
       setTimeout(() => { flash.style.opacity = '1'; }, 300);
       setTimeout(() => { flash.style.opacity = '0'; }, 450);
 
-      // 2. Ouverture des volets
+      // 2. Démarrer le warp tunnel
       setTimeout(() => {
         clearInterval(accel);
-        gatePanels.classList.add('opened');
-      }, 400);
+        startWarp();
+      }, 650);
 
-      // 3. Démarrer le warp tunnel
-      setTimeout(() => { startWarp(); }, 700);
-
-      // 4. Fade out du container
+      // 3. Fade out du container
       setTimeout(() => {
         portalContainer.classList.add('exiting');
         bgGradient.classList.add('exiting');
         canvas.classList.add('exiting');
-      }, 900);
+      }, 850);
 
-      // 5. Redirection
+      // 4. Redirection
       setTimeout(() => {
-        window.location.href = '/home';
-      }, 1800);
+        window.location.href = targetHref;
+      }, 1700);
     }
 
-    enterButton.addEventListener('click', enterPortal);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Enter') enterPortal(); });
-
-    // Parallaxe souris
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      portalContainer.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-    });
+    portalLogo.addEventListener('click', () => enterPortal('/home'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Enter') enterPortal('/home'); });
   </script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="msvalidate.01" content="0A06005DE1CBE52652469CA8DC664501"/>
   <title>Bathez Bankole — Consultant Digital & Développeur Full Stack IA</title>
   <meta name="description" content="Bathez Bankole — Expert en solutions digitales, développeur Full Stack et consultant Business. Je transforme votre présence en ligne en machine à croissance.">
   <style>
@@ -40,54 +41,17 @@
       position: relative;
     }
 
-    /* ====== AURORA BACKGROUND ====== */
-    .aurora-bg {
+    .bg-gradient {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 0;
       pointer-events: none;
-      overflow: hidden;
-    }
-    .aurora-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      mix-blend-mode: screen;
-      animation: auroraFloat 18s ease-in-out infinite;
-    }
-    .aurora-blob:nth-child(1) {
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(74,106,214,0.25) 0%, transparent 70%);
-      top: -20%; left: -10%;
-      animation-duration: 22s;
-    }
-    .aurora-blob:nth-child(2) {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(100,200,255,0.18) 0%, transparent 70%);
-      top: 20%; right: -15%;
-      animation-duration: 17s;
-      animation-delay: -5s;
-    }
-    .aurora-blob:nth-child(3) {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(168,127,255,0.15) 0%, transparent 70%);
-      bottom: -10%; left: 30%;
-      animation-duration: 25s;
-      animation-delay: -10s;
-    }
-    .aurora-blob:nth-child(4) {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(100,200,255,0.12) 0%, transparent 70%);
-      top: 50%; left: 10%;
-      animation-duration: 20s;
-      animation-delay: -8s;
-    }
-    @keyframes auroraFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      25% { transform: translate(40px, -30px) scale(1.05); }
-      50% { transform: translate(-20px, 40px) scale(0.95); }
-      75% { transform: translate(30px, 20px) scale(1.03); }
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
     }
 
     /* ====== NOVENETECH WATERMARK ====== */
@@ -177,8 +141,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ====== WEBGL CONTAINER ====== */
-    .webgl {
+    #particlesCanvas {
       position: fixed;
       top: 0;
       left: 0;
@@ -186,13 +149,7 @@
       height: 100%;
       z-index: 1;
       pointer-events: none;
-    }
-
-    .webgl canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      opacity: 1;
+      opacity: 0.6;
     }
 
     /* ====== NAVIGATION (Menu) ====== */
@@ -416,6 +373,8 @@
       transition: all 0.3s;
       opacity: 0;
       transform: translateX(20px);
+      text-decoration: none;
+      color: inherit;
     }
 
     .service-item.animate {
@@ -1699,26 +1658,17 @@
   </style>
 </head>
 <body>
-  <!-- AURORA BACKGROUND -->
-  <div class="aurora-bg">
-    <div class="aurora-blob"></div>
-    <div class="aurora-blob"></div>
-    <div class="aurora-blob"></div>
-    <div class="aurora-blob"></div>
-  </div>
+  <div class="bg-gradient"></div>
 
   <!-- NOVENETECH WATERMARK -->
   <div class="novenetech-watermark" id="watermark"></div>
+
+  <canvas id="particlesCanvas"></canvas>
   
   <main class="main is-home-page">
     <!-- PRELOADER -->
     <div class="preloader" id="preloader">
       <div class="preloader__spinner"></div>
-    </div>
-
-    <!-- WEBGL CANVAS -->
-    <div class="webgl">
-      <canvas id="webglCanvas"></canvas>
     </div>
 
     <!-- NAVIGATION -->
@@ -1759,48 +1709,48 @@
               </p>
 
               <div class="services" id="services">
-                <div class="service-item">
+                <a class="service-item" href="/service?id=design-branding">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                   </div>
                   <span>Design & Branding</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=creation-sites-web">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M20 3H4c-1.11 0-2 .89-2 2v12c0 1.1.89 2 2 2h4v2h8v-2h4c1.1 0 1.99-.9 1.99-2L22 5c0-1.11-.9-2-2-2zm0 14H4V5h16v12z"/></svg>
                   </div>
                   <span>Création de Sites Web</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=applications-mobiles">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.09-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
                   </div>
                   <span>Applications Mobiles</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=strategie-marketing">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
                   </div>
                   <span>Stratégie Marketing Digital</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=creation-contenu">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                   </div>
                   <span>Création de contenus</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=growth-hacking">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M4.5 18.5h15v-2h-15v2zm0-10h15v-2h-15v2zm1.5 5h12v-2H6v2z"/></svg>
                   </div>
                   <span>Growth Hacking</span>
-                </div>
-                <div class="service-item">
+                </a>
+                <a class="service-item" href="/service?id=optimisation-conversion">
                   <div class="service-icon">
                     <svg viewBox="0 0 24 24"><path d="M13 3L4 14h7v7l9-11h-7V3z"/></svg>
                   </div>
                   <span>Optimisation de Conversion</span>
-                </div>
+                </a>
               </div>
 
               <div class="cta-buttons">
@@ -2680,94 +2630,81 @@
       });
     });
 
-    // Cosmos Node Network Background Animation
-    const canvas = document.getElementById('webglCanvas');
-    const ctx = canvas.getContext('2d');
+    const particlesCanvas = document.getElementById('particlesCanvas');
+    const particlesCtx = particlesCanvas.getContext('2d');
+    const bgParticles = [];
+    const BG_PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function resizeParticlesCanvas() {
+      particlesCanvas.width = window.innerWidth;
+      particlesCanvas.height = window.innerHeight;
     }
+    resizeParticlesCanvas();
+    window.addEventListener('resize', resizeParticlesCanvas);
 
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const particles = [];
-    const numParticles = 100;
-
-    class Particle {
-      constructor(x, y, radius, speed) {
-        this.x = x;
-        this.y = y;
-        this.radius = radius;
-        this.speed = speed;
-        this.angle = Math.random() * Math.PI * 2;
+    class BgParticle {
+      constructor() {
+        this.reset();
       }
-
+      reset() {
+        this.x = Math.random() * particlesCanvas.width;
+        this.y = Math.random() * particlesCanvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40;
+      }
       update() {
-        this.x += Math.cos(this.angle) * this.speed;
-        this.y += Math.sin(this.angle) * this.speed;
-
-        // Bounce off edges
-        if (this.x < 0 || this.x > canvas.width) this.angle = Math.PI - this.angle;
-        if (this.y < 0 || this.y > canvas.height) this.angle = -this.angle;
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > particlesCanvas.width + 10 || this.y < -10 || this.y > particlesCanvas.height + 10) {
+          this.reset();
+        }
       }
-
       draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        ctx.fill();
+        particlesCtx.beginPath();
+        particlesCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        particlesCtx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.opacity})`;
+        particlesCtx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        particlesCtx.shadowBlur = 12;
+        particlesCtx.fill();
+        particlesCtx.shadowBlur = 0;
       }
     }
 
-    // Initialize particles
-    for (let i = 0; i < numParticles; i++) {
-      particles.push(
-        new Particle(
-          Math.random() * canvas.width,
-          Math.random() * canvas.height,
-          Math.random() * 4 + 1,
-          Math.random() * 0.5 + 0.2
-        )
-      );
-    }
+    for (let i = 0; i < BG_PARTICLE_COUNT; i++) bgParticles.push(new BgParticle());
 
-    // Connect particles
-    function connectParticles() {
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a + 1; b < particles.length; b++) {
-          const dist = Math.hypot(
-            particles[a].x - particles[b].x,
-            particles[a].y - particles[b].y
-          );
-
-          if (dist < 120) {
-`rgba(255, 255, 255, ${1 - dist / 120})`
-            ctx.lineWidth = 0.7;
-            ctx.beginPath();
-            ctx.moveTo(particles[a].x, particles[a].y);
-            ctx.lineTo(particles[b].x, particles[b].y);
-            ctx.stroke();
+    function drawBgConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < bgParticles.length; i++) {
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const dx = bgParticles[i].x - bgParticles[j].x;
+          const dy = bgParticles[i].y - bgParticles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.18;
+            particlesCtx.beginPath();
+            particlesCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
+            particlesCtx.lineTo(bgParticles[j].x, bgParticles[j].y);
+            particlesCtx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            particlesCtx.lineWidth = 0.6;
+            particlesCtx.stroke();
           }
         }
       }
     }
 
-    // Animation Loop
-    function animate() {
-ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(particle => {
-        particle.update();
-        particle.draw();
+    function animateBgParticles() {
+      particlesCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+      bgParticles.forEach(p => {
+        p.update();
+        p.draw();
       });
-      connectParticles();
-      requestAnimationFrame(animate);
+      drawBgConnections();
+      requestAnimationFrame(animateBgParticles);
     }
-
-    // Start Animation
-    animate();
+    animateBgParticles();
 
     // Typewriter Effect
     function typeWriter(element, text, speed = 50, callback = null) {
