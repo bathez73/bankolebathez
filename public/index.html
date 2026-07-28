@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Identité Numérique & Growth Digital</title>
+  <title>Bathez Bankole — Consultant Digital & Développeur Full Stack IA</title>
+  <meta name="description" content="Bathez Bankole — Expert en solutions digitales, développeur Full Stack et consultant Business. Je transforme votre présence en ligne en machine à croissance.">
   <style>
     :root {
-      --bg-primary: #1a2a4a;
+      --bg-primary: #0a0f1e;
       --bg-secondary: rgba(100, 200, 255, 0.05);
       --text-primary: #ffffff;
       --text-secondary: rgba(255, 255, 255, 0.9);
@@ -14,20 +15,11 @@
       --accent-secondary: #a87fff;
       --border: rgba(100, 200, 255, 0.1);
       --border-hover: rgba(168, 127, 255, 0.3);
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.1);
     }
 
-    .light-mode {
-      --bg-primary: #f0f4f8;
-      --bg-secondary: rgba(74, 106, 214, 0.08);
-      --text-primary: #1a2a4a;
-      --text-secondary: #2d3748;
-      --accent: #4a6ad6;
-      --accent-secondary: #64c8ff;
-      --border: rgba(74, 106, 214, 0.15);
-      --border-hover: rgba(168, 127, 255, 0.4);
-    }
-
-    /* ====== PATRICK HENG STYLE - RESET & BASE ====== */
+    /* ====== RESET & BASE ====== */
     * {
       margin: 0;
       padding: 0;
@@ -46,32 +38,99 @@
       color: var(--text-primary);
       line-height: 1.6;
       position: relative;
-      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ====== AURORA BACKGROUND ====== */
+    .aurora-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      mix-blend-mode: screen;
+      animation: auroraFloat 18s ease-in-out infinite;
+    }
+    .aurora-blob:nth-child(1) {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(74,106,214,0.25) 0%, transparent 70%);
+      top: -20%; left: -10%;
+      animation-duration: 22s;
+    }
+    .aurora-blob:nth-child(2) {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(100,200,255,0.18) 0%, transparent 70%);
+      top: 20%; right: -15%;
+      animation-duration: 17s;
+      animation-delay: -5s;
+    }
+    .aurora-blob:nth-child(3) {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168,127,255,0.15) 0%, transparent 70%);
+      bottom: -10%; left: 30%;
+      animation-duration: 25s;
+      animation-delay: -10s;
+    }
+    .aurora-blob:nth-child(4) {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(100,200,255,0.12) 0%, transparent 70%);
+      top: 50%; left: 10%;
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+    @keyframes auroraFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(40px, -30px) scale(1.05); }
+      50% { transform: translate(-20px, 40px) scale(0.95); }
+      75% { transform: translate(30px, 20px) scale(1.03); }
     }
 
     /* ====== NOVENETECH WATERMARK ====== */
     .novenetech-watermark {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
-
     .watermark-img {
       height: 120px;
-      opacity: 0.15;
+      opacity: 0.05;
       user-select: none;
     }
-
     .watermark-row {
       display: flex;
       gap: 100px;
       margin-bottom: 150px;
       transform: rotate(-15deg);
+    }
+
+    /* ====== GLASSMORPHISM CARDS ====== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.4), transparent);
+    }
+    .glass-card:hover {
+      border-color: rgba(100,200,255,0.25);
+      box-shadow: 0 20px 60px rgba(100,200,255,0.08), inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
     /* ====== MAIN LAYOUT ====== */
@@ -142,21 +201,21 @@
       top: 0;
       left: 0;
       right: 0;
-      padding: 40px 60px;
+      padding: 20px 60px;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.4s ease;
-      background: rgba(25, 42, 74, 0.3);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(10, 15, 30, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(100, 200, 255, 0.08);
+      transition: padding 0.3s ease, background 0.3s ease;
     }
-
-    .light-mode header {
-      background: rgba(255, 255, 255, 0.8);
+    header.scrolled {
+      padding: 14px 60px;
+      background: rgba(10, 15, 30, 0.9);
+      border-bottom-color: rgba(100, 200, 255, 0.15);
     }
 
     .logo {
@@ -175,8 +234,8 @@
     }
 
     .logo img {
-      height: 100px !important;
-      max-height: 100px !important;
+      height: 70px !important;
+      max-height: 70px !important;
       display: block;
     }
 
@@ -552,25 +611,34 @@
     }
 
     .feature {
-      background: rgba(100, 200, 255, 0.05);
-      padding: 30px;
-      border-radius: 15px;
-      border: 1px solid rgba(100, 200, 255, 0.1);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
       text-align: center;
-      transition: all 0.3s;
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
       opacity: 0;
       transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
     }
-
+    .feature::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.4), transparent);
+    }
     .feature.animate {
       opacity: 1;
       transform: translateY(0);
     }
-
     .feature:hover {
-      background: rgba(100, 200, 255, 0.1);
-      border-color: rgba(168, 127, 255, 0.3);
-      transform: translateY(-5px);
+      background: rgba(100, 200, 255, 0.08);
+      border-color: rgba(168, 127, 255, 0.35);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 60px rgba(100,200,255,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
     .feature-icon {
@@ -602,11 +670,28 @@
     }
 
     .stat {
-      padding: 30px;
+      padding: 35px 30px;
       opacity: 0;
       transform: translateY(30px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
     }
-
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.5), transparent);
+    }
+    .stat:hover {
+      border-color: rgba(100,200,255,0.25);
+      box-shadow: 0 20px 50px rgba(100,200,255,0.1);
+      transform: translateY(-5px);
+    }
     .stat.animate {
       opacity: 1;
       transform: translateY(0);
@@ -665,24 +750,33 @@
     }
 
     .skill-card {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
       border-radius: 15px;
-      padding: 30px;
-      transition: all 0.3s;
+      padding: 25px 30px;
+      transition: all 0.4s ease;
       opacity: 0;
       transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
     }
-
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.3), transparent);
+    }
     .skill-card.animate {
       opacity: 1;
       transform: translateY(0);
     }
-
     .skill-card:hover {
-      background: rgba(100, 200, 255, 0.1);
+      background: rgba(100, 200, 255, 0.08);
       border-color: rgba(168, 127, 255, 0.3);
       transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(100,200,255,0.08);
     }
 
     .skill-title {
@@ -798,25 +892,33 @@
     }
 
     .portfolio-card {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
-      border-radius: 15px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       overflow: hidden;
-      transition: all 0.5s ease;
+      transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
       cursor: pointer;
       visibility: hidden;
       opacity: 0;
+      position: relative;
     }
-
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.4), transparent);
+      z-index: 1;
+    }
     .portfolio-card.animate {
       visibility: visible;
       opacity: 1;
     }
-
     .portfolio-card:hover {
-      transform: translateY(-10px);
-      border-color: rgba(168, 127, 255, 0.3);
-      box-shadow: 0 20px 50px rgba(100, 200, 255, 0.15);
+      transform: translateY(-12px);
+      border-color: rgba(168, 127, 255, 0.4);
+      box-shadow: 0 30px 70px rgba(100, 200, 255, 0.18);
     }
 
     .portfolio-image {
@@ -933,32 +1035,37 @@
       will-change: transform;
     }
 
-    /* Animated Cursor */
+    /* Animated Cursor — magnétique amélioré */
     .cursor {
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       border: 2px solid var(--accent);
       border-radius: 50%;
       position: fixed;
       pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+      z-index: 99998;
+      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, transform 0.1s ease;
+      mix-blend-mode: difference;
     }
-
     .cursor-dot {
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       background: var(--accent);
       border-radius: 50%;
       position: fixed;
       pointer-events: none;
-      z-index: 9999;
+      z-index: 99999;
+      transition: left 0.05s ease, top 0.05s ease;
     }
-
     .cursor.hover {
-      width: 50px;
-      height: 50px;
-      background: rgba(100, 200, 255, 0.2);
+      width: 48px;
+      height: 48px;
+      background: rgba(100, 200, 255, 0.15);
+      border-color: rgba(100, 200, 255, 0.6);
+      transform: translate(-16px, -16px) !important;
+    }
+    .cursor.clicking {
+      transform: scale(0.85) !important;
     }
 
     /* Floating Action Button */
@@ -1096,23 +1203,32 @@
     }
 
     .case-study {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
-      border-radius: 15px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       padding: 40px;
-      transition: all 0.3s;
+      transition: all 0.4s ease;
       opacity: 0;
       transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
     }
-
+    .case-study::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.4), transparent);
+    }
     .case-study.animate {
       opacity: 1;
       transform: translateY(0);
     }
-
     .case-study:hover {
-      border-color: rgba(168, 127, 255, 0.3);
-      box-shadow: 0 20px 50px rgba(100, 200, 255, 0.15);
+      border-color: rgba(168, 127, 255, 0.35);
+      box-shadow: 0 25px 60px rgba(100, 200, 255, 0.12);
+      transform: translateY(-4px);
     }
 
     .case-study-company {
@@ -1196,13 +1312,13 @@
       font-size: 16px;
     }
 
-    /* ====== TESTIMONIALS SECTION ====== */
+    /* ====== TESTIMONIALS CAROUSEL ====== */
     .testimonials-section {
       margin-top: 100px;
       padding-top: 60px;
       border-top: 1px solid rgba(100, 200, 255, 0.1);
+      overflow: hidden;
     }
-
     .testimonials-header {
       text-align: center;
       margin-bottom: 60px;
@@ -1210,12 +1326,10 @@
       transform: translateY(30px);
       transition: all 0.8s ease;
     }
-
     .testimonials-header.animate {
       opacity: 1;
       transform: translateY(0);
     }
-
     .testimonials-header h2 {
       font-size: 42px;
       margin-bottom: 20px;
@@ -1226,63 +1340,280 @@
       font-weight: 700;
     }
 
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
     }
-
+    .carousel-track {
+      display: flex;
+      gap: 30px;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
     .testimonial {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
-      border-radius: 15px;
-      padding: 30px;
-      transition: all 0.3s;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 35px;
+      transition: all 0.4s ease;
       opacity: 0;
       transform: translateY(30px);
+      flex: 0 0 calc(33.333% - 20px);
+      min-width: 300px;
+      position: relative;
+      overflow: hidden;
     }
-
+    .testimonial::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,200,255,0.4), transparent);
+    }
     .testimonial.animate {
       opacity: 1;
       transform: translateY(0);
     }
-
     .testimonial:hover {
-      border-color: rgba(168, 127, 255, 0.3);
-      box-shadow: 0 15px 40px rgba(100, 200, 255, 0.15);
+      border-color: rgba(168, 127, 255, 0.35);
+      box-shadow: 0 20px 50px rgba(100, 200, 255, 0.12);
+    }
+    .testimonial-quote {
+      font-size: 48px;
+      line-height: 1;
+      color: rgba(100,200,255,0.3);
+      font-family: Georgia, serif;
+      margin-bottom: -10px;
     }
 
-    .testimonial-stars {
-      color: #ffd700;
-      font-size: 16px;
-      margin-bottom: 15px;
-      letter-spacing: 2px;
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
     }
-
-    .testimonial-text {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.8);
-      line-height: 1.6;
-      margin-bottom: 20px;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      border-top: 1px solid rgba(100, 200, 255, 0.1);
-      padding-top: 20px;
-    }
-
-    .author-name {
-      font-weight: 600;
-      font-size: 15px;
+    .carousel-btn {
+      width: 48px; height: 48px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(100,200,255,0.2);
+      border-radius: 50%;
       color: #64c8ff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .carousel-btn:hover {
+      background: rgba(100,200,255,0.15);
+      border-color: rgba(100,200,255,0.5);
+      transform: scale(1.1);
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(100,200,255,0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .carousel-dot.active {
+      background: #64c8ff;
+      width: 24px;
+      border-radius: 4px;
     }
 
-    .author-role {
+    /* ====== ABOUT SECTION ====== */
+    .about-section {
+      margin-top: 100px;
+      padding-top: 60px;
+      border-top: 1px solid rgba(100, 200, 255, 0.1);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-image-side {
+      position: relative;
+    }
+    .about-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4/5;
+      margin: 0 auto;
+    }
+    .about-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .about-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 33px;
+      background: linear-gradient(135deg, #64c8ff, #a87fff, #4a6ad6);
+      z-index: 0;
+      animation: borderRotate 4s linear infinite;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 0%, rgba(100,200,255,0.3), transparent 60%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    @keyframes borderRotate {
+      0% { background: linear-gradient(0deg, #64c8ff, #a87fff, #4a6ad6); }
+      25% { background: linear-gradient(90deg, #64c8ff, #a87fff, #4a6ad6); }
+      50% { background: linear-gradient(180deg, #64c8ff, #a87fff, #4a6ad6); }
+      75% { background: linear-gradient(270deg, #64c8ff, #a87fff, #4a6ad6); }
+      100% { background: linear-gradient(360deg, #64c8ff, #a87fff, #4a6ad6); }
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: linear-gradient(135deg, #4a6ad6, #5a7ae8);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      z-index: 3;
+      box-shadow: 0 10px 40px rgba(74,106,214,0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+    .about-badge-num { font-size: 28px; font-weight: 800; color: white; }
+    .about-badge-text { font-size: 11px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 1px; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .about-content h2 {
+      font-size: 44px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .about-content p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      transition: all 0.3s ease;
+    }
+    .about-value:hover {
+      border-color: rgba(100,200,255,0.3);
+      background: rgba(100,200,255,0.08);
+    }
+    .about-value-icon { font-size: 18px; }
+
+    /* ====== FOOTER ====== */
+    .site-footer {
+      margin-top: 120px;
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(100, 200, 255, 0.1);
+      position: relative;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+    .footer-brand img {
+      height: 60px;
+      margin-bottom: 20px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-col h4 {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.6);
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-col ul li a:hover { color: #64c8ff; }
+    .footer-social {
+      display: flex;
+      gap: 12px;
       margin-top: 5px;
     }
+    .footer-social a {
+      width: 40px; height: 40px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .footer-social a:hover {
+      background: rgba(100,200,255,0.12);
+      border-color: rgba(100,200,255,0.3);
+      color: #64c8ff;
+      transform: translateY(-3px);
+    }
+    .footer-social a svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 25px;
+      border-top: 1px solid rgba(100,200,255,0.06);
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-bottom a { color: #64c8ff; text-decoration: none; }
+    .footer-bottom a:hover { text-decoration: underline; }
 
     /* ====== CTA SECTION ====== */
     .cta-section {
@@ -1322,95 +1653,60 @@
     }
 
     /* ====== RESPONSIVE ====== */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .about-grid { gap: 50px; }
+    }
     @media (max-width: 768px) {
-      header {
-        padding: 15px 20px;
-      }
-
-      .logo img {
-        height: 70px !important;
-        max-height: 70px !important;
-      }
-
-      nav {
-        display: none;
-      }
-
+      header { padding: 15px 20px; }
+      header.scrolled { padding: 12px 20px; }
+      .logo img { height: 50px !important; max-height: 50px !important; }
+      nav { display: none; }
       nav.active {
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 105px;
-        left: 0;
-        right: 0;
-        background: rgba(25, 42, 74, 0.98);
+        top: 80px;
+        left: 0; right: 0;
+        background: rgba(10, 15, 30, 0.98);
+        backdrop-filter: blur(20px);
         padding: 20px;
         gap: 15px;
-        border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+        border-bottom: 1px solid rgba(100, 200, 255, 0.15);
         z-index: 99;
       }
-
-      .hamburger {
-        display: flex;
-      }
-
-      .main-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .content-left h1 {
-        font-size: 48px;
-      }
-
-      .content-left p {
-        font-size: 16px;
-      }
-
-      .container {
-        padding: 180px 20px 40px;
-      }
-
-      .features,
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-grid,
-      .case-studies-grid,
-      .testimonials-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-header h2,
-      .case-studies-header h2,
-      .testimonials-header h2,
-      .cta-section h2,
-      .skills-header h2 {
-        font-size: 32px;
-      }
-
-      .cta-section {
-        padding: 40px 20px;
-      }
-
-      .portfolio-filters {
-        gap: 8px;
-      }
-
-      .filter-btn {
-        font-size: 11px;
-        padding: 8px 12px;
-      }
-
-      .stat-number {
-        font-size: 36px;
-      }
+      .hamburger { display: flex; }
+      .main-content { grid-template-columns: 1fr; gap: 40px; }
+      .content-left h1 { font-size: 42px; }
+      .content-left p { font-size: 16px; }
+      .container { padding: 120px 20px 40px; }
+      .features, .stats { grid-template-columns: 1fr; }
+      .portfolio-grid, .case-studies-grid, .skills-grid { grid-template-columns: 1fr; }
+      .testimonial { flex: 0 0 calc(100% - 0px); min-width: 280px; }
+      .portfolio-header h2, .case-studies-header h2, .testimonials-header h2,
+      .cta-section h2, .skills-header h2, .about-content h2 { font-size: 28px; }
+      .cta-section { padding: 40px 20px; }
+      .portfolio-filters { gap: 8px; }
+      .filter-btn { font-size: 11px; padding: 8px 12px; }
+      .stat-number { font-size: 36px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-values { grid-template-columns: 1fr; }
+      .about-badge { bottom: -10px; right: 10px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .cursor, .cursor-dot { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- AURORA BACKGROUND -->
+  <div class="aurora-bg">
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+    <div class="aurora-blob"></div>
+  </div>
+
   <!-- NOVENETECH WATERMARK -->
   <div class="novenetech-watermark" id="watermark"></div>
   
@@ -1427,7 +1723,7 @@
 
     <!-- NAVIGATION -->
     <header id="header">
-      <a href="/" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 100px;"></a>
+      <a href="/home" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 70px;"></a>
       <div class="header-right" style="display: flex; gap: 20px; align-items: center;">
         <div class="hamburger" onclick="toggleMenu()">
           <span></span>
@@ -1623,6 +1919,96 @@
                 </div>
                 <div class="skill-bar">
                   <div class="skill-progress" style="--progress: 80%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">HTML5 / CSS3</span>
+                  <span class="skill-percent">93%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 93%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-percent">92%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 92%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Vue.js</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 85%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Nuxt.js</span>
+                  <span class="skill-percent">82%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 82%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Express.js</span>
+                  <span class="skill-percent">83%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 83%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">PHP / Laravel</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 80%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Python</span>
+                  <span class="skill-percent">82%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 82%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">MySQL</span>
+                  <span class="skill-percent">84%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 84%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">MongoDB</span>
+                  <span class="skill-percent">81%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 81%;"></div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-title">
+                  <span class="skill-name">Supabase</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" style="--progress: 85%;"></div>
                 </div>
               </div>
             </div>
@@ -1923,109 +2309,112 @@
             </div>
           </section>
 
-          <!-- TESTIMONIALS SECTION -->
+          <!-- TESTIMONIALS SECTION — Carousel 3D -->
           <section id="testimonials" class="testimonials-section">
             <div class="testimonials-header">
               <h2>Ce que disent mes clients</h2>
               <p>Les avis vérifiés de ceux qui ont transformé leur business avec moi</p>
             </div>
 
-            <div class="testimonials-grid">
-              <!-- Testimonial 1 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <div class="carousel-wrapper">
+              <div class="carousel-track" id="carouselTrack">
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"Grâce à ce projet, nos revenus ont triplé en 6 mois. Une transformation complète de notre présence en ligne. Je recommande vivement !"</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Marie PADONOU</div>
+                    <div class="author-role">Propriétaire, Restaurant La Bella</div>
+                  </div>
                 </div>
-                <p class="testimonial-text">"Grâce à ce projet, nos revenus ont triplé en 6 mois. Une transformation complète de notre présence en ligne. Je recommande vivement !"</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Marie PADONOU</div>
-                  <div class="author-role">Propriétaire, Restaurant La Bella</div>
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"L'expertise et le professionnalisme ont transformé notre boutique online. Les ventes ont explosé et notre marque est reconnue digitalement."</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Chris MOCTA</div>
+                    <div class="author-role">Gérant, Boutique Chic & Trendy</div>
+                  </div>
                 </div>
-              </div>
-
-              <!-- Testimonial 2 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"Un résultat incroyable ! Mon chiffre d'affaires a quadruplé grâce à la nouvelle plateforme. C'est un investissement qui en vaut vraiment la peine."</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Bernard OSHOFFA</div>
+                    <div class="author-role">Directeur, FitPro Salle de Sport</div>
+                  </div>
                 </div>
-                <p class="testimonial-text">"L'expertise et le professionnalisme ont transformé notre boutique online. Les ventes ont explosé et notre marque est reconnue digitalement."</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Chris MOCTA</div>
-                  <div class="author-role">Gérant, Boutique Chic & Trendy</div>
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"Mon agence a enfin la visibilité qu'elle méritait. Les clients de qualité arrivent naturellement. Merci pour cette transformation !"</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Nicolas EWE-ATA</div>
+                    <div class="author-role">Fondateur, Agence MarketFlow</div>
+                  </div>
                 </div>
-              </div>
-
-              <!-- Testimonial 3 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"Les résultats ont dépassé mes attentes. La stratégie est claire, l'exécution est parfaite. Je vois déjà un ROI impressionnant."</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Fatima HASSAN</div>
+                    <div class="author-role">Responsable, Centre EduTech</div>
+                  </div>
                 </div>
-                <p class="testimonial-text">"Un résultat incroyable ! Mon chiffre d'affaires a quadruplé grâce à la nouvelle plateforme. C'est un investissement qui en vaut vraiment la peine."</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Bernard OSHOFFA</div>
-                  <div class="author-role">Directrice, FitPro Salle de Sport</div>
-                </div>
-              </div>
-
-              <!-- Testimonial 4 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                </div>
-                <p class="testimonial-text">"Mon agence a enfin la visibilité qu'elle méritait. Les clients de qualité arrivent naturellement. Merci pour cette transformation !"</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Nicolas EWE-ATA</div>
-                  <div class="author-role">Fondateur, Agence MarketFlow</div>
-                </div>
-              </div>
-
-              <!-- Testimonial 5 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                </div>
-                <p class="testimonial-text">"Les résultats ont dépassé mes attentes. La stratégie est claire, l'exécution est parfaite. Je vois déjà un ROI impressionnant."</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Fatima HASSAN</div>
-                  <div class="author-role">Responsable, Centre EduTech</div>
-                </div>
-              </div>
-
-              <!-- Testimonial 6 -->
-              <div class="testimonial">
-                <div class="testimonial-stars">
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                </div>
-                <p class="testimonial-text">"Professionnel, rapide et efficace. Mon site est magnifique et mes conversions ont augmenté de 300%. Fortement recommandé !"</p>
-                <div class="testimonial-author">
-                  <div class="author-name">Amara DIALLO</div>
-                  <div class="author-role">Propriétaire, Cabinet Santé Plus</div>
+                <div class="testimonial">
+                  <div class="testimonial-quote">"</div>
+                  <div class="testimonial-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                  <p class="testimonial-text">"Professionnel, rapide et efficace. Mon site est magnifique et mes conversions ont augmenté de 300%. Fortement recommandé !"</p>
+                  <div class="testimonial-author">
+                    <div class="author-name">Amara DIALLO</div>
+                    <div class="author-role">Propriétaire, Cabinet Santé Plus</div>
+                  </div>
                 </div>
               </div>
+            </div>
+            <!-- Contrôles carousel -->
+            <div class="carousel-controls">
+              <button class="carousel-btn" id="carouselPrev" aria-label="Précédent">&#8592;</button>
+              <div class="carousel-dots" id="carouselDots"></div>
+              <button class="carousel-btn" id="carouselNext" aria-label="Suivant">&#8594;</button>
             </div>
           </section>
 
@@ -2035,6 +2424,92 @@
             <p>Rejoignez les 100+ entreprises qui ont augmenté leurs revenus grâce à une identité numérique impactante.</p>
             <a href="/contact" class="btn-primary" style="margin-top: 20px; display: inline-block; text-decoration: none;">Lancez-vous maintenant</a>
           </section>
+
+          <!-- ABOUT SECTION -->
+          <section id="about" class="about-section">
+            <div class="about-grid">
+              <div class="about-image-side">
+                <div class="about-photo-frame">
+                  <img src="/profile.png" alt="Bathez Bankole">
+                  <div class="about-badge">
+                    <div class="about-badge-num">3+</div>
+                    <div class="about-badge-text">Années d'expérience</div>
+                  </div>
+                </div>
+              </div>
+              <div class="about-content">
+                <h2>CEO, Développeur &amp; Consultant Digital</h2>
+                <p>Je suis <strong style="color:#64c8ff;">Bathez Bankole</strong>, entrepreneur basé à Cotonou, Bénin. Expert en solutions digitales, je fusionne développement technique et vision business pour créer des systèmes qui génèrent des résultats concrets.</p>
+                <p>Fondateur de <strong style="color:#a87fff;">Novenetech</strong>, j'accompagne les PME et entrepreneurs dans leur transformation numérique via l'IA, l'automatisation et des stratégies growth sur-mesure.</p>
+                <p>Mon approche : pas de théorie creuse — des <strong style="color:#64c8ff;">Business OS</strong> concrets qui réduisent le temps opérationnel et multiplient les revenus.</p>
+                <div class="about-values">
+                  <div class="about-value"><span class="about-value-icon">🚀</span> Growth par l'IA</div>
+                  <div class="about-value"><span class="about-value-icon">⚡</span> Livraison rapide</div>
+                  <div class="about-value"><span class="about-value-icon">🎯</span> ROI mesurable</div>
+                  <div class="about-value"><span class="about-value-icon">🌍</span> Vision Afrique & Global</div>
+                  <div class="about-value"><span class="about-value-icon">🔧</span> Full Stack Tech</div>
+                  <div class="about-value"><span class="about-value-icon">💡</span> Innovation continue</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="site-footer">
+            <div class="footer-grid">
+              <div class="footer-brand">
+                <img src="/novenetech fond transparent.png" alt="Novenetech">
+                <p>Novenetech — Solutions digitales, automatisation IA et growth hacking pour les entrepreneurs et PME africaines et mondiales.</p>
+                <div class="footer-social" style="margin-top:20px;">
+                  <a href="https://www.linkedin.com/in/mr-bankole" target="_blank" title="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  </a>
+                  <a href="https://wa.me/22952527913" target="_blank" title="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  </a>
+                  <a href="https://www.instagram.com/bathez_bkl/" target="_blank" title="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                  </a>
+                  <a href="https://substack.com/@mrbankolecontentcreator" target="_blank" title="Substack">
+                    <svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.042V24h21.08V10.042H1.46zm18.22 11.591h-15.88v-9.591h15.88v9.591zM6.518 5.406L4.922 0h14.156l-1.596 5.406H6.518z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                  <li><a href="#home">Accueil</a></li>
+                  <li><a href="#portfolio">Portfolio</a></li>
+                  <li><a href="#case-studies">Études de cas</a></li>
+                  <li><a href="#testimonials">Avis clients</a></li>
+                  <li><a href="#about">À propos</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                  <li><a href="/service?id=creation-sites-web">Sites Web</a></li>
+                  <li><a href="/service?id=applications-mobiles">Apps Mobiles</a></li>
+                  <li><a href="/service?id=design-branding">Branding</a></li>
+                  <li><a href="/service?id=strategie-marketing">Marketing Digital</a></li>
+                  <li><a href="/service?id=growth-hacking">Growth Hacking</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                  <li><a href="mailto:bathezb@gmail.com">bathezb@gmail.com</a></li>
+                  <li><a href="tel:+22952527913">+229 52 52 79 13</a></li>
+                  <li><a href="/contact">Formulaire de contact</a></li>
+                  <li><a href="/resume">Mon CV</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <span>© 2026 <a href="/home">Novenetech</a> — Bathez Bankole. Tous droits réservés.</span>
+              <span>🇧🇯 Cotonou, Bénin</span>
+            </div>
+          </footer>
         </div>
       </div>
     </div>
@@ -2147,26 +2622,30 @@
     document.querySelector('.testimonials-header') && observer.observe(document.querySelector('.testimonials-header'));
     document.querySelector('.cta-section') && observer.observe(document.querySelector('.cta-section'));
 
-    // MENU INTERACTION
+    // MENU INTERACTION + SCROLL
     window.addEventListener('scroll', () => {
       const header = document.getElementById('header');
-      if (window.scrollY > 200) {
-        header.classList.add('active');
-      } else {
-        header.classList.remove('active');
-      }
+      header.classList.toggle('scrolled', window.scrollY > 50);
+      // Nav active link
+      const sections = document.querySelectorAll('section[id], #home');
+      const navLinks = document.querySelectorAll('nav a');
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 200) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') && link.getAttribute('href').slice(1) === current) link.classList.add('active');
+      });
     });
 
     // Toggle Mobile Menu
     function toggleMenu() {
       const hamburger = document.querySelector('.hamburger');
       const nav = document.getElementById('mainNav');
-      
       hamburger.classList.toggle('active');
       nav.classList.toggle('active');
     }
-
-    // Close menu when clicking on a link
     document.querySelectorAll('#mainNav a').forEach(link => {
       link.addEventListener('click', () => {
         document.querySelector('.hamburger').classList.remove('active');
@@ -2174,16 +2653,12 @@
       });
     });
 
-
-
     // Filter Portfolio
     function filterPortfolio(category) {
       const cards = document.querySelectorAll('.portfolio-card');
       const buttons = document.querySelectorAll('.filter-btn');
-
       buttons.forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
-
       cards.forEach(card => {
         const cardCategory = card.dataset.category;
         if (category === 'all' || cardCategory.includes(category)) {
@@ -2196,35 +2671,12 @@
       });
     }
 
-    // Smooth scroll
+    // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    // Update active nav link on scroll
-    window.addEventListener('scroll', () => {
-      const sections = document.querySelectorAll('section, #home');
-      const navLinks = document.querySelectorAll('nav a');
-
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 200) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-          link.classList.add('active');
-        }
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
@@ -2372,7 +2824,7 @@ ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
     }
     window.addEventListener('scroll', handleParallax);
 
-    // Animated Cursor
+    // Animated Cursor — magnétique amélioré
     const cursor = document.createElement('div');
     cursor.className = 'cursor';
     const cursorDot = document.createElement('div');
@@ -2380,17 +2832,110 @@ ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
     document.body.appendChild(cursor);
     document.body.appendChild(cursorDot);
 
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
     document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX - 10 + 'px';
-      cursor.style.top = e.clientY - 10 + 'px';
-      cursorDot.style.left = e.clientX - 2.5 + 'px';
-      cursorDot.style.top = e.clientY - 2.5 + 'px';
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = (e.clientX - 2) + 'px';
+      cursorDot.style.top = (e.clientY - 2) + 'px';
     });
 
-    const hoverElements = document.querySelectorAll('a, button, .portfolio-card, .btn-primary, .btn-secondary');
+    // Smooth cursor follow
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      cursor.style.left = (cursorX - 8) + 'px';
+      cursor.style.top = (cursorY - 8) + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.addEventListener('mousedown', () => cursor.classList.add('clicking'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('clicking'));
+
+    const hoverElements = document.querySelectorAll('a, button, .portfolio-card, .btn-primary, .btn-secondary, .filter-btn, .carousel-btn');
     hoverElements.forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // ===== CAROUSEL TÉMOIGNAGES =====
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const slides = document.querySelectorAll('.testimonial');
+    let currentSlide = 0;
+    let slidesPerView = window.innerWidth < 768 ? 1 : window.innerWidth < 1100 ? 2 : 3;
+    let totalGroups = Math.ceil(slides.length / slidesPerView);
+    let autoplayTimer;
+
+    // Créer les dots
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      totalGroups = Math.ceil(slides.length / slidesPerView);
+      for (let i = 0; i < totalGroups; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'carousel-dot' + (i === currentSlide ? ' active' : '');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = Math.max(0, Math.min(index, totalGroups - 1));
+      const slideWidth = slides[0].offsetWidth + 30;
+      track.style.transform = `translateX(-${currentSlide * slidesPerView * slideWidth}px)`;
+      document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide >= totalGroups - 1 ? 0 : currentSlide + 1);
+    }
+    function prevSlide() {
+      goToSlide(currentSlide <= 0 ? totalGroups - 1 : currentSlide - 1);
+    }
+
+    document.getElementById('carouselNext').addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+    document.getElementById('carouselPrev').addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+
+    function startAutoplay() {
+      autoplayTimer = setInterval(nextSlide, 4500);
+    }
+    function resetAutoplay() {
+      clearInterval(autoplayTimer);
+      startAutoplay();
+    }
+
+    // Pause on hover
+    const carouselWrapper = document.querySelector('.carousel-wrapper');
+    carouselWrapper.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
+    carouselWrapper.addEventListener('mouseleave', startAutoplay);
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    carouselWrapper.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    carouselWrapper.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+    });
+
+    buildDots();
+    startAutoplay();
+
+    window.addEventListener('resize', () => {
+      slidesPerView = window.innerWidth < 768 ? 1 : window.innerWidth < 1100 ? 2 : 3;
+      currentSlide = 0;
+      track.style.transform = 'translateX(0)';
+      buildDots();
+    });
+
+    // Header scroll
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 50);
     });
 
     // Floating Action Button
@@ -2528,5 +3073,6 @@ ctx.fillStyle = 'rgba(10, 14, 26, 0.1)';
     
     generateWatermark();
   </script>
+  <script src="/page-transitions.js"></script>
 </body>
 </html>

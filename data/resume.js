@@ -7,102 +7,100 @@
 
 module.exports = {
     profile: {
-        name: "Bathez",
-        title: "Développeur Full Stack & Designer Digital",
-        summary: "Passionné par la création d'expériences digitales innovantes, j'aide les entreprises à transformer leur présence en ligne. Avec une expertise en développement web, design UI/UX et stratégie digitale, je crée des solutions qui génèrent des résultats mesurables.",
-        location: "France",
-        email: "contact@bathez.fr",
-        phone: "+33 6 XX XX XX XX",
-        website: "https://bathez.fr",
-        linkedin: "https://linkedin.com/in/bathez",
-        github: "https://github.com/bathez",
-        avatar: '<svg viewBox="0 0 24 24" style="width: 100%; height: 100%; fill: #64c8ff;"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
+        name: "Bathez Bankole",
+        title: "Consultant Business Management & Développeur Full Stack IA",
+        summary: "Expert en solutions digitales et entrepreneur, j'accompagne les entreprises dans leur transformation technologique. Spécialisé dans le Scaling via l'IA, je conçois des systèmes automatisés (Business OS) qui optimisent la productivité. Passionné par l'innovation, je combine compétences techniques et sens du business pour créer de la valeur tangible.",
+        location: "Cotonou, Bénin",
+        email: "bathezb@gmail.com",
+        phone: "+229 52 52 79 13",
+        website: "https://novenetech.vercel.app",
+        linkedin: "https://www.linkedin.com/in/mr-bankole",
+        github: "https://github.com/bathezb",
         availability: "Disponible pour missions"
     },
 
     experience: [
         {
             id: "exp-1",
-            title: "Lead Développeur Full Stack",
-            company: "TechVision Agency",
-            location: "Paris, France",
-            startDate: "2022",
+            title: "CEO & Consultant Lead Tech",
+            company: "Dev Academy / Bathez Bankole Consulting",
+            location: "Cotonou, Bénin",
+            startDate: "2024",
             endDate: "Présent",
             current: true,
-            description: "Direction technique de projets web complexes pour clients grands comptes. Encadrement d'une équipe de 5 développeurs.",
+            description: "Accompagnement de 50+ entrepreneurs dans l'automatisation via l'IA. Conception de Business OS sur-mesure.",
             highlights: [
-                "Augmentation de 150% de la performance des applications clients",
-                "Mise en place d'architecture microservices",
-                "Réduction des coûts d'infrastructure de 40%"
+                "Réduction du temps opérationnel de 40% pour les PME",
+                "Automatisation des workflows avec LLMs et Supabase",
+                "Formation et mentorat de porteurs de projets tech"
             ],
-            technologies: ["React", "Node.js", "TypeScript", "AWS", "Docker"]
+            technologies: ["Next.js 15", "Supabase", "APIs LLM", "Notion API", "Python"]
         },
         {
             id: "exp-2",
-            title: "Développeur Senior & Designer UI/UX",
-            company: "Digital Creators",
-            location: "Lyon, France",
-            startDate: "2020",
-            endDate: "2022",
-            current: false,
-            description: "Création d'interfaces utilisateur modernes et développement front-end pour startups et PME.",
+            title: "Coordonnateur Technique & Digital Manager",
+            company: "Mighty Man Empire (ONG)",
+            location: "Cotonou, Bénin",
+            startDate: "2025",
+            endDate: "Présent",
+            current: true,
+            description: "Digitalisation des processus de collecte et gestion d'équipes pluridisciplinaires.",
             highlights: [
-                "Conception et développement de 25+ sites web",
-                "Augmentation moyenne du taux de conversion de 89%",
-                "Design system créé pour标准化 des processus"
+                "Digitalisation complète des processus internes",
+                "Gestion d'équipes pluridisciplinaires"
             ],
-            technologies: ["Vue.js", "Figma", "React", "Tailwind CSS", "Firebase"]
+            technologies: ["Google Workspace", "Notion", "Web Apps"]
         },
         {
             id: "exp-3",
-            title: "Développeur Web Full Stack",
-            company: "StartUp Innovation",
+            title: "Développeur Full Stack (Freelance)",
+            company: "Projets Agro-Track & Quotes SaaS",
             location: "Remote",
-            startDate: "2018",
-            endDate: "2020",
+            startDate: "2022",
+            endDate: "2024",
             current: false,
-            description: "Développement complet d'applications web et mobiles pour une startup en croissance.",
+            description: "Développement complet d'applications web pour l'agriculture et la gestion commerciale.",
             highlights: [
-                "Lancement de 3 produits SaaS",
-                "Scale de l'infrastructure de 100 à 10k utilisateurs",
-                "Implémentation de fonctionnalités AI/ML"
+                "Livraison de 2 produits SaaS de A à Z",
+                "Gestion autonome client, délais et déploiement"
             ],
-            technologies: ["JavaScript", "Python", "Django", "React Native", "PostgreSQL"]
+            technologies: ["React", "PHP", "MySQL", "Tailwind CSS"]
         },
         {
             id: "exp-4",
-            title: "Freelance - Développeur Web",
-            company: "Indépendant",
-            location: "France",
-            startDate: "2016",
-            endDate: "2018",
-            current: false,
-            description: "Création de sites web et applications pour petits clients locaux.",
-            highlights: [
-                "30+ projets delivered",
-                "Note clients: 4.9/5",
-                "Spécialisation e-commerce"
-            ],
-            technologies: ["HTML/CSS", "JavaScript", "WordPress", "PHP", "MySQL"]
+            title: "Conseiller Client / Téléconseiller",
+            company: "GLOW CONTACT BENIN",
+            location: "Cotonou, Bénin",
+            startDate: "Octobre 2024",
+            endDate: "Présent",
+            current: true,
+            description: "Conseil client et relation commerciale en centre d'appel.",
+            highlights: ["Gestion d'un portefeuille client actif", "Communication professionnelle multicanal"],
+            technologies: []
         }
     ],
 
     skills: {
         frontend: [
-            { name: "React / React Native", level: 95 },
-            { name: "Vue.js / Nuxt", level: 85 },
-            { name: "TypeScript", level: 90 },
-            { name: "HTML5 / CSS3 / Sass", level: 95 },
-            { name: "Tailwind CSS", level: 90 },
-            { name: "Next.js", level: 85 }
+            { name: "HTML5/CSS3", level: 95 },
+            { name: "JavaScript", level: 90 },
+            { name: "React", level: 95 },
+            { name: "Next.js", level: 85 },
+            { name: "Vue.js", level: 85 },
+            { name: "Nuxt.js", level: 80 }
         ],
         backend: [
-            { name: "Node.js / Express", level: 90 },
-            { name: "Python / Django", level: 80 },
-            { name: "PHP / Laravel", level: 75 },
-            { name: "PostgreSQL / MongoDB", level: 85 },
-            { name: "GraphQL", level: 80 },
-            { name: "REST API Design", level: 90 }
+            { name: "Node.js", level: 90 },
+            { name: "Express.js", level: 85 },
+            { name: "PHP", level: 80 },
+            { name: "Laravel", level: 75 },
+            { name: "Python", level: 80 }
+        ],
+        database: [
+            { name: "MySQL", level: 85 },
+            { name: "MongoDB", level: 80 },
+            { name: "PostgreSQL", level: 85 },
+            { name: "Supabase", level: 80 }
         ],
         design: [
             { name: "Figma", level: 90 },
@@ -131,7 +129,7 @@ module.exports = {
     education: [
         {
             id: "edu-1",
-            degree: "Master en Ingénierie Logicielle",
+            degree: "Master en Développeur Full Stack",
             school: "École Supérieure d'Informatique",
             location: "Paris",
             year: "2016",
@@ -164,31 +162,24 @@ module.exports = {
     certifications: [
         {
             id: "cert-1",
-            name: "AWS Certified Solutions Architect",
-            issuer: "Amazon Web Services",
-            date: "2023",
-            credentialId: "AWS-SA-XXXXX"
+            name: "IA for Productivity",
+            issuer: "Formation en ligne",
+            date: "2024",
+            credentialId: "IAP-2024"
         },
         {
             id: "cert-2",
-            name: "Google UX Design Certificate",
-            issuer: "Google",
-            date: "2022",
-            credentialId: "GUX-XXXXX"
+            name: "Digital Marketing Specialist",
+            issuer: "Certification professionnelle",
+            date: "2024",
+            credentialId: "DMS-2024"
         },
         {
             id: "cert-3",
-            name: "Meta Front-End Developer",
-            issuer: "Meta",
-            date: "2021",
-            credentialId: "MFD-XXXXX"
-        },
-        {
-            id: "cert-4",
-            name: "Professional Scrum Master I",
-            issuer: "Scrum.org",
-            date: "2020",
-            credentialId: "PSM-XXXXX"
+            name: "Porteur de Projet — Cyber-Hub Bénin-France",
+            issuer: "Cyber-Hub International",
+            date: "2024",
+            credentialId: "CH-BF-2024"
         }
     ],
 

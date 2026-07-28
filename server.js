@@ -39,7 +39,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Servir les fichiers statiques (le portfolio HTML)
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { index: false }));
 
 // =====================================================
 // ROUTES API - DONNÉES DYNAMIQUES
@@ -248,8 +248,13 @@ app.get('/api/all', (req, res) => {
 // ROUTES STATIQUES - SERVIR LE FRONTEND
 // =====================================================
 
-// Servir index.html pour la route racine
+// Portail d'entrée (Nouvelle page d'accueil)
 app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'portal.html'));
+});
+
+// Page portfolio (accessible après le portail)
+app.get('/home', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 

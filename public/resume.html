@@ -121,7 +121,46 @@
         .job-title { color: var(--secondary); font-size: 1.1em; }
         .company { color: var(--primary); font-weight: 600; }
         .date { color: #7f8c8d; font-size: 0.85em; }
-        .stack { font-size: 0.8em; color: #555; background: #eee; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 5px; }
+        /* Timeline pour expérience */
+        .timeline {
+          position: relative;
+          padding-left: 30px;
+        }
+        .timeline::before {
+          content: '';
+          position: absolute;
+          left: 8px;
+          top: 0; bottom: 0;
+          width: 2px;
+          background: linear-gradient(to bottom, #64c8ff, #a87fff, #4a6ad6);
+        }
+        .timeline-item {
+          position: relative;
+          margin-bottom: 28px;
+        }
+        .timeline-dot {
+          position: absolute;
+          left: -26px;
+          top: 6px;
+          width: 12px; height: 12px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #64c8ff, #a87fff);
+          box-shadow: 0 0 10px rgba(100,200,255,0.6);
+        }
+        .skill-bar {
+          height: 8px;
+          background: #eee;
+          border-radius: 10px;
+          overflow: hidden;
+          margin-top: 8px;
+        }
+        .skill-progress-bar {
+          height: 100%;
+          background: linear-gradient(90deg, #2980b9, #2c3e50);
+          border-radius: 10px;
+          width: 0;
+          transition: width 1.5s ease;
+        }
         
         .skills-grid {
             display: grid;
@@ -155,10 +194,10 @@
 </head>
 <body>
     <header class="site-header">
-        <a href="/" class="logo">
+        <a href="/home" class="logo">
             <img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 100px;">
         </a>
-        <a href="/" class="back-btn">← Retour à l'accueil</a>
+    <a href="/home" class="back-btn">← Retour à l'accueil</a>
     </header>
     <div class="container">
         <header class="resume-header">
@@ -179,7 +218,9 @@
         <section>
             <h2>Expériences Professionnelles</h2>
             
-            <div class="exp-item">
+            <div class="exp-item timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">CEO & Consultant Lead Tech</span>
                     <span class="date">Janvier 2024 – Présent</span>
@@ -190,9 +231,10 @@
                     <li>Réduction du temps opérationnel de <span class="highlight">40%</span> pour les PME.</li>
                 </ul>
                 <span class="stack">Stack : Next.js 15, Supabase, APIs LLM, Notion API</span>
-            </div>
+                </div>
 
-            <div class="exp-item">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">Coordonnateur Technique & Digital Manager</span>
                     <span class="date">2025 – Présent</span>
@@ -201,39 +243,44 @@
                 <ul>
                     <li>Digitalisation des processus de collecte et gestion d'équipes pluridisciplinaires.</li>
                 </ul>
-            </div>
+                </div>
 
-            <div class="exp-item">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">Conseiller Client / Téléconseiller</span>
                     <span class="date">Octobre 2024 – Présent</span>
                 </div>
                 <div class="company">GLOW CONTACT BENIN</div>
-            </div>
+                </div>
 
-            <div class="exp-item">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">Développeur Full Stack (Freelance)</span>
                     <span class="date">2022 – 2024</span>
                 </div>
                 <div class="company">Projets Agro-Track & Quotes SaaS</div>
                 <span class="stack">Stack : React, PHP, MySQL, Tailwind CSS 4</span>
-            </div>
+                </div>
 
-            <div class="exp-item">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">Conseiller Client (Gestion Clientèle)</span>
                     <span class="date">Nov. 2023 – Janv. 2024</span>
                 </div>
                 <div class="company">MEDIA CONTACT BENIN</div>
-            </div>
+                </div>
 
-            <div class="exp-item">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
                 <div class="exp-header">
                     <span class="job-title">Conseiller Commercial / Assurance (Stages)</span>
                     <span class="date">Avril 2023 – Oct. 2023</span>
                 </div>
                 <div class="company">VIPP INTERSTIS / AFRICA BROKER'S COMPANY</div>
+                </div>
             </div>
         </section>
 
@@ -241,9 +288,9 @@
             <section>
                 <h2>Compétences Techniques</h2>
                 <ul>
-                    <li><strong>Dev :</strong> Next.js, TypeScript, Node.js, PHP.</li>
-                    <li><strong>IA :</strong> Prompt Engineering, Intégration LLM.</li>
-                    <li><strong>No-Code :</strong> Notion (Business OS), Zapier.</li>
+                    <li><strong>Frontend :</strong> HTML, CSS, JavaScript, React, Next.js, Vue.js, Nuxt.js.</li>
+                    <li><strong>Backend :</strong> Node.js, Express.js, PHP, Laravel, Python.</li>
+                    <li><strong>Base de données :</strong> MySQL, MongoDB, PostgreSQL, Supabase.</li>
                 </ul>
             </section>
             <section>
@@ -259,7 +306,7 @@
         <section>
             <h2>Formation & Certifications</h2>
             <ul>
-                <li><strong>Master en Ingénierie Logicielle</strong> (En cours)</li>
+                <li><strong>Master en Développeur Full Stack</strong> (En cours)</li>
                 <li><strong>Porteur de projet :</strong> Cyber-Hub Bénin-France.</li>
                 <li><strong>Licence de Droit :</strong> Faculté de Droit et de Science Politique (UAC).</li>
                 <li><strong>Certifications :</strong> IA for Productivity, Digital Marketing Specialist.</li>
@@ -275,4 +322,5 @@
         </section>
     </div>
 </body>
+<script src="/page-transitions.js"></script>
 </html>

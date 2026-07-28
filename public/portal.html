@@ -320,10 +320,10 @@
     }
 
     .enter-button:hover {
-      transform: translateY(-4px) scale(1.04);
+      transform: translateY(-4px) scale(1.06);
       box-shadow:
-        0 20px 60px rgba(74, 106, 214, 0.6),
-        0 0 80px rgba(100, 200, 255, 0.4);
+        0 20px 60px rgba(74, 106, 214, 0.7),
+        0 0 100px rgba(100, 200, 255, 0.5);
     }
 
     .enter-button:hover::before {
@@ -356,6 +356,90 @@
 
     .enter-button.loading .spinner {
       opacity: 1;
+    }
+
+    /* Ripple effect */
+    .enter-button .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ===== WARP TUNNEL ===== */
+    #warpCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* ===== RIPPLE EFFECT ===== */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.7s linear;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* ===== WARP TUNNEL OVERLAY ===== */
+    #warpOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0a1628 0%, #020810 100%);
+    }
+
+    #warpOverlay.active {
+      display: flex;
+    }
+
+    #warpCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== FLASH LUMINEUX (son visuel) ===== */
+    #lightFlash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at center, rgba(200, 230, 255, 0.95), rgba(100, 200, 255, 0.7));
+      opacity: 0;
+      pointer-events: none;
+      border-radius: 0;
+    }
+
+    #lightFlash.flashing {
+      animation: flashAnim 0.5s ease-out forwards;
+    }
+
+    @keyframes flashAnim {
+      0%   { opacity: 0; }
+      15%  { opacity: 1; }
+      100% { opacity: 0; }
     }
 
     /* ===== FOOTER TEXTE ===== */
@@ -544,17 +628,24 @@
     </button>
   </div>
 
+  <!-- Warp Tunnel Canvas -->
+  <canvas id="warpCanvas"></canvas>
+
   <!-- Footer -->
   <div class="portal-footer">
     © 2026 NOVENETECH — TOUS DROITS RÉSERVÉS
   </div>
+
+  <script src="/page-transitions.js"></script>
 
   <script>
     // ===== PARTICULES =====
     const canvas = document.getElementById('particlesCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const PARTICLE_COUNT = window.innerWidth < 768 ? 50 : 100;
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
+    let convergingToCenter = false;
+    let convergenceSpeed = 0;
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -564,9 +655,7 @@
     window.addEventListener('resize', resizeCanvas);
 
     class Particle {
-      constructor() {
-        this.reset();
-      }
+      constructor() { this.reset(); }
       reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
@@ -574,13 +663,27 @@
         this.speedX = (Math.random() - 0.5) * 0.6;
         this.speedY = (Math.random() - 0.5) * 0.6;
         this.opacity = Math.random() * 0.7 + 0.2;
-        this.hue = 200 + Math.random() * 40; // bleus
+        this.hue = 200 + Math.random() * 40;
+        this.baseX = this.x;
+        this.baseY = this.y;
       }
       update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
-          this.reset();
+        if (convergingToCenter) {
+          // Converge vers le centre
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const dx = cx - this.x;
+          const dy = cy - this.y;
+          this.x += dx * convergenceSpeed;
+          this.y += dy * convergenceSpeed;
+          this.opacity = Math.min(1, this.opacity + 0.02);
+          this.size = Math.min(4, this.size + 0.05);
+        } else {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+            this.reset();
+          }
         }
       }
       draw() {
@@ -594,11 +697,8 @@
       }
     }
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(new Particle());
-    }
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
 
-    // Lignes entre particules proches
     function drawConnections() {
       const maxDist = 130;
       for (let i = 0; i < particles.length; i++) {
@@ -607,7 +707,7 @@
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxDist) {
-            const opacity = (1 - dist / maxDist) * 0.18;
+            const opacity = (1 - dist / maxDist) * (convergingToCenter ? 0.4 : 0.18);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -621,17 +721,103 @@
 
     function animateParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
+      particles.forEach(p => { p.update(); p.draw(); });
       drawConnections();
       requestAnimationFrame(animateParticles);
     }
     animateParticles();
 
-    // ===== LOGIQUE DU PORTAIL =====
+    // ===== WARP TUNNEL =====
+    const warpCanvas = document.getElementById('warpCanvas');
+    const warpCtx = warpCanvas.getContext('2d');
+    let warpActive = false;
+    let warpProgress = 0;
+    let warpRings = [];
+
+    warpCanvas.width = window.innerWidth;
+    warpCanvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      warpCanvas.width = window.innerWidth;
+      warpCanvas.height = window.innerHeight;
+    });
+
+    function startWarp() {
+      warpActive = true;
+      warpCanvas.style.opacity = '1';
+      warpRings = [];
+      // Générer des anneaux
+      for (let i = 0; i < 20; i++) {
+        warpRings.push({
+          radius: i * 60,
+          speed: 12 + i * 4,
+          opacity: 0.8 - i * 0.03,
+          hue: 200 + i * 3
+        });
+      }
+      animateWarp();
+    }
+
+    function animateWarp() {
+      if (!warpActive) return;
+      warpCtx.clearRect(0, 0, warpCanvas.width, warpCanvas.height);
+      const cx = warpCanvas.width / 2;
+      const cy = warpCanvas.height / 2;
+
+      // Fond noir progressif
+      warpProgress = Math.min(1, warpProgress + 0.025);
+      warpCtx.fillStyle = `rgba(5, 13, 26, ${warpProgress * 0.85})`;
+      warpCtx.fillRect(0, 0, warpCanvas.width, warpCanvas.height);
+
+      // Anneaux qui zooment
+      warpRings.forEach(ring => {
+        ring.radius += ring.speed;
+        if (ring.radius > Math.max(warpCanvas.width, warpCanvas.height) * 1.2) {
+          ring.radius = 0;
+        }
+        const alpha = Math.max(0, ring.opacity * (1 - ring.radius / (Math.max(warpCanvas.width, warpCanvas.height) * 1.2)));
+        ctx.beginPath();
+        warpCtx.beginPath();
+        warpCtx.arc(cx, cy, ring.radius, 0, Math.PI * 2);
+        warpCtx.strokeStyle = `hsla(${ring.hue}, 100%, 70%, ${alpha})`;
+        warpCtx.lineWidth = 2;
+        warpCtx.shadowColor = `hsla(${ring.hue}, 100%, 60%, 0.8)`;
+        warpCtx.shadowBlur = 15;
+        warpCtx.stroke();
+        warpCtx.shadowBlur = 0;
+      });
+
+      // Lignes de vitesse du centre
+      const numLines = 40;
+      for (let i = 0; i < numLines; i++) {
+        const angle = (i / numLines) * Math.PI * 2;
+        const len = (50 + Math.random() * 150) * warpProgress;
+        const startR = 20 * warpProgress;
+        warpCtx.beginPath();
+        warpCtx.moveTo(cx + Math.cos(angle) * startR, cy + Math.sin(angle) * startR);
+        warpCtx.lineTo(cx + Math.cos(angle) * (startR + len), cy + Math.sin(angle) * (startR + len));
+        warpCtx.strokeStyle = `rgba(100, 200, 255, ${0.15 * warpProgress})`;
+        warpCtx.lineWidth = 1;
+        warpCtx.stroke();
+      }
+
+      if (warpActive) requestAnimationFrame(animateWarp);
+    }
+
+    // ===== RIPPLE EFFECT =====
     const enterButton = document.getElementById('enterButton');
+    enterButton.addEventListener('mousedown', function(e) {
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    // ===== LOGIQUE DU PORTAIL =====
     const gatePanels = document.getElementById('gatePanels');
     const portalContainer = document.getElementById('portalContainer');
     const bgGradient = document.getElementById('bgGradient');
@@ -642,37 +828,55 @@
       if (entered) return;
       entered = true;
 
-      // État loading
       enterButton.classList.add('loading');
 
-      // 1. Ouverture des volets
-      setTimeout(() => {
-        gatePanels.classList.add('opened');
-      }, 300);
+      // 1. Convergence des particules vers le centre
+      convergingToCenter = true;
+      convergenceSpeed = 0.02;
+      // Accélérer progressivement
+      const accel = setInterval(() => {
+        convergenceSpeed = Math.min(0.12, convergenceSpeed + 0.008);
+      }, 50);
 
-      // 2. Fade out après ouverture
+      // Flash lumineux
+      const flash = document.createElement('div');
+      Object.assign(flash.style, {
+        position: 'fixed', top: '0', left: '0',
+        width: '100%', height: '100%',
+        background: 'radial-gradient(circle, rgba(100,200,255,0.6) 0%, transparent 70%)',
+        zIndex: '20', pointerEvents: 'none',
+        opacity: '0', transition: 'opacity 0.15s ease'
+      });
+      document.body.appendChild(flash);
+      setTimeout(() => { flash.style.opacity = '1'; }, 300);
+      setTimeout(() => { flash.style.opacity = '0'; }, 450);
+
+      // 2. Ouverture des volets
+      setTimeout(() => {
+        clearInterval(accel);
+        gatePanels.classList.add('opened');
+      }, 400);
+
+      // 3. Démarrer le warp tunnel
+      setTimeout(() => { startWarp(); }, 700);
+
+      // 4. Fade out du container
       setTimeout(() => {
         portalContainer.classList.add('exiting');
         bgGradient.classList.add('exiting');
         canvas.classList.add('exiting');
-      }, 1300);
+      }, 900);
 
-      // 3. Redirection
+      // 5. Redirection
       setTimeout(() => {
         window.location.href = '/home';
-      }, 2000);
+      }, 1800);
     }
 
     enterButton.addEventListener('click', enterPortal);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Enter') enterPortal(); });
 
-    // Entrée au clavier (Entrée)
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        enterPortal();
-      }
-    });
-
-    // Petit effet de parallaxe au mouvement de la souris
+    // Parallaxe souris
     document.addEventListener('mousemove', (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 20;
       const y = (e.clientY / window.innerHeight - 0.5) * 20;

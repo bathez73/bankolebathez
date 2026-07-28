@@ -139,21 +139,38 @@
       color: #64c8ff;
     }
 
-    .btn-contact {
-      padding: 10px 25px;
-      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
-      color: white;
-      border: none;
-      border-radius: 25px;
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
+      padding: 5px;
+    }
+    .hamburger span {
+      width: 25px; height: 3px;
+      background: linear-gradient(90deg, #64c8ff, #5a7ae8);
+      border-radius: 3px;
       transition: all 0.3s;
     }
-
-    .btn-contact:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.3);
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav { display: none; }
+      nav.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 80px; left: 0; right: 0;
+        background: rgba(10,15,30,0.98);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        gap: 15px;
+        border-bottom: 1px solid rgba(100,200,255,0.15);
+        z-index: 99;
+      }
     }
 
     /* Main Container */
@@ -584,12 +601,15 @@
 
   <!-- Header -->
   <header>
-    <a href="/" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 100px;"></a>
-    <nav>
-      <a href="/">Accueil</a>
-      <a href="/#portfolio">Portfolio</a>
-      <a href="/#services">Services</a>
-      <a href="/#testimonials">Avis</a>
+    <a href="/home" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 70px;"></a>
+    <button class="hamburger" id="hamburgBtn" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('mobile-open');this.classList.toggle('active');">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+      <a href="/home">Accueil</a>
+      <a href="/home#portfolio">Portfolio</a>
+      <a href="/home#services">Services</a>
+      <a href="/home#testimonials">Avis</a>
       <a href="/contact" class="active">Contact</a>
     </nav>
   </header>
@@ -826,13 +846,11 @@
       const watermark = document.getElementById('watermark');
       const rows = 10;
       const cols = 10;
-      
       for (let i = 0; i < rows; i++) {
         const row = document.createElement('div');
         row.className = 'watermark-row';
         row.style.marginTop = i * 100 + 'px';
         row.style.marginLeft = (i % 2 === 0 ? 0 : -200) + 'px';
-        
         for (let j = 0; j < cols; j++) {
           const img = document.createElement('img');
           img.src = '/novenetech fond transparent.png';
@@ -840,12 +858,11 @@
           img.className = 'watermark-img';
           row.appendChild(img);
         }
-        
         watermark.appendChild(row);
       }
     }
-    
     generateWatermark();
   </script>
+  <script src="/page-transitions.js"></script>
 </body>
 </html>
