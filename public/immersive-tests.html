@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests Immersifs — Novenetech</title>
+  <style>
+    :root {
+      --bg-primary: #0a0f1e;
+      --bg-darker: #050d1a;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.82);
+      --accent: #64c8ff;
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-darker);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 18px 22px;
+      background: rgba(10, 15, 30, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(100, 200, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 200px;
+    }
+    .brand img { height: 34px; display: block; }
+    .brand span {
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      font-size: 13px;
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 34px 22px 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(100,200,255,0.18);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      width: fit-content;
+      margin-top: 12px;
+    }
+    .chip b { color: var(--accent); font-weight: 700; }
+
+    .panel {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+    }
+    .panel .panel-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel .panel-head strong {
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      color: rgba(255,255,255,0.9);
+    }
+    .panel .panel-head small {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+    }
+    .panel .panel-body { padding: 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 14px;
+      text-decoration: none;
+      color: inherit;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(100,200,255,0.25);
+      background: rgba(100,200,255,0.05);
+    }
+    .card h2 {
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+    .card p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      border: 1px solid rgba(100,200,255,0.18);
+      color: rgba(255,255,255,0.9);
+      background: rgba(10,15,30,0.45);
+    }
+    .badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(100,200,255,0.6);
+      display: inline-block;
+    }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 13px;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.25);
+      background: rgba(100,200,255,0.06);
+    }
+    .btn b { color: var(--accent); }
+
+    footer {
+      position: relative;
+      z-index: 5;
+      padding: 28px 22px 40px;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <canvas id="particlesCanvas"></canvas>
+
+  <header>
+    <div class="brand">
+      <a href="/home" aria-label="Retour accueil">
+        <img src="/novenetech fond transparent.png" alt="Novenetech">
+      </a>
+      <span>TESTS IMMERSIFS</span>
+    </div>
+    <a href="/portal.html">Portail</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Tester 4 versions immersives</h1>
+        <p>Objectif: comparer rapidement 4 expériences (A/B/C/D) sans casser ton accueil actuel. Chaque lien ouvre un prototype autonome, orienté “expérience” plutôt que “section one-page”.</p>
+        <div class="chip"><b>Conseil</b> teste sur desktop puis mobile</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <strong>Comment évaluer</strong>
+          <small>30s par option</small>
+        </div>
+        <div class="panel-body">
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:12px; color: rgba(255,255,255,0.78); line-height:1.55;">
+            <div><span class="badge"><i></i>Navigation</span> Est-ce que tu “sens” un univers ?</div>
+            <div><span class="badge"><i></i>Portfolio</span> Les projets deviennent-ils une expérience ?</div>
+            <div><span class="badge"><i></i>CTA</span> Est-ce qu’on comprend le next step ?</div>
+            <div><span class="badge"><i></i>Crédibilité</span> Est-ce que ça reste premium ?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>Options</strong>
+        <small>Pages séparées</small>
+      </div>
+      <div class="panel-body">
+        <div class="grid">
+          <a class="card" href="/home-a.html">
+            <span class="badge"><i></i>Option A</span>
+            <h2>Mission Control (cockpit)</h2>
+            <p>Accueil = tableau de bord. Modules qui s’ouvrent en panneaux plein écran (overlay).</p>
+          </a>
+          <a class="card" href="/home-b.html">
+            <span class="badge"><i></i>Option B</span>
+            <h2>Parcours guidé (story)</h2>
+            <p>Expérience en étapes: problème → solution → résultats → preuve → contact.</p>
+          </a>
+          <a class="card" href="/home-c.html">
+            <span class="badge"><i></i>Option C</span>
+            <h2>Galerie expo (showcase)</h2>
+            <p>Portfolio en galerie horizontale snap, fiches projets plein écran.</p>
+          </a>
+          <a class="card" href="/home-d.html">
+            <span class="badge"><i></i>Option D</span>
+            <h2>Univers / Scènes</h2>
+            <p>Zones plein écran avec transitions (inspiré portail) pour un effet “monde”.</p>
+          </a>
+        </div>
+        <div class="links">
+          <a class="btn" href="/home"><b>/home</b> (version actuelle)</a>
+          <a class="btn" href="/portal.html"><b>/</b> (portail)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 NOVENETECH — Tests immersifs</footer>
+
+  <script>
+    const canvas = document.getElementById('particlesCanvas');
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.opacity})`;
+        ctx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+    function drawConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawConnections();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>

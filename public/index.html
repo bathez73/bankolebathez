@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <meta name="msvalidate.01" content="0A06005DE1CBE52652469CA8DC664501"/>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="msvalidate.01" content="0A06005DE1CBE52652469CA8DC664501"/>
   <title>Bathez Bankole — Consultant Digital & Développeur Full Stack IA</title>
   <meta name="description" content="Bathez Bankole — Expert en solutions digitales, développeur Full Stack et consultant Business. Je transforme votre présence en ligne en machine à croissance.">
   <style>
@@ -842,12 +842,61 @@
       border-color: #4a6ad6;
     }
 
+    .portfolio-expo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: -30px auto 22px;
+      max-width: 1100px;
+      padding: 0 10px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .portfolio-expo-hint {
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .portfolio-expo-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .expo-nav {
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .expo-nav:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100, 200, 255, 0.24);
+      background: rgba(100, 200, 255, 0.06);
+    }
+
     /* Portfolio Grid */
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      margin-bottom: 60px;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(320px, 420px);
+      gap: 16px;
+      overflow-x: auto;
+      /* overflow-y: hidden; */
+      scroll-snap-type: x mandatory;
+      scroll-padding: 20px;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 10px 10px;
+      margin: 0 auto 60px;
+      max-width: 1200px;
     }
 
     .portfolio-card {
@@ -859,9 +908,10 @@
       overflow: hidden;
       transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
       cursor: pointer;
-      visibility: hidden;
-      opacity: 0;
+      opacity: 1;
       position: relative;
+      scroll-snap-align: start;
+      min-height: 520px;
     }
     .portfolio-card::before {
       content: '';
@@ -871,7 +921,6 @@
       z-index: 1;
     }
     .portfolio-card.animate {
-      visibility: visible;
       opacity: 1;
     }
     .portfolio-card:hover {
@@ -928,11 +977,6 @@
       margin-bottom: 10px;
       color: white;
       font-weight: 600;
-      visibility: hidden;
-    }
-
-    .portfolio-card.animate .portfolio-title {
-      visibility: visible;
     }
 
     .portfolio-description {
@@ -1640,13 +1684,15 @@
       .content-left p { font-size: 16px; }
       .container { padding: 120px 20px 40px; }
       .features, .stats { grid-template-columns: 1fr; }
-      .portfolio-grid, .case-studies-grid, .skills-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-auto-columns: minmax(280px, 86vw); }
+      .case-studies-grid, .skills-grid { grid-template-columns: 1fr; }
       .testimonial { flex: 0 0 calc(100% - 0px); min-width: 280px; }
       .portfolio-header h2, .case-studies-header h2, .testimonials-header h2,
       .cta-section h2, .skills-header h2, .about-content h2 { font-size: 28px; }
       .cta-section { padding: 40px 20px; }
       .portfolio-filters { gap: 8px; }
       .filter-btn { font-size: 11px; padding: 8px 12px; }
+      .portfolio-expo-bar { margin-top: -34px; padding: 0 2px; }
       .stat-number { font-size: 36px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .about-values { grid-template-columns: 1fr; }
@@ -1972,14 +2018,22 @@
             </div>
 
             <div class="portfolio-filters">
-              <button class="filter-btn active" onclick="filterPortfolio('all')">Tous</button>
-              <button class="filter-btn" onclick="filterPortfolio('web')">Sites Web</button>
-              <button class="filter-btn" onclick="filterPortfolio('mobile')">Applications</button>
-              <button class="filter-btn" onclick="filterPortfolio('branding')">Branding</button>
-              <button class="filter-btn" onclick="filterPortfolio('ecommerce')">E-Commerce</button>
+              <button class="filter-btn active" onclick="filterPortfolio('all', event)">Tous</button>
+              <button class="filter-btn" onclick="filterPortfolio('web', event)">Sites Web</button>
+              <button class="filter-btn" onclick="filterPortfolio('mobile', event)">Applications</button>
+              <button class="filter-btn" onclick="filterPortfolio('branding', event)">Branding</button>
+              <button class="filter-btn" onclick="filterPortfolio('ecommerce', event)">E-Commerce</button>
             </div>
 
-            <div class="portfolio-grid">
+            <div class="portfolio-expo-bar">
+              <div class="portfolio-expo-hint">Faites défiler horizontalement ou utilisez les flèches. Cliquez une carte pour ouvrir la fiche.</div>
+              <div class="portfolio-expo-actions">
+                <button class="expo-nav" id="portfolioPrev" type="button" aria-label="Projet précédent">←</button>
+                <button class="expo-nav" id="portfolioNext" type="button" aria-label="Projet suivant">→</button>
+              </div>
+            </div>
+ 
+            <div class="portfolio-grid" id="portfolioTrack">
               <!-- Project Le village d'hélène -->
               <div class="portfolio-card" data-category="web" data-id="le-village-d-helene">
                 <div class="portfolio-image"><img src="/image toho.jpeg" alt="Le village d'hélène" style="width:100%;height:100%;object-fit:cover;"></div>
@@ -2604,11 +2658,11 @@
     });
 
     // Filter Portfolio
-    function filterPortfolio(category) {
+    function filterPortfolio(category, e) {
       const cards = document.querySelectorAll('.portfolio-card');
       const buttons = document.querySelectorAll('.filter-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+      if (e && e.target) e.target.classList.add('active');
       cards.forEach(card => {
         const cardCategory = card.dataset.category;
         if (category === 'all' || cardCategory.includes(category)) {
@@ -2619,6 +2673,8 @@
           setTimeout(() => card.style.display = 'none', 300);
         }
       });
+      const track = document.getElementById('portfolioTrack');
+      if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
     }
 
     // Smooth scroll for anchor links
@@ -2909,33 +2965,23 @@
     `;
     document.body.appendChild(modalOverlay);
 
-    // Project data
-    const projectsData = {
-      'le-village-d-helene': {
-        title: 'Le Village d\'Hélène',
-        image: '/image toho.jpeg',
-        description: 'Site web complet pour Le Village d\'Hélène, un lodge unique et authentique à Ouidah, Bénin. Le site inclut une présentation des chambres, les services offerts, et un système de réservation.',
-        technologies: ['HTML', 'CSS', 'JavaScript'],
-        link: 'https://lvh.bj',
-        location: 'Ouidah, Bénin'
-      },
-      'majorelle-cotonou': {
-        title: 'Majorelle Cotonou',
-        image: '/majore.png',
-        description: 'Site web moderne pour Majorelle Cotonou, une maison d\'hôtes de charme au cœur de Cotonou. Design élégant avec animations fluides et expérience utilisateur optimale.',
-        technologies: ['Next.js', 'Tailwind CSS', 'Vercel'],
-        link: 'https://majorelle-project.vercel.app/',
-        location: 'Cotonou, Bénin'
-      },
-      'caisse-hors-ligne': {
-        title: 'Caisse Hors Ligne',
-        image: '/caisse mobile.png',
-        description: 'Application de caisse hors ligne performante et intuitive pour les commerces. Fonctionne sans connexion internet et synchronise les données automatiquement.',
-        technologies: ['React', 'TypeScript', 'IndexedDB'],
-        link: 'https://caisse-hors-ligne.vercel.app/',
-        location: 'Cotonou, Bénin'
-      }
-    };
+    const projectsData = {};
+    document.querySelectorAll('.portfolio-card').forEach(card => {
+      const id = card.dataset.id;
+      if (!id) return;
+      const titleEl = card.querySelector('.portfolio-title');
+      const title = titleEl ? titleEl.textContent.trim() : 'Projet';
+      const imageEl = card.querySelector('img');
+      const image = imageEl ? imageEl.getAttribute('src') : '';
+      const descriptionEl = card.querySelector('.portfolio-description');
+      const description = descriptionEl ? descriptionEl.textContent.trim() : '';
+      const technologies = Array.from(card.querySelectorAll('.tech-badge')).map(el => el.textContent.trim()).filter(Boolean);
+      const linkEl = card.querySelector('a[href]');
+      const link = linkEl ? linkEl.getAttribute('href') : '';
+      const categoryEl = card.querySelector('.portfolio-category');
+      const category = categoryEl ? categoryEl.textContent.trim() : '';
+      projectsData[id] = { title, image, description, technologies, link, category };
+    });
 
     function openModal(projectId) {
       const project = projectsData[projectId];
@@ -2948,9 +2994,9 @@
       modalBody.innerHTML = `
         <img src="${project.image}" alt="${project.title}" class="modal-image">
         <p style="margin-bottom: 20px; color: var(--text-secondary);">${project.description}</p>
-        <p style="margin-bottom: 15px;"><strong style="color: #64c8ff;">Technologies :</strong> ${project.technologies.join(', ')}</p>
-        <p style="margin-bottom: 15px;"><strong style="color: #64c8ff;">Localisation :</strong> ${project.location}</p>
-        ${project.link ? `<a href="${project.link}" target="_blank" class="btn-primary" style="text-decoration: none; display: inline-block;">Voir le site</a>` : ''}
+        ${project.category ? `<p style="margin-bottom: 12px;"><strong style="color: #64c8ff;">Catégorie :</strong> ${project.category}</p>` : ''}
+        ${project.technologies && project.technologies.length ? `<p style="margin-bottom: 15px;"><strong style="color: #64c8ff;">Technologies :</strong> ${project.technologies.join(', ')}</p>` : ''}
+        ${project.link && project.link !== '#' ? `<a href="${project.link}" target="_blank" class="btn-primary" style="text-decoration: none; display: inline-block;">Voir le site</a>` : ''}
       `;
       
       modalOverlay.classList.add('active');
@@ -2983,6 +3029,26 @@
         }
       });
     });
+
+    const portfolioTrack = document.getElementById('portfolioTrack');
+    const portfolioPrev = document.getElementById('portfolioPrev');
+    const portfolioNext = document.getElementById('portfolioNext');
+
+    function scrollPortfolio(dir) {
+      if (!portfolioTrack) return;
+      const step = Math.max(320, Math.floor(portfolioTrack.clientWidth * 0.9));
+      portfolioTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    portfolioPrev && portfolioPrev.addEventListener('click', () => scrollPortfolio(-1));
+    portfolioNext && portfolioNext.addEventListener('click', () => scrollPortfolio(1));
+
+    portfolioTrack && portfolioTrack.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        portfolioTrack.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
 
     // Generate Novenetech Watermark
     function generateWatermark() {

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil Immersif — Option C (Galerie expo)</title>
+  <style>
+    :root {
+      --bg-darker: #050d1a;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.74);
+      --accent: #64c8ff;
+      --accent2: #a87fff;
+      --panel: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-darker);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
+    }
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10, 15, 30, 0.55);
+      border-bottom: 1px solid rgba(100,200,255,0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { height: 32px; display: block; }
+    .brand span {
+      letter-spacing: 1px;
+      font-size: 12px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.22);
+      background: rgba(100,200,255,0.06);
+    }
+    .btn.primary {
+      border-color: rgba(100,200,255,0.32);
+      background: rgba(100,200,255,0.12);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      padding: 86px 0 18px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+
+    .intro {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .intro h1 {
+      font-size: 26px;
+      line-height: 1.06;
+      letter-spacing: -0.6px;
+    }
+    .intro p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 72ch;
+      line-height: 1.55;
+    }
+
+    .gallery {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .track {
+      height: 100%;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(310px, 420px);
+      gap: 14px;
+      padding: 0 18px 18px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .track::-webkit-scrollbar { height: 10px; }
+    .track::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 999px; }
+    .track::-webkit-scrollbar-thumb { background: rgba(100,200,255,0.22); border-radius: 999px; }
+
+    .card {
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 20px;
+      box-shadow: 0 30px 120px rgba(0,0,0,0.35);
+      padding: 16px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(100,200,255,0.24);
+      background: rgba(100,200,255,0.06);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      border: 1px solid rgba(100,200,255,0.18);
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.12);
+      font-size: 11px;
+      color: rgba(255,255,255,0.86);
+    }
+    .badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(100,200,255,0.6);
+      display: inline-block;
+    }
+    .card h2 {
+      font-size: 16px;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+    .card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.14);
+      color: rgba(255,255,255,0.82);
+    }
+    .preview {
+      margin-top: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.18);
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      min-height: 180px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      padding: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.5;
+    }
+    .box b { color: rgba(255,255,255,0.9); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      width: min(1040px, 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: transform 180ms ease;
+    }
+    .overlay.open .modal { transform: translateY(0); }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head strong { font-size: 13px; letter-spacing: 0.3px; }
+    .modal-head button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 14px;
+    }
+    .panel {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.16);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .panel h3 { font-size: 13px; margin-bottom: 10px; }
+    .panel p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .panel .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .panel .list div {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.84);
+      line-height: 1.55;
+    }
+    .panel .list div b { color: var(--accent); }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .wrap { height: auto; }
+      .gallery { height: auto; }
+      .track { grid-auto-columns: minmax(280px, 92vw); }
+      .modal-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <canvas id="particlesCanvas"></canvas>
+
+  <header>
+    <a class="brand" href="/home" aria-label="Retour accueil">
+      <img src="/novenetech fond transparent.png" alt="Novenetech">
+      <span>EXPO MODE</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="/immersive-tests.html">Hub</a>
+      <a class="btn" href="/portal.html">Portail</a>
+      <a class="btn primary" href="/contact">Contact</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Le portfolio devient l’expérience</h1>
+        <p>On inverse le modèle: au lieu d’une page “à lire”, tu proposes une expo à explorer. Scroll horizontal, snap, fiches projets plein écran.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn" id="scrollLeft">←</button>
+        <button class="btn" id="scrollRight">→</button>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="track" id="track">
+        <div class="card" data-id="0">
+          <span class="badge"><i></i>Projet</span>
+          <h2>Site vitrine premium — conversion</h2>
+          <p>Une page claire, une preuve forte, un CTA unique. Le design sert la performance.</p>
+          <div class="tags">
+            <span class="tag">Design UI</span><span class="tag">Copywriting</span><span class="tag">Tracking</span>
+          </div>
+          <div class="preview">
+            <div class="row">
+              <div class="box"><b>Avant</b><br>Message flou</div>
+              <div class="box"><b>Après</b><br>Pitch clair</div>
+            </div>
+            <div class="box"><b>Preuve</b><br>3 KPI / 1 avis / 1 cas</div>
+          </div>
+        </div>
+        <div class="card" data-id="1">
+          <span class="badge"><i></i>Projet</span>
+          <h2>Landing page — offre & lead</h2>
+          <p>Un parcours court: promesse → objections → preuve → formulaire.</p>
+          <div class="tags">
+            <span class="tag">Landing</span><span class="tag">A/B test</span><span class="tag">SEO</span>
+          </div>
+          <div class="preview">
+            <div class="row">
+              <div class="box"><b>Structure</b><br>5 blocs</div>
+              <div class="box"><b>CTA</b><br>1 action</div>
+            </div>
+            <div class="box"><b>Résultat</b><br>KPI + témoignage</div>
+          </div>
+        </div>
+        <div class="card" data-id="2">
+          <span class="badge"><i></i>Projet</span>
+          <h2>Audit & refonte — croissance</h2>
+          <p>Diagnostic, plan d’action, refonte UI, activation marketing.</p>
+          <div class="tags">
+            <span class="tag">Audit</span><span class="tag">Brand</span><span class="tag">Funnel</span>
+          </div>
+          <div class="preview">
+            <div class="row">
+              <div class="box"><b>Livrable</b><br>Roadmap</div>
+              <div class="box"><b>Setup</b><br>Tracking</div>
+            </div>
+            <div class="box"><b>Proof</b><br>Cas + chiffres</div>
+          </div>
+        </div>
+        <div class="card" data-id="3">
+          <span class="badge"><i></i>Projet</span>
+          <h2>Automatisation IA — productivité</h2>
+          <p>Automatiser des tâches, améliorer la prise de décision, accélérer l’exécution.</p>
+          <div class="tags">
+            <span class="tag">IA</span><span class="tag">Automation</span><span class="tag">Ops</span>
+          </div>
+          <div class="preview">
+            <div class="row">
+              <div class="box"><b>Gain</b><br>Temps</div>
+              <div class="box"><b>Qualité</b><br>Process</div>
+            </div>
+            <div class="box"><b>Stack</b><br>API + workflows</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Détail projet">
+      <div class="modal-head">
+        <strong id="modalTitle">Projet</strong>
+        <button id="closeOverlay">Fermer</button>
+      </div>
+      <div class="modal-body">
+        <div class="panel">
+          <h3>Story rapide</h3>
+          <p id="modalStory">Wireframe de fiche projet: tu valides le format expo avant d’intégrer tes vrais contenus.</p>
+          <div class="list" id="modalList"></div>
+        </div>
+        <div class="panel">
+          <h3>Actions</h3>
+          <div class="list">
+            <div><b>CTA</b> Demander une collaboration</div>
+            <div><b>Option</b> Voir une étude de cas</div>
+            <div><b>Option</b> Télécharger le CV</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <a class="btn primary" href="/contact">Contact</a>
+            <a class="btn" href="/home">One-page</a>
+            <a class="btn" href="/home-d.html">Comparer D</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const particlesCanvas = document.getElementById('particlesCanvas');
+    const particlesCtx = particlesCanvas.getContext('2d');
+    const bgParticles = [];
+    const BG_PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
+
+    function resizeParticlesCanvas() {
+      particlesCanvas.width = window.innerWidth;
+      particlesCanvas.height = window.innerHeight;
+    }
+    resizeParticlesCanvas();
+    window.addEventListener('resize', resizeParticlesCanvas);
+
+    class BgParticle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * particlesCanvas.width;
+        this.y = Math.random() * particlesCanvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > particlesCanvas.width + 10 || this.y < -10 || this.y > particlesCanvas.height + 10) this.reset();
+      }
+      draw() {
+        particlesCtx.beginPath();
+        particlesCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        particlesCtx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.opacity})`;
+        particlesCtx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        particlesCtx.shadowBlur = 12;
+        particlesCtx.fill();
+        particlesCtx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < BG_PARTICLE_COUNT; i++) bgParticles.push(new BgParticle());
+
+    function drawBgConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < bgParticles.length; i++) {
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const dx = bgParticles[i].x - bgParticles[j].x;
+          const dy = bgParticles[i].y - bgParticles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.18;
+            particlesCtx.beginPath();
+            particlesCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
+            particlesCtx.lineTo(bgParticles[j].x, bgParticles[j].y);
+            particlesCtx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            particlesCtx.lineWidth = 0.6;
+            particlesCtx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateBgParticles() {
+      particlesCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+      bgParticles.forEach(p => { p.update(); p.draw(); });
+      drawBgConnections();
+      requestAnimationFrame(animateBgParticles);
+    }
+    animateBgParticles();
+
+    const projects = [
+      {
+        title: 'Site vitrine premium — conversion',
+        story: 'Contexte: présence digitale à clarifier. Action: message + structure + preuve + CTA. Résultat: parcours plus court et plus convaincant.',
+        points: ['Objectif: clarifier l’offre', 'Action: refonte UI + copy', 'Preuve: KPI + avis + cas']
+      },
+      {
+        title: 'Landing page — offre & lead',
+        story: 'Contexte: acquisition à optimiser. Action: landing orientée objections + preuve. Résultat: meilleure conversion et tracking propre.',
+        points: ['Structure: 5 blocs', 'CTA: unique', 'Test: itérations rapides']
+      },
+      {
+        title: 'Audit & refonte — croissance',
+        story: 'Contexte: site trop “catalogue”. Action: audit, roadmap, refonte, activation. Résultat: expérience premium et lisible.',
+        points: ['Audit: message + friction', 'Roadmap: priorités', 'Activation: SEO + funnel']
+      },
+      {
+        title: 'Automatisation IA — productivité',
+        story: 'Contexte: tâches répétitives. Action: workflows et intégrations. Résultat: gain de temps et qualité.',
+        points: ['Workflows: automatisation', 'IA: accélérer les tâches', 'Ops: suivi et maintenance']
+      }
+    ];
+
+    const overlay = document.getElementById('overlay');
+    const closeOverlay = document.getElementById('closeOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalStory = document.getElementById('modalStory');
+    const modalList = document.getElementById('modalList');
+
+    function openProject(id) {
+      const p = projects[id];
+      if (!p) return;
+      modalTitle.textContent = p.title;
+      modalStory.textContent = p.story;
+      modalList.innerHTML = '';
+      p.points.forEach(x => {
+        const div = document.createElement('div');
+        div.innerHTML = `<b>•</b> ${x}`;
+        modalList.appendChild(div);
+      });
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+    function closeProject() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => openProject(parseInt(card.getAttribute('data-id'), 10)));
+    });
+    closeOverlay.addEventListener('click', closeProject);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeProject(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProject(); });
+
+    const track = document.getElementById('track');
+    document.getElementById('scrollLeft').addEventListener('click', () => track.scrollBy({ left: -420, behavior: 'smooth' }));
+    document.getElementById('scrollRight').addEventListener('click', () => track.scrollBy({ left: 420, behavior: 'smooth' }));
+
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        track.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  </script>
+</body>
+</html>

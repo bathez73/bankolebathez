@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil Immersif — Option D (Univers / Scènes)</title>
+  <style>
+    :root {
+      --bg-darker: #050d1a;
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.74);
+      --accent: #64c8ff;
+      --accent2: #4a6ad6;
+      --panel: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-darker);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10, 15, 30, 0.5);
+      border-bottom: 1px solid rgba(100,200,255,0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { height: 32px; display: block; }
+    .brand span {
+      letter-spacing: 1px;
+      font-size: 12px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent) 0%, rgba(168,127,255,0.95) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.22);
+      background: rgba(100,200,255,0.06);
+    }
+    .btn.primary {
+      border-color: rgba(100,200,255,0.32);
+      background: rgba(100,200,255,0.12);
+    }
+
+    .viewport {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      padding-top: 68px;
+    }
+
+    .scenes {
+      height: 100%;
+      transform: translateY(0);
+      transition: transform 650ms cubic-bezier(0.2, 0.9, 0.2, 1);
+      will-change: transform;
+    }
+
+    .scene {
+      height: calc(100vh - 68px);
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .scene::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: radial-gradient(circle at 30% 30%, rgba(100,200,255,0.08), transparent 55%),
+                  radial-gradient(circle at 70% 65%, rgba(168,127,255,0.08), transparent 60%),
+                  rgba(0,0,0,0.10);
+      pointer-events: none;
+      box-shadow: 0 40px 150px rgba(0,0,0,0.45);
+    }
+
+    .card {
+      width: min(980px, 100%);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 18px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      border: 1px solid rgba(100,200,255,0.18);
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.12);
+      font-size: 11px;
+      color: rgba(255,255,255,0.86);
+    }
+    .kicker i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(100,200,255,0.6);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.06;
+      letter-spacing: -0.6px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 75ch;
+    }
+
+    .right {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.16);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .right .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .box {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      padding: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.5;
+    }
+    .box b { color: rgba(255,255,255,0.9); }
+
+    .nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(10,15,30,0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .dot.active {
+      background: rgba(100,200,255,0.55);
+      border-color: rgba(100,200,255,0.45);
+      box-shadow: 0 0 18px rgba(100,200,255,0.6);
+      transform: scale(1.08);
+    }
+
+    .portal-logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      border: 1px solid rgba(100,200,255,0.25);
+      background: radial-gradient(circle at 30% 30%, rgba(100,200,255,0.14), rgba(0,0,0,0.18));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 80px rgba(100,200,255,0.12);
+      cursor: pointer;
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .portal-logo:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: rgba(100,200,255,0.35);
+    }
+    .portal-logo img { width: 92px; height: auto; display: block; }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .key {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.18);
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .viewport { height: auto; padding-top: 68px; }
+      .scenes { transform: none !important; transition: none; }
+      .scene { height: auto; min-height: calc(100vh - 68px); }
+      .nav { display: none; }
+      .card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <canvas id="particlesCanvas"></canvas>
+
+  <header>
+    <a class="brand" href="/home" aria-label="Retour accueil">
+      <img src="/novenetech fond transparent.png" alt="Novenetech">
+      <span>UNIVERS MODE</span>
+    </a>
+    <div class="actions">
+      <a class="btn" href="/immersive-tests.html">Hub</a>
+      <a class="btn" href="/portal.html">Portail</a>
+      <a class="btn primary" href="/contact">Contact</a>
+    </div>
+  </header>
+
+  <div class="nav" id="navDots" aria-label="Navigation scènes">
+    <div class="dot active" data-to="0"></div>
+    <div class="dot" data-to="1"></div>
+    <div class="dot" data-to="2"></div>
+    <div class="dot" data-to="3"></div>
+  </div>
+
+  <div class="viewport">
+    <div class="scenes" id="scenes">
+      <section class="scene">
+        <div class="card">
+          <div class="left">
+            <div class="kicker"><i></i>Scène 1/4</div>
+            <h1>Entrée dans l’univers</h1>
+            <p>Tu gardes l’énergie du portail, mais au lieu de rediriger, tu fais apparaître des “zones” plein écran. Le visiteur traverse un monde, pas une page.</p>
+            <div class="hint">
+              <span>Change de scène</span>
+              <span style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="key">Molette</span>
+                <span class="key">↑</span><span class="key">↓</span>
+              </span>
+            </div>
+          </div>
+          <div class="right">
+            <div class="portal-logo" id="enterLogo" aria-label="Entrer">
+              <img src="/novenetech fond transparent.png" alt="Novenetech">
+            </div>
+            <div class="box"><b>Principe</b><br>Chaque zone = 1 intention (offre, preuves, projets, action).</div>
+            <div class="box"><b>Rendu</b><br>Transitions + profondeur + constellations.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene">
+        <div class="card">
+          <div class="left">
+            <div class="kicker"><i></i>Scène 2/4</div>
+            <h1>Zone Offre</h1>
+            <p>Une scène = une décision: “Pourquoi toi ?”. Tu poses la promesse + ton process + un CTA. Sans scroll long, ça reste intense.</p>
+          </div>
+          <div class="right">
+            <div class="row">
+              <div class="box"><b>Design</b><br>Identité + UI + crédibilité</div>
+              <div class="box"><b>Web</b><br>Performance + SEO</div>
+            </div>
+            <div class="row">
+              <div class="box"><b>Marketing</b><br>Funnels + landing</div>
+              <div class="box"><b>IA</b><br>Automatisations</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="/service">Services</a>
+              <a class="btn" href="/home-a.html">Comparer A</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene">
+        <div class="card">
+          <div class="left">
+            <div class="kicker"><i></i>Scène 3/4</div>
+            <h1>Zone Projets</h1>
+            <p>Plutôt que des cards “classiques”, tu fais apparaître des projets comme des constellations. Chaque projet ouvre une fiche plein écran.</p>
+          </div>
+          <div class="right">
+            <div class="box"><b>Projet 1</b><br>Contexte → action → résultat</div>
+            <div class="box"><b>Projet 2</b><br>Contexte → action → résultat</div>
+            <div class="box"><b>Projet 3</b><br>Contexte → action → résultat</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="/project">Portfolio</a>
+              <a class="btn" href="/home-c.html">Comparer C</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene">
+        <div class="card">
+          <div class="left">
+            <div class="kicker"><i></i>Scène 4/4</div>
+            <h1>Zone Action</h1>
+            <p>Dernière zone: conversion. Tout est déjà clair, tu proposes un seul next step. Le portail peut aussi être réutilisé comme animation de “confirmation”.</p>
+          </div>
+          <div class="right">
+            <div class="box"><b>CTA</b><br>Demander une collaboration</div>
+            <div class="box"><b>Friction</b><br>Formulaire court + WhatsApp</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="/contact">Me contacter</a>
+              <a class="btn" href="/home-b.html">Comparer B</a>
+              <a class="btn" href="/home">One-page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const particlesCanvas = document.getElementById('particlesCanvas');
+    const particlesCtx = particlesCanvas.getContext('2d');
+    const bgParticles = [];
+    const BG_PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
+    let pulse = 0;
+
+    function resizeParticlesCanvas() {
+      particlesCanvas.width = window.innerWidth;
+      particlesCanvas.height = window.innerHeight;
+    }
+    resizeParticlesCanvas();
+    window.addEventListener('resize', resizeParticlesCanvas);
+
+    class BgParticle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * particlesCanvas.width;
+        this.y = Math.random() * particlesCanvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.55;
+        this.speedY = (Math.random() - 0.5) * 0.55;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > particlesCanvas.width + 10 || this.y < -10 || this.y > particlesCanvas.height + 10) this.reset();
+      }
+      draw() {
+        particlesCtx.beginPath();
+        particlesCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        const a = Math.min(1, this.opacity + pulse * 0.18);
+        particlesCtx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${a})`;
+        particlesCtx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        particlesCtx.shadowBlur = 12;
+        particlesCtx.fill();
+        particlesCtx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < BG_PARTICLE_COUNT; i++) bgParticles.push(new BgParticle());
+
+    function drawBgConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < bgParticles.length; i++) {
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const dx = bgParticles[i].x - bgParticles[j].x;
+          const dy = bgParticles[i].y - bgParticles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const base = (1 - dist / maxDist) * 0.18;
+            const opacity = Math.min(0.42, base + pulse * 0.18);
+            particlesCtx.beginPath();
+            particlesCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
+            particlesCtx.lineTo(bgParticles[j].x, bgParticles[j].y);
+            particlesCtx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            particlesCtx.lineWidth = 0.6;
+            particlesCtx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateBgParticles() {
+      particlesCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+      bgParticles.forEach(p => { p.update(); p.draw(); });
+      drawBgConnections();
+      pulse = Math.max(0, pulse - 0.015);
+      requestAnimationFrame(animateBgParticles);
+    }
+    animateBgParticles();
+
+    const scenes = document.getElementById('scenes');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const enterLogo = document.getElementById('enterLogo');
+    const total = 4;
+    let index = 0;
+    let locked = false;
+
+    function setActiveDot() {
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function goTo(i) {
+      const next = Math.max(0, Math.min(total - 1, i));
+      if (next === index) return;
+      index = next;
+      scenes.style.transform = `translateY(calc(-${index} * (100vh - 68px)))`;
+      setActiveDot();
+      pulse = 1;
+    }
+
+    function handleWheel(e) {
+      if (window.matchMedia('(max-width: 980px)').matches) return;
+      if (locked) return;
+      if (Math.abs(e.deltaY) < 12) return;
+      locked = true;
+      if (e.deltaY > 0) goTo(index + 1);
+      else goTo(index - 1);
+      setTimeout(() => { locked = false; }, 700);
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') goTo(index + 1);
+      if (e.key === 'ArrowUp') goTo(index - 1);
+      if (e.key === 'Escape') window.location.href = '/immersive-tests.html';
+    });
+
+    dots.forEach(d => d.addEventListener('click', () => goTo(parseInt(d.getAttribute('data-to'), 10))));
+    enterLogo.addEventListener('click', () => goTo(1));
+  </script>
+</body>
+</html>

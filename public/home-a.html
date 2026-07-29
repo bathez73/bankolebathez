@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil Immersif — Option A (Mission Control)</title>
+  <style>
+    :root {
+      --bg-darker: #050d1a;
+      --bg-panel: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --accent: #64c8ff;
+      --accent2: #a87fff;
+      --shadow: rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-darker);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74, 106, 214, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(90, 122, 232, 0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
+    }
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+
+    .sidebar {
+      border-right: 1px solid rgba(100,200,255,0.12);
+      background: rgba(10, 15, 30, 0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img { height: 34px; display: block; }
+    .brand .title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1;
+    }
+    .brand .title strong {
+      letter-spacing: 1px;
+      font-size: 13px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand .title span { font-size: 12px; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 12px 12px;
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .nav button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.25);
+      background: rgba(100,200,255,0.06);
+    }
+    .nav button span { font-size: 12px; color: var(--muted); }
+    .nav button b { font-size: 13px; letter-spacing: 0.2px; font-weight: 700; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(100,200,255,0.18);
+      background: rgba(0,0,0,0.12);
+      color: rgba(255,255,255,0.85);
+    }
+    .pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(100,200,255,0.55);
+      display: inline-block;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-bottom a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.78);
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      padding: 11px 12px;
+      border-radius: 14px;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sidebar-bottom a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.22);
+      background: rgba(100,200,255,0.05);
+    }
+    .sidebar-bottom a b { color: var(--accent); font-weight: 700; }
+
+    .main {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      background: rgba(10, 15, 30, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .topbar .meta strong { font-size: 14px; letter-spacing: 0.3px; }
+    .topbar .meta span { font-size: 12px; color: var(--muted); }
+    .topbar .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .action {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.88);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .action:hover {
+      transform: translateY(-2px);
+      border-color: rgba(100,200,255,0.22);
+      background: rgba(100,200,255,0.06);
+    }
+    .action.primary {
+      border-color: rgba(100,200,255,0.32);
+      background: rgba(100,200,255,0.10);
+      color: rgba(255,255,255,0.95);
+    }
+
+    .stage {
+      padding: 20px;
+      overflow: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 24px 70px var(--shadow);
+      min-height: 160px;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(100,200,255,0.24);
+      background: rgba(100,200,255,0.06);
+    }
+    .tile h3 { font-size: 14px; letter-spacing: 0.2px; }
+    .tile p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .tile .kpi {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kpi span {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.14);
+      color: rgba(255,255,255,0.86);
+    }
+    .kpi span b { color: var(--accent); }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 26, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      width: min(980px, 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: transform 180ms ease;
+    }
+    .overlay.open .modal { transform: translateY(0); }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head strong { font-size: 13px; letter-spacing: 0.3px; }
+    .modal-head span { font-size: 12px; color: var(--muted); }
+    .modal-head button {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.9);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+    }
+    .block {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.14);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .block h4 { font-size: 13px; margin-bottom: 8px; }
+    .block p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .list a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .list a b { color: var(--accent); }
+
+    @media (max-width: 1000px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      body { overflow: auto; }
+      .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .sidebar { position: sticky; top: 0; z-index: 10; border-right: 0; border-bottom: 1px solid rgba(100,200,255,0.12); }
+      .stage { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <canvas id="particlesCanvas"></canvas>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <a href="/home" aria-label="Retour accueil"><img src="/novenetech fond transparent.png" alt="Novenetech"></a>
+        <div class="title">
+          <strong>MISSION CONTROL</strong>
+          <span>Option A — cockpit</span>
+        </div>
+      </div>
+
+      <div class="pill"><i></i> Clique un module pour ouvrir un panneau</div>
+
+      <div class="nav">
+        <button data-open="services"><div><b>Services</b><br><span>offre + positionnement</span></div><div style="color:rgba(255,255,255,0.7); font-size:12px;">↗</div></button>
+        <button data-open="portfolio"><div><b>Portfolio</b><br><span>sélection de projets</span></div><div style="color:rgba(255,255,255,0.7); font-size:12px;">↗</div></button>
+        <button data-open="cases"><div><b>Études de cas</b><br><span>process + résultats</span></div><div style="color:rgba(255,255,255,0.7); font-size:12px;">↗</div></button>
+        <button data-open="contact"><div><b>Contact</b><br><span>prise de rendez-vous</span></div><div style="color:rgba(255,255,255,0.7); font-size:12px;">↗</div></button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="/immersive-tests.html"><span>Retour hub</span><b>/A</b></a>
+        <a href="/portal.html"><span>Portail</span><b>/</b></a>
+      </div>
+    </aside>
+
+    <section class="main">
+      <div class="topbar">
+        <div class="meta">
+          <strong>Tableau de bord</strong>
+          <span>Une entrée “CEO view”: tu choisis la pièce à ouvrir.</span>
+        </div>
+        <div class="actions">
+          <a class="action" href="/home">Voir one-page</a>
+          <button class="action primary" data-open="portfolio">Ouvrir Portfolio</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="grid">
+          <div class="tile" data-open="services">
+            <h3>Services</h3>
+            <p>Une vue synthèse: Design, Web, Marketing, IA. Chaque service peut devenir un panneau dédié.</p>
+            <div class="kpi">
+              <span><b>7</b> axes</span>
+              <span>packs</span>
+              <span>CTA</span>
+            </div>
+          </div>
+          <div class="tile" data-open="portfolio">
+            <h3>Portfolio</h3>
+            <p>Une galerie premium, filtrable, avec une fiche projet plein écran (preuve, résultats, stack).</p>
+            <div class="kpi">
+              <span><b>Top</b> projets</span>
+              <span>expo</span>
+              <span>modal</span>
+            </div>
+          </div>
+          <div class="tile" data-open="cases">
+            <h3>Études de cas</h3>
+            <p>Story courte, orientée impact: problème → solution → résultat. Très business.</p>
+            <div class="kpi">
+              <span><b>4</b> étapes</span>
+              <span>preuves</span>
+              <span>ROI</span>
+            </div>
+          </div>
+          <div class="tile" data-open="trust">
+            <h3>Crédibilité</h3>
+            <p>Avis, logos, preuves, process. Un panneau qui rassure sans alourdir l’accueil.</p>
+            <div class="kpi">
+              <span><b>+Social</b></span>
+              <span>avis</span>
+              <span>process</span>
+            </div>
+          </div>
+          <div class="tile" data-open="about">
+            <h3>Positionnement</h3>
+            <p>Une courte “bio” + différenciateurs. Format cockpit: clair, direct, premium.</p>
+            <div class="kpi">
+              <span><b>Pitch</b></span>
+              <span>valeur</span>
+              <span>focus</span>
+            </div>
+          </div>
+          <div class="tile" data-open="contact">
+            <h3>Lancer un projet</h3>
+            <p>CTA central: rendez-vous, brief, WhatsApp. Le panneau contact est toujours accessible.</p>
+            <div class="kpi">
+              <span><b>CTA</b></span>
+              <span>brief</span>
+              <span>call</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Panneau">
+      <div class="modal-head">
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <strong id="modalTitle">Panneau</strong>
+          <span id="modalSubtitle">Vue plein écran</span>
+        </div>
+        <button id="closeOverlay">Fermer</button>
+      </div>
+      <div class="modal-body">
+        <div class="block">
+          <h4 id="blockTitle">Structure</h4>
+          <p id="blockText">Ce panneau est un wireframe: on valide l’expérience et la navigation avant de designer les contenus.</p>
+        </div>
+        <div class="block">
+          <h4>Actions rapides</h4>
+          <div class="list">
+            <a href="/home"><span>Retour accueil actuel</span><b>/home</b></a>
+            <a href="/immersive-tests.html"><span>Comparer options</span><b>A/B/C/D</b></a>
+            <a href="/portal.html"><span>Retour portail</span><b>/</b></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const particlesCanvas = document.getElementById('particlesCanvas');
+    const particlesCtx = particlesCanvas.getContext('2d');
+    const bgParticles = [];
+    const BG_PARTICLE_COUNT = window.innerWidth < 768 ? 60 : 130;
+
+    function resizeParticlesCanvas() {
+      particlesCanvas.width = window.innerWidth;
+      particlesCanvas.height = window.innerHeight;
+    }
+    resizeParticlesCanvas();
+    window.addEventListener('resize', resizeParticlesCanvas);
+
+    class BgParticle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * particlesCanvas.width;
+        this.y = Math.random() * particlesCanvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.7 + 0.2;
+        this.hue = 200 + Math.random() * 40;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < -10 || this.x > particlesCanvas.width + 10 || this.y < -10 || this.y > particlesCanvas.height + 10) this.reset();
+      }
+      draw() {
+        particlesCtx.beginPath();
+        particlesCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        particlesCtx.fillStyle = `hsla(${this.hue}, 100%, 75%, ${this.opacity})`;
+        particlesCtx.shadowColor = `hsla(${this.hue}, 100%, 60%, 0.8)`;
+        particlesCtx.shadowBlur = 12;
+        particlesCtx.fill();
+        particlesCtx.shadowBlur = 0;
+      }
+    }
+
+    for (let i = 0; i < BG_PARTICLE_COUNT; i++) bgParticles.push(new BgParticle());
+
+    function drawBgConnections() {
+      const maxDist = 130;
+      for (let i = 0; i < bgParticles.length; i++) {
+        for (let j = i + 1; j < bgParticles.length; j++) {
+          const dx = bgParticles[i].x - bgParticles[j].x;
+          const dy = bgParticles[i].y - bgParticles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.18;
+            particlesCtx.beginPath();
+            particlesCtx.moveTo(bgParticles[i].x, bgParticles[i].y);
+            particlesCtx.lineTo(bgParticles[j].x, bgParticles[j].y);
+            particlesCtx.strokeStyle = `rgba(100, 200, 255, ${opacity})`;
+            particlesCtx.lineWidth = 0.6;
+            particlesCtx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateBgParticles() {
+      particlesCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+      bgParticles.forEach(p => { p.update(); p.draw(); });
+      drawBgConnections();
+      requestAnimationFrame(animateBgParticles);
+    }
+    animateBgParticles();
+
+    const overlay = document.getElementById('overlay');
+    const closeOverlay = document.getElementById('closeOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const blockTitle = document.getElementById('blockTitle');
+    const blockText = document.getElementById('blockText');
+
+    const modalCopy = {
+      services: {
+        title: 'Services',
+        subtitle: 'Panneau offre',
+        blockTitle: 'Découpage recommandé',
+        blockText: 'Cartes “packs” + une vue “process” + un CTA constant. Avantage cockpit: accès direct sans scroll long.'
+      },
+      portfolio: {
+        title: 'Portfolio',
+        subtitle: 'Panneau galerie',
+        blockTitle: 'Expérience projet',
+        blockText: 'Galerie filtrable + fiche projet plein écran. Objectif: transformer la consultation en exposition.'
+      },
+      cases: {
+        title: 'Études de cas',
+        subtitle: 'Panneau story business',
+        blockTitle: 'Template',
+        blockText: 'Problème → Solution → Résultat → Preuve. Très efficace pour conversion B2B.'
+      },
+      contact: {
+        title: 'Contact',
+        subtitle: 'Panneau conversion',
+        blockTitle: 'CTA et friction',
+        blockText: 'Un seul chemin clair: rendez-vous/brief. Option: proposer WhatsApp + email + calendrier.'
+      },
+      trust: {
+        title: 'Crédibilité',
+        subtitle: 'Panneau preuve',
+        blockTitle: 'Preuves rapides',
+        blockText: 'Avis + logos + méthode. Format “panneau” = crédibilité accessible sans alourdir l’accueil.'
+      },
+      about: {
+        title: 'Positionnement',
+        subtitle: 'Panneau identité',
+        blockTitle: 'Pitch 15 secondes',
+        blockText: '1 phrase valeur + 3 différenciateurs + “qui j’aide / comment / résultat”.'
+      }
+    };
+
+    function openPanel(key) {
+      const copy = modalCopy[key] || { title: 'Panneau', subtitle: 'Wireframe', blockTitle: 'Structure', blockText: 'Wireframe.' };
+      modalTitle.textContent = copy.title;
+      modalSubtitle.textContent = copy.subtitle;
+      blockTitle.textContent = copy.blockTitle;
+      blockText.textContent = copy.blockText;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePanel() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-open]').forEach(el => {
+      el.addEventListener('click', () => openPanel(el.getAttribute('data-open')));
+    });
+    closeOverlay.addEventListener('click', closePanel);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closePanel(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+  </script>
+</body>
+</html>
