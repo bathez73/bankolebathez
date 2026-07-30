@@ -1,4 +1,4 @@
-# 🚀 Portfolio - BANKOLE Bathez
+# 🚀 Portfolio - Bathez BANKOLE
 
 Backend API complet pour le portfolio dynamique.
 
@@ -42,5 +42,5 @@ Voir [DOCUMENTATION.md](./DOCUMENTATION.md) pour tous les détails.
 ```
 
 ---
-**Bathez** - 2024
+**Bathez BANKOLE** - 2026
 
