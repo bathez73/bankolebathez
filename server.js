@@ -19,6 +19,7 @@ const testimonialsData = require('./data/testimonials');
 const servicesData = require('./data/services');
 const resumeData = require('./data/resume');
 const contactRoutes = require('./routes/contact');
+const blogData = require('./data/blog');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -214,6 +215,19 @@ app.get('/api/resume/certifications', (req, res) => {
     });
 });
 
+// --- ROUTE: Blog liste ---
+app.get('/api/blog', (req, res) => {
+    const list = blogData.map(({ contentHtml, ...rest }) => rest);
+    res.json({ success: true, count: list.length, data: list });
+});
+
+// --- ROUTE: Un seul article ---
+app.get('/api/blog/:slug', (req, res) => {
+    const article = blogData.find(a => a.slug === req.params.slug);
+    if (!article) return res.status(404).json({ success: false, message: 'Article non trouvé' });
+    res.json({ success: true, data: article });
+});
+
 // --- ROUTE: Formulaire de contact ---
 app.use('/api/contact', contactRoutes);
 
@@ -271,6 +285,31 @@ app.get('/service', (req, res) => {
 // Page de projet dédiée
 app.get('/project', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'project.html'));
+});
+
+// Page blog (liste des articles)
+app.get('/blog', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'blog.html'));
+});
+
+// Page article individuel (SEO dynamique)
+app.get('/blog/:slug', (req, res) => {
+    const article = blogData.find(a => a.slug === req.params.slug);
+    if (!article) return res.status(404).send('Article non trouvé');
+
+    const templatePath = path.join(__dirname, 'public', 'article-template.html');
+    fs.readFile(templatePath, 'utf8', (err, html) => {
+        if (err) return res.status(500).send('Erreur serveur');
+        const url = `https://bankolebathez.vercel.app/blog/${article.slug}`;
+        const rendered = html
+            .split('{{TITLE}}').join(article.title)
+            .split('{{DESCRIPTION}}').join(article.metaDescription)
+            .split('{{URL}}').join(url)
+            .split('{{DATE}}').join(article.date)
+            .split('{{CONTENT}}').join(article.contentHtml)
+            .split('{{TAGS}}').join(article.tags.join(', '));
+        res.send(rendered);
+    });
 });
 
 // Page de resume/CV dédiée

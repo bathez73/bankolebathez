@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} | Bathez Bankole</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{URL}}">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{TITLE}}",
+    "description": "{{DESCRIPTION}}",
+    "datePublished": "{{DATE}}",
+    "author": {
+      "@type": "Person",
+      "name": "Bathez Bankole",
+      "alternateName": "Bankole Bathez",
+      "url": "https://bankolebathez.vercel.app/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Novenetech",
+      "url": "https://bankolebathez.vercel.app/"
+    },
+    "mainEntityOfPage": "{{URL}}"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-darker: #050d1a;
+      --accent: #64c8ff;
+      --accent-secondary: #a87fff;
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.1);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-darker);
+      color:#fff;
+      line-height:1.7;
+    }
+    .bg-gradient {
+      position: fixed; inset:0; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(100,200,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(74,106,214,0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #050d1a 0%, #0e1a30 50%, #0a1628 100%);
+    }
+    header {
+      position: sticky; top:0; z-index:100;
+      padding: 20px 40px;
+      display:flex; align-items:center; justify-content:space-between;
+      background: rgba(10,15,30,0.7);
+      backdrop-filter: blur(18px);
+      border-bottom:1px solid rgba(100,200,255,0.1);
+    }
+    header a.logo img { height:60px; display:block; }
+    nav a {
+      color: rgba(255,255,255,0.75);
+      text-decoration:none;
+      font-size:14px;
+      margin-left:28px;
+    }
+    nav a:hover { color: var(--accent); }
+    main {
+      position:relative; z-index:5;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+    .back-link {
+      display:inline-block;
+      color: var(--accent);
+      text-decoration:none;
+      font-size:14px;
+      margin-bottom: 30px;
+    }
+    .article-meta {
+      font-size:13px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight:700;
+      line-height:1.2;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .article-tags { margin-bottom: 34px; }
+    .tag {
+      display:inline-block;
+      font-size:11px; font-weight:600; padding:4px 10px;
+      background: rgba(100,200,255,0.1); color: var(--accent);
+      border-radius:12px;
+      margin-right: 8px;
+    }
+    .content {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 36px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.88);
+    }
+    .content p { margin-bottom: 18px; }
+    .content h2 {
+      font-size: 22px;
+      margin: 28px 0 14px;
+      color: var(--accent);
+    }
+    .cta-box {
+      margin-top: 40px;
+      padding: 30px;
+      text-align:center;
+      background: linear-gradient(135deg, rgba(100,200,255,0.05) 0%, rgba(168,127,255,0.05) 100%);
+      border: 1px solid rgba(100,200,255,0.15);
+      border-radius: 18px;
+    }
+    .cta-box p { margin-bottom: 16px; color: rgba(255,255,255,0.8); }
+    .btn-primary {
+      display:inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
+      color:#fff; border-radius:25px; text-decoration:none; font-weight:600;
+    }
+    footer { position:relative; z-index:5; text-align:center; padding:40px; color: rgba(255,255,255,0.4); font-size:13px; }
+    @media (max-width:640px) {
+      header { padding:16px 20px; }
+      h1 { font-size:28px; }
+      .content { padding:22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header>
+    <a href="/home" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech"></a>
+    <nav>
+      <a href="/home">Accueil</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <a href="/blog" class="back-link">← Retour au blog</a>
+    <div class="article-meta">Publié le {{DATE}} par Bathez Bankole</div>
+    <h1>{{TITLE}}</h1>
+    <div class="article-tags">{{TAGS}}</div>
+
+    <div class="content">
+      {{CONTENT}}
+    </div>
+
+    <div class="cta-box">
+      <p>Envie d'échanger sur un projet d'IA, d'automatisation ou de croissance digitale ?</p>
+      <a href="/contact" class="btn-primary">Me contacter</a>
+    </div>
+  </main>
+
+  <footer>© 2026 Novenetech — Bathez Bankole</footer>
+  <script src="/page-transitions.js"></script>
+</body>
+</html>
