@@ -28,4 +28,25 @@ module.exports = [
       <p>La donnée centralisée, l'automatisation des tâches répétitives, et une couche de reporting simple pour piloter sans micromanager.</p>
     `
   }
+,
+  {
+    slug: "digitaliser-pme-benin-etapes",
+    title: "Digitaliser une PME au Bénin : les 3 étapes avant de penser à l'IA",
+    metaDescription: "Avant d'automatiser ou d'intégrer l'IA, une PME au Bénin doit d'abord structurer ses données et ses processus. Voici la méthode concrète que j'utilise chez Novenetech.",
+    date: "2026-08-04",
+    readTime: "4 min",
+    tags: ["Digitalisation", "PME", "Bénin"],
+    excerpt: "Beaucoup de PME au Bénin veulent 'passer à l'IA' avant même d'avoir digitalisé leurs processus de base. Voici pourquoi c'est risqué, et par quoi commencer vraiment.",
+    contentHtml: `
+      <p>Depuis que je travaille avec des entrepreneurs à Cotonou et dans d'autres villes du Bénin, je vois souvent le même schéma : une entreprise veut "faire de l'IA" ou "automatiser" alors que ses processus de base — facturation, suivi client, gestion de stock — sont encore sur papier ou dans des fichiers Excel dispersés.</p>
+      <p>Ce n'est pas un problème de volonté. C'est un problème d'ordre des priorités.</p>
+      <h2>Étape 1 : Centraliser les données avant de les automatiser</h2>
+      <p>Impossible d'automatiser un processus si l'information dont il dépend est éparpillée entre un cahier, un téléphone et la mémoire d'un employé. La première étape est toujours de centraliser : un seul endroit où vivent les données clients, les ventes, le stock.</p>
+      <h2>Étape 2 : Documenter le processus réel, pas le processus idéal</h2>
+      <p>Beaucoup de projets échouent parce qu'on digitalise ce qu'on pense être le processus, pas ce qui se passe réellement sur le terrain. Avant de coder quoi que ce soit, j'observe et je note comment les choses se font vraiment.</p>
+      <h2>Étape 3 : Automatiser une seule tâche à la fois, mesurer, puis avancer</h2>
+      <p>La tentation est de tout vouloir automatiser d'un coup. Chez Novenetech, on préfère toujours automatiser une tâche précise, mesurer l'impact réel (temps gagné, erreurs réduites), puis passer à la suivante. C'est plus lent en apparence, mais bien plus solide.</p>
+      <p>L'IA vient après ça, pas avant. Elle amplifie un processus déjà sain — elle ne répare pas un processus cassé.</p>
+    `
+  }
 ];
