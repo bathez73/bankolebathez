@@ -12,6 +12,44 @@ const fs = require('fs');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
+const personData = require('./data/person');
+
+
+
+function generatePersonSchema(person) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": person.website + "/#person",
+
+        name: person.publicName,
+
+        alternateName: person.alternateNames,
+
+        givenName: "Bathez",
+
+        familyName: "Bankole",
+
+        description: person.description,
+
+        nationality: person.nationality,
+
+        url: person.website,
+
+        jobTitle: person.jobTitle,
+
+        worksFor: {
+            "@type": "Organization",
+            name: person.company.name
+        },
+
+        sameAs: [
+            person.social.github,
+            person.social.linkedin,
+            person.social.instagram
+        ]
+    };
+}
 
 // Import des données dynamiques (séparées pour maintenancefacile)
 const portfolioData = require('./data/portfolio');
@@ -318,6 +356,25 @@ app.get('/resume', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'resume.html'));
 });
 
+
+app.get('/api/person', (req, res) => {
+
+    res.json({
+
+        success: true,
+
+        data: personData
+
+    });
+
+});
+
+
+app.get('/api/schema/person', (req, res) => {
+
+    res.json(generatePersonSchema(personData));
+
+});
 // =====================================================
 // GESTION DES ERREURS
 // =====================================================
@@ -352,6 +409,8 @@ app.use((err, req, res, next) => {
         error: process.env.NODE_ENV === 'development' ? err.message : undefined
     });
 });
+
+
 
 // =====================================================
 // DÉMARRAGE DU SERVEUR
