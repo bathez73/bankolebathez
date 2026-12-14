@@ -807,7 +807,7 @@
       })
       .then(response => {
         if (response.ok) {
-          // ✅ Succès - Afficher la modal et vider le formulaire
+          // Succès - Afficher la modal et vider le formulaire
           openModal();
           
           // Vider TOUS les champs du formulaire
@@ -821,13 +821,13 @@
             closeModal();
           }, 5000);
         } else {
-          // ❌ Erreur
+          // Erreur
           throw new Error('Erreur lors de la soumission');
         }
       })
       .catch(error => {
         console.error('Erreur:', error);
-        alert('❌ Une erreur est survenue. Veuillez réessayer.');
+        alert('Une erreur est survenue. Veuillez réessayer.');
       })
       .finally(() => {
         // Réactiver le bouton
