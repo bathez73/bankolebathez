@@ -644,7 +644,7 @@
     }
 
     portalLogo.addEventListener('click', () => enterPortal('/home'));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Enter') enterPortal('/home'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.target.closest('a,button,input,textarea,select')) enterPortal('/home'); });
   </script>
 </body>
 </html>
