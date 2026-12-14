@@ -489,7 +489,7 @@
     <!-- Project Content -->
     <div class="project-content">
       <div class="project-main">
-        <div class="project-image" id="projectImage">🌐</div>
+        <div class="project-image" id="projectImage"><svg class="ui-icon" aria-hidden="true" focusable="false" width="96" height="96" style="vertical-align:-.13em;display:inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20"/></svg></div>
         
         <h2>Description du projet</h2>
         <p id="projectLongDesc">Plateforme de vente en ligne complète avec système de paiement intégré et gestion d'inventaire.</p>
@@ -676,7 +676,7 @@
       if (project.image) {
         projectImageEl.innerHTML = `<img src="${project.image}" alt="${project.title}" style="width:100%;height:100%;object-fit:cover;border-radius:20px;">`;
       } else if (project.icon) {
-        projectImageEl.textContent = project.icon;
+        if (project.icon) projectImageEl.innerHTML = project.icon;
       }
       
       document.getElementById('stat1').textContent = project.stats[0];
