@@ -303,7 +303,7 @@ app.get('/api/all', (req, res) => {
 
 // Portail d'entrée (Nouvelle page d'accueil)
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'portal.html'));
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // Page portfolio (accessible après le portail)
