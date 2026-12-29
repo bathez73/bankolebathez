@@ -3,613 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - Novenetech</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1a2a4a 0%, #2a3a5a 50%, #254274 100%);
-      color: #ffffff;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* ====== NOVENETECH WATERMARK ====== */
-    .novenetech-watermark {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .watermark-img {
-      height: 120px;
-      opacity: 0.15;
-      user-select: none;
-    }
-
-    .watermark-row {
-      display: flex;
-      gap: 100px;
-      margin-bottom: 150px;
-      transform: rotate(-15deg);
-    }
-
-    /* Background animated shapes */
-    .bg-shape {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .shape-1 {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.1) 0%, rgba(150, 100, 255, 0.05) 100%);
-      border-radius: 50%;
-      top: -200px;
-      right: -200px;
-      filter: blur(80px);
-      animation: float 20s ease-in-out infinite;
-    }
-
-    .shape-2 {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: linear-gradient(135deg, rgba(100, 150, 255, 0.08) 0%, rgba(200, 100, 255, 0.05) 100%);
-      border-radius: 50%;
-      bottom: -200px;
-      left: -200px;
-      filter: blur(80px);
-      animation: float 25s ease-in-out infinite reverse;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0px) translateX(0px);
-      }
-      50% {
-        transform: translateY(30px) translateX(20px);
-      }
-    }
-
-    /* Header Navigation */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      padding: 20px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      background: rgba(25, 42, 74, 0.4);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(100, 200, 255, 0.1);
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #64c8ff 0%, #a87fff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .logo img {
-      height: 100px !important;
-      max-height: 100px !important;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-    }
-
-    nav a {
-      color: rgba(255, 255, 255, 0.7);
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.3s;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: #64c8ff;
-    }
-
-    /* Hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 5px;
-    }
-    .hamburger span {
-      width: 25px; height: 3px;
-      background: linear-gradient(90deg, #64c8ff, #5a7ae8);
-      border-radius: 3px;
-      transition: all 0.3s;
-    }
-    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
-    .hamburger.active span:nth-child(2) { opacity: 0; }
-    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
-    @media (max-width: 768px) {
-      .hamburger { display: flex; }
-      nav { display: none; }
-      nav.mobile-open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 80px; left: 0; right: 0;
-        background: rgba(10,15,30,0.98);
-        backdrop-filter: blur(20px);
-        padding: 20px;
-        gap: 15px;
-        border-bottom: 1px solid rgba(100,200,255,0.15);
-        z-index: 99;
-      }
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 220px 40px 60px;
-    }
-
-    .page-title {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .page-title h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
-      background: linear-gradient(135deg, #64c8ff 0%, #4a6ad6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .page-title p {
-      font-size: 18px;
-      color: rgba(255, 255, 255, 0.7);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Contact Grid */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    /* Contact Form */
-    .contact-form-wrapper {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
-      border-radius: 20px;
-      padding: 40px;
-    }
-
-    .contact-form-wrapper h2 {
-      font-size: 28px;
-      margin-bottom: 30px;
-      color: #64c8ff;
-    }
-
-    .form-group {
-      margin-bottom: 25px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.8);
-      font-weight: 500;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 15px 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.2);
-      border-radius: 10px;
-      color: #ffffff;
-      font-size: 16px;
-      font-family: inherit;
-      transition: all 0.3s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #64c8ff;
-      box-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
-    }
-
-    .form-group textarea {
-      min-height: 150px;
-      resize: vertical;
-    }
-
-    .form-group select {
-      cursor: pointer;
-    }
-
-    .form-group select option {
-      background: #1a1a3e;
-      color: #ffffff;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 18px 40px;
-      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(74, 106, 214, 0.4);
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .form-message {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 10px;
-      text-align: center;
-      display: none;
-    }
-
-    .form-message.success {
-      background: rgba(100, 255, 150, 0.1);
-      border: 1px solid rgba(100, 150, 255, 0.3);
-      color: #64ff96;
-      display: block;
-    }
-
-    .form-message.error {
-      background: rgba(255, 100, 100, 0.1);
-      border: 1px solid rgba(255, 100, 100, 0.3);
-      color: #ff6464;
-      display: block;
-    }
-
-    /* Contact Info */
-    .contact-info {
-      background: rgba(100, 200, 255, 0.05);
-      border: 1px solid rgba(100, 200, 255, 0.1);
-      border-radius: 20px;
-      padding: 40px;
-    }
-
-    .contact-info h2 {
-      font-size: 28px;
-      margin-bottom: 30px;
-      color: #64c8ff;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 25px;
-      padding: 15px;
-      background: rgba(100, 200, 255, 0.05);
-      border-radius: 10px;
-    }
-
-    .contact-item svg {
-      width: 24px;
-      height: 24px;
-      fill: #64c8ff;
-    }
-
-    .contact-item span {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Social Media */
-    .social-media {
-      margin-top: 40px;
-    }
-
-    .social-media h3 {
-      font-size: 20px;
-      margin-bottom: 20px;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .social-links {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .social-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 50px;
-      height: 50px;
-      background: rgba(100, 200, 255, 0.1);
-      border: 1px solid rgba(100, 200, 255, 0.2);
-      border-radius: 50%;
-      transition: all 0.3s;
-    }
-
-    .social-link:hover {
-      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
-      border-color: #4a6ad6;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.3);
-    }
-
-    .social-link svg {
-      width: 24px;
-      height: 24px;
-      fill: #64c8ff;
-      transition: fill 0.3s;
-    }
-
-    .social-link:hover svg {
-      fill: white;
-    }
-
-    /* LinkedIn */
-    .social-link.linkedin:hover {
-      background: #0077b5;
-      border-color: #0077b5;
-    }
-
-    /* Substack */
-    .social-link.substack:hover {
-      background: #FF6719;
-      border-color: #FF6719;
-    }
-
-    /* Linktree */
-    .social-link.linktree:hover {
-      background: #39E09B;
-      border-color: #39E09B;
-    }
-
-    /* Instagram */
-    .social-link.instagram:hover {
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      border-color: #bc1888;
-    }
-
-    /* YouTube */
-    .social-link.youtube:hover {
-      background: #ff0000;
-      border-color: #ff0000;
-    }
-
-    /* WhatsApp */
-    .social-link.whatsapp:hover {
-      background: #25d366;
-      border-color: #25d366;
-    }
-
-    /* ===== MODAL STYLES ===== */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      backdrop-filter: blur(4px);
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .modal-content {
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.12) 0%, rgba(74, 106, 214, 0.08) 100%);
-      border: 1px solid rgba(100, 200, 255, 0.2);
-      border-radius: 20px;
-      padding: 60px 50px;
-      max-width: 500px;
-      text-align: center;
-      animation: slideUp 0.4s ease-in-out;
-      position: relative;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    }
-
-    @keyframes slideUp {
-      from {
-        transform: translateY(50px);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    .modal-icon {
-      font-size: 60px;
-      margin-bottom: 20px;
-      animation: bounceIn 0.6s ease-in-out;
-    }
-
-    @keyframes bounceIn {
-      0% {
-        transform: scale(0);
-      }
-      50% {
-        transform: scale(1.1);
-      }
-      100% {
-        transform: scale(1);
-      }
-    }
-
-    .modal-title {
-      font-size: 32px;
-      margin-bottom: 15px;
-      color: #64ff96;
-      font-weight: 700;
-    }
-
-    .modal-text {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.8);
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-
-    .modal-subtext {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.6);
-      margin-bottom: 30px;
-      font-style: italic;
-    }
-
-    .modal-button {
-      padding: 15px 40px;
-      background: linear-gradient(135deg, #4a6ad6 0%, #5a7ae8 100%);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .modal-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(74, 106, 214, 0.4);
-    }
-
-    .modal-button:active {
-      transform: translateY(0);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-
-      .page-title h1 {
-        font-size: 36px;
-      }
-
-      .container {
-        padding: 180px 20px 40px;
-      }
-
-      header {
-        padding: 15px 20px;
-      }
-
-      .logo img {
-        height: 70px !important;
-        max-height: 70px !important;
-      }
-
-      nav {
-        display: none;
-      }
-
-      .modal-content {
-        padding: 40px 30px;
-        max-width: 90%;
-        margin: 20px;
-      }
-
-      .modal-title {
-        font-size: 24px;
-      }
-
-      .modal-text {
-        font-size: 14px;
-      }
-    }
-  </style>
+  <title>Contacter Bathez Bankole | Novenetech</title>
+  <meta name="description" content="Parlez de votre projet web, IA ou automatisation avec Bathez Bankole, fondateur de Novenetech à Cotonou.">
+<style>
+*{box-sizing:border-box}body{background:#f7f6f1;color:#171920;font:17px/1.55 Arial,sans-serif;margin:0}
+header,.container{width:min(90%,1140px);margin:auto}header,nav,.contact-item,.social-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #17192038;padding:22px 0}
+.logo{font-weight:bold;font-size:21px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.active,h1{color:#263fea}.hamburger{display:none}
+h1{font:clamp(38px,7vw,86px)/1.1 Georgia;letter-spacing:-.045em;margin:50px 0 14px}.page-title p{max-width:600px}.contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;padding:28px 0 72px}.contact-form-wrapper,.contact-info,.modal-content{padding:clamp(20px,3vw,40px);border-radius:24px;background:white;min-width:0}.contact-info{background:#192031;color:white;align-self:start}h2{margin-top:0;font-size:26px}.contact-item{margin:24px 0;gap:12px;overflow-wrap:anywhere}.social-links{gap:16px}svg{width:24px;height:24px;fill:currentColor}.social-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%}.social-link:hover{color:#d6fa66}
+input,select,textarea,button{font:inherit;border:1px solid #999;border-radius:10px;padding:12px;width:100%;background:white;color:inherit}label{display:block;margin:16px 0 6px;font-size:15px}button{cursor:pointer;border:none;background:#263fea;color:white;border-radius:32px;margin-top:15px}button:disabled{opacity:.6}.modal-overlay{display:none;position:fixed;inset:0;background:#171920aa;place-items:center}.modal-overlay.active{display:grid;color:#171920}.modal-icon{color:#263fea}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:22px}nav{display:none}nav.mobile-open{display:flex;width:100%;flex-direction:column}.hamburger{display:grid;width:45px;gap:4px;margin:0}.hamburger span{height:2px;background:white}body{font-size:16px}}
+</style>
 </head>
-<body>
-  <!-- NOVENETECH WATERMARK -->
-  <div class="novenetech-watermark" id="watermark"></div>
-  
-  <div class="bg-shape">
-    <div class="shape-1"></div>
-    <div class="shape-2"></div>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <a href="/home" class="logo"><img src="/novenetech fond transparent.png" alt="Novenetech" style="height: 70px;"></a>
-    <button class="hamburger" id="hamburgBtn" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('mobile-open');this.classList.toggle('active');">
+<body><header>
+    <a href="/" class="logo">Bathez Bankole.</a>
+    <button class="hamburger" id="hamburgBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Menu" onclick="document.getElementById('mainNav').classList.toggle('mobile-open');this.setAttribute('aria-expanded',document.getElementById('mainNav').classList.contains('mobile-open'));">
       <span></span><span></span><span></span>
     </button>
     <nav id="mainNav">
-      <a href="/home">Accueil</a>
-      <a href="/home#portfolio">Portfolio</a>
-      <a href="/home#services">Services</a>
-      <a href="/home#testimonials">Avis</a>
+      <a href="/">Accueil</a>
+      <a href="/#portfolio">Projets</a>
+      <a href="/#services">Services</a>
+      <a href="/#about">À propos</a>
       <a href="/contact" class="active">Contact</a>
     </nav>
   </header>
@@ -650,7 +64,7 @@
               <option value="applications-mobiles">Applications Mobiles</option>
               <option value="strategie-marketing">Stratégie Marketing Digital</option>
               <option value="creation-contenu">Création de contenus</option>
-              <option value="growth-hacking">Growth Hacking</option>
+              <option value="ia-automatisation">IA et automatisation</option><option value="growth-hacking">Growth Hacking</option>
               <option value="optimisation-conversion">Optimisation de Conversion</option>
               <option value="autre">Autre</option>
             </select>
@@ -659,7 +73,7 @@
           <!-- Champ Sujet - Visible seulement quand "Autre" est sélectionné -->
           <div class="form-group" id="subjectGroup" style="display: none;">
             <label for="subject">Sujet *</label>
-            <input type="text" id="subject" name="subject" placeholder="Décrivez brièvement votre sujet..." required>
+            <input type="text" id="subject" name="subject" placeholder="Décrivez brièvement votre sujet..." disabled>
           </div>
 
           <div class="form-group">
@@ -693,7 +107,7 @@
         </div>
 
         <!-- Social Media -->
-        <div class="social-media">
+        <div class="social-media"><a style="display:inline-block;background:#d6fa66;color:#171920;border-radius:32px;padding:10px 18px" href="https://wa.me/2290152527913">Écrire sur WhatsApp</a>
           <h3>Suivez-moi sur les réseaux</h3>
           <div class="social-links">
             <!-- LinkedIn -->
@@ -752,6 +166,7 @@
       const subjectGroup = document.getElementById('subjectGroup');
       const subjectInput = document.getElementById('subject');
 
+      subjectInput.disabled = serviceSelect.value !== "autre";
       if (serviceSelect.value === 'autre') {
         subjectGroup.style.display = 'block';
         subjectInput.required = true;
@@ -762,6 +177,7 @@
       }
     }
 
+    toggleSubjectField();
     // Fonction pour ouvrir/fermer la modal
     function openModal() {
       const modal = document.getElementById('successModal');
@@ -837,32 +253,4 @@
     });
   </script>
 
-  <!-- Script Formspree -->
-  <script src="https://formspree.io/js/form.js"></script>
-  
-  <!-- Generate Novenetech Watermark -->
-  <script>
-    function generateWatermark() {
-      const watermark = document.getElementById('watermark');
-      const rows = 10;
-      const cols = 10;
-      for (let i = 0; i < rows; i++) {
-        const row = document.createElement('div');
-        row.className = 'watermark-row';
-        row.style.marginTop = i * 100 + 'px';
-        row.style.marginLeft = (i % 2 === 0 ? 0 : -200) + 'px';
-        for (let j = 0; j < cols; j++) {
-          const img = document.createElement('img');
-          img.src = '/novenetech fond transparent.png';
-          img.alt = 'Novenetech';
-          img.className = 'watermark-img';
-          row.appendChild(img);
-        }
-        watermark.appendChild(row);
-      }
-    }
-    generateWatermark();
-  </script>
-  <script src="/page-transitions.js"></script>
-</body>
-</html>
+  </body></html>
