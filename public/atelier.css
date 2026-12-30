@@ -1,0 +1,30 @@
+#demo-ia{scroll-margin-top:98px;background:var(--paper);border-radius:24px;padding:clamp(16px,2.3vw,32px);border:1px solid #94c7e9;box-shadow:0 22px 60px -22px #3268b452;min-width:0}
+#demo-ia .aiTop,#demo-ia .aiBottom{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.aiTop span:first-child{font-weight:bold;letter-spacing:-.03em;font-size:18px}
+.aiTop span:last-child,.aiBottom span{color:var(--mute);font-size:12px}
+.aiBtns{display:flex;gap:4px;background:var(--sky);padding:4px;border-radius:14px;margin:18px 0}
+#demo-ia .aiBtns button{flex:1;font:600 14px Arial;letter-spacing:0;padding:11px 4px;background:none;box-shadow:none;color:var(--ink);border:0;border-radius:10px}
+#demo-ia .aiBtns button[aria-pressed=true]{background:var(--paper);box-shadow:0 2px 8px #006ea824;color:var(--accent)}
+#aiRead>div{padding:2px 0 17px 26px;position:relative}
+#aiRead>div:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#1b60e8;box-shadow:0 0 0 4px #2b74ee1a;left:4px;top:8px}
+#aiRead>div:not(:last-child):after{content:"";position:absolute;top:23px;bottom:-2px;width:1px;background:#b1c9e9;left:8px}
+#aiRead>div:last-child:before{background:#00a591;box-shadow:0 0 0 4px #16cdaf1c}
+#aiRead span{font:700 12px Arial;letter-spacing:.02em;color:var(--accent)}
+#aiRead p{color:var(--ink);font-size:clamp(15px,1.2vw,18px);line-height:1.43;letter-spacing:-.01em;margin:4px 0;max-width:none}
+#aiRead>div:last-child p{padding:12px 14px;border-radius:4px 15px 15px;background:var(--sky)}
+.aiBottom{border-top:1px solid var(--line);padding-top:14px}
+#aiStart{color:var(--accent);font-weight:bold;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#realisations{align-items:center}
+#demande-rapide .testnote{font-size:14px;color:var(--mute);margin-top:0}
+#atelier,#portfolio,article[id],#contact,#choix,#offres details{scroll-margin-top:95px}
+body[data-scout=walk] #scout.docked:before{bottom:2px;left:3px;height:2px;width:calc(100% + 22px)}
+body[data-scout=walk] #scout.docked #pilot svg{width:100%}
+#pilot .picoFace{transform-origin:50px 42px}
+body[data-scout=walk] #pilot .shell{animation:none}
+body[data-scout=walk] #pilot:focus-visible,body[data-scout=walk] #pilot:hover{background:#edf5ffb0}
+@media(max-width:430px){#demo-ia .aiBtns button{font-size:13px}#demo-ia{padding:14px}#aiRead>div{padding-left:22px}#demo-ia .aiTop span:first-child{font-size:16px}.aiBtns{margin:14px 0}#demo-ia .aiBottom{gap:5px}}
+body[data-scout=walk] #scout.stepping:before{content:"";position:absolute;bottom:2px;left:1px;width:calc(100% + 5px);height:2px;background:linear-gradient(90deg,transparent,#295bf2 15%,#28c7db 85%,transparent);border-radius:2px}
+body[data-scout=walk] #scout:not(.quiet) .picoFace{animation:glance 6s ease-in-out infinite}
+@keyframes glance{0%,30%,75%,100%{transform:translateX(0)}40%,50%{transform:translateX(4px)}60%,67%{transform:translateX(-4px)}}
+body[data-scout=walk] #scout:not(.quiet):hover .wave{animation:waveG 2s infinite}
+#scout.quiet .picoFace{animation:none}

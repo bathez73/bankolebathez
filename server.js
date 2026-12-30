@@ -75,6 +75,15 @@ app.use(cors({
 }));
 
 // Parser les bodies JSON
+// Count only fixed event names. No form data or visitor identifiers.
+app.post('/api/activite/:site/:event', (req,res)=>{
+    const {site,event}=req.params;
+    const origin={agence:'https://novenetech.pages.dev',portfolio:'https://bankolebathez.vercel.app'};
+    if(!Object.hasOwn(origin,site)||req.get('Origin')!==origin[site]||
+       !['page','whatsapp','demo','assistant','email','brief','devis'].includes(event))return res.sendStatus(400);
+    console.info('Novenetech.activite',site,event);
+    res.status(204).end();
+});
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
@@ -439,4 +448,5 @@ app.listen(PORT, () => {
 });
 
 module.exports = app;
+
 
