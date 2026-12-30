@@ -76,13 +76,19 @@ app.use(cors({
 
 // Parser les bodies JSON
 // Count only fixed event names. No form data or visitor identifiers.
-app.post('/api/activite/:site/:event', (req,res)=>{
+app.post('/api/activite/:site/:event', async (req,res)=>{
     const {site,event}=req.params;
     const origin={agence:'https://novenetech.pages.dev',portfolio:'https://bankolebathez.vercel.app'};
     if(!Object.hasOwn(origin,site)||req.get('Origin')!==origin[site]||
        !['page','whatsapp','demo','assistant','email','brief','devis'].includes(event))return res.sendStatus(400);
     console.info('Novenetech.activite',site,event);
-    res.status(204).end();
+    try {
+      const result=await fetch('https://sqdfjhuetvfdowxuqqjd.supabase.co/rest/v1/rpc/nova_compter_v1',{method:'POST',headers:{apikey:'sb_publishable_F_i91JbR7cMtu6hn8mncbg_qTa2Wysp','Content-Type':'application/json'},body:JSON.stringify({p_site:site,p_action:event}),signal:AbortSignal.timeout(3500)});
+      if(!result.ok){console.warn('nova.compteur',result.status);return res.status(503).end()}
+      console.info('nova.compteur.ok',site,event);
+      res.status(204).end()
+    } catch {res.status(503).end()}
+
 });
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
