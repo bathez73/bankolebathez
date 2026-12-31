@@ -12,7 +12,21 @@ header,.container{width:min(90%,1140px);margin:auto}header,nav,.contact-item,.so
 h1{font:clamp(38px,7vw,86px)/1.1 Georgia;letter-spacing:-.045em;margin:50px 0 14px}.page-title p{max-width:600px}.contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;padding:28px 0 72px}.contact-form-wrapper,.contact-info,.modal-content{padding:clamp(20px,3vw,40px);border-radius:24px;background:white;min-width:0}.contact-info{background:#192031;color:white;align-self:start}h2{margin-top:0;font-size:26px}.contact-item{margin:24px 0;gap:12px;overflow-wrap:anywhere}.social-links{gap:16px}svg{width:24px;height:24px;fill:currentColor}.social-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%}.social-link:hover{color:#d6fa66}
 input,select,textarea,button{font:inherit;border:1px solid #999;border-radius:10px;padding:12px;width:100%;background:white;color:inherit}label{display:block;margin:16px 0 6px;font-size:15px}button{cursor:pointer;border:none;background:#263fea;color:white;border-radius:32px;margin-top:15px}button:disabled{opacity:.6}.modal-overlay{display:none;position:fixed;inset:0;background:#171920aa;place-items:center}.modal-overlay.active{display:grid;color:#171920}.modal-icon{color:#263fea}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:22px}nav{display:none}nav.mobile-open{display:flex;width:100%;flex-direction:column}.hamburger{display:grid;width:45px;gap:4px;margin:0}.hamburger span{height:2px;background:white}body{font-size:16px}}
-/* Brand-matched, accessible form feedback */
+/* Persistent, contrast-tested feedback; no success by error fallback. */
+.feedback-dialog .modal-content{border-top:7px solid #137342}
+.feedback-dialog[data-tone="failure"] .modal-content{border-top-color:#a91d2a}
+.feedback-dialog .modal-icon{display:grid;place-items:center;margin:auto auto 12px;width:68px;height:68px;border-radius:50%;color:#137342;background:#e1f5e8}
+.feedback-dialog[data-tone="failure"] .modal-icon{background:#ffe6e8;color:#a91d2a}
+.feedback-dialog .modal-icon svg{width:40px!important;height:40px!important;fill:currentColor!important}
+.feedback-dialog[data-tone="failure"] .modal-title{color:#a91d2a}
+.feedback-dialog[data-tone="failure"] .modal-button{background:#a91d2a;color:white}
+.feedback-dialog .failure-icon,.feedback-dialog[data-tone="failure"] .success-icon{display:none}
+.feedback-dialog[data-tone="failure"] .failure-icon{display:block}
+.form-message .error-title{display:block;font-size:16px;margin-bottom:6px;color:#8a1522}
+.form-message .error-copy{display:block}
+.field-error{font-weight:600!important}
+[data-tone="failure"] .modal-icon svg{stroke:none}
+
 .form-message{display:none;margin:16px 0 0;padding:16px 18px;border:1px solid #efc4b7;border-left:4px solid #b33e28;border-radius:14px;background:#fff4f0;color:#752617}
 .form-message:not(:empty){display:block}
 .field-error{margin:5px 0 0;color:#a62b1d;font-size:14px;line-height:1.35}
@@ -20,7 +34,8 @@ input,select,textarea,button{font:inherit;border:1px solid #999;border-radius:10
 .feedback-dialog{border:0;padding:0;background:transparent;color:#171920;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);border-radius:24px;box-shadow:0 24px 90px #17192044}
 .feedback-dialog::backdrop{background:#17192099;backdrop-filter:blur(5px)}
 .feedback-dialog .modal-content{text-align:center;overflow:auto;padding:clamp(22px,5vw,40px)}
-.feedback-dialog .modal-icon svg{width:58px;height:58px;fill:#263fea!important}
+.feedback-dialog .modal-icon{color:#137342}
+.feedback-dialog .modal-icon svg{width:40px;height:40px;fill:currentColor!important}
 .feedback-dialog .modal-title{margin:14px 0 8px}
 .feedback-dialog .modal-text,.feedback-dialog .modal-subtext{margin:8px 0;color:#414854}
 button:focus-visible,a:focus-visible{outline:3px solid #263fea;outline-offset:4px}
@@ -158,10 +173,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #263fea;outline-offset:4p
   </div>
 
   <!-- Modal Success -->
-  <dialog id="successModal" class="feedback-dialog" aria-labelledby="feedbackTitle" aria-describedby="feedbackText">
+  <dialog id="successModal" data-tone="success" class="feedback-dialog" aria-labelledby="feedbackTitle" aria-describedby="feedbackText">
     <div class="modal-content">
       <div class="modal-icon">
-                  <svg viewBox="0 0 24 24" style="width: 60px; height: 60px; fill: #64ff96;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <svg class="success-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><svg class="failure-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v7h-2V7Zm0 9h2v2h-2v-2Z"/></svg>
                 </div>
       <h2 class="modal-title" id="feedbackTitle">Message envoyé !</h2>
       <p class="modal-text" id="feedbackText">Votre message a été reçu avec succès.</p>
@@ -231,7 +246,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #263fea;outline-offset:4p
     document.getElementById('service').addEventListener('change', () => {
       if(document.getElementById('subject').disabled) clearError(document.getElementById('subject'));
     });
-    function openModal() {
+    function openModal(isSuccess = true) {
+      successModal.dataset.tone = isSuccess ? 'success' : 'failure';
+      document.getElementById('feedbackTitle').textContent = isSuccess ? 'Message envoyé !' : 'Échec de l’envoi';
+      document.getElementById('feedbackText').textContent = isSuccess ? 'Votre message a été transmis avec succès.' : 'Votre message n’a pas pu être transmis.';
+      successModal.querySelector('.modal-subtext').textContent = isSuccess ? 'Je vais vous répondre sous 24h.' : 'Vos informations sont conservées. Vous pouvez vérifier votre connexion et réessayer.';
+      successModal.querySelector('.modal-button').textContent = isSuccess ? 'Fermer' : 'Revenir au formulaire';
       if (!successModal.open) successModal.showModal();
       successModal.querySelector('.modal-button').focus();
     }
@@ -282,8 +302,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #263fea;outline-offset:4p
       })
       .catch(error => {
         console.error('Erreur:', error);
-        feedback.textContent = 'Votre message n’a pas pu être transmis. Vos informations sont conservées : vous pouvez réessayer.';
-        feedback.focus();
+        const title = document.createElement('strong');
+        title.className = 'error-title';
+        title.textContent = 'Échec de l’envoi';
+        const copy = document.createElement('span');
+        copy.className = 'error-copy';
+        copy.textContent = 'Votre message n’a pas pu être transmis. Vos informations sont conservées : vous pouvez réessayer.';
+        feedback.replaceChildren(title, copy);
+        openModal(false);
       })
       .finally(() => {
         // Réactiver le bouton
